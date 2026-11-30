@@ -1890,8 +1890,13 @@
     "name": "5038f9f12af95aa46ea3797538ff2d0bb0c9b651.jpg"
   },
   {
-    "name": "dear customer note.jpg",
+    "ref": "image379",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/5e7cbf032acb47e3aa3e9637752c1f4c.jpg",
-    "ref": "image379"
+    "name": "dear customer note.jpg"
+  },
+  {
+    "name": "thread.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/7042fab0f974411caa17b9aab3f7cf2b.jpg",
+    "ref": "image380"
   }
 ]
