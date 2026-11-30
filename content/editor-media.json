@@ -1895,8 +1895,13 @@
     "name": "dear customer note.jpg"
   },
   {
-    "name": "thread.jpg",
+    "ref": "image380",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/7042fab0f974411caa17b9aab3f7cf2b.jpg",
-    "ref": "image380"
+    "name": "thread.jpg"
+  },
+  {
+    "name": "스크린샷 2026-11-30 오후 5.38.46.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/193564acc5114cbb9e5de3c81ceb091a.jpg",
+    "ref": "image381"
   }
 ]
