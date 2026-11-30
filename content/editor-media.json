@@ -1930,13 +1930,18 @@
     "name": "스크린샷 2026-11-30 오후 6.32.25.png"
   },
   {
-    "name": "스크린샷 2026-11-30 오후 6.32.05.png",
+    "ref": "image387",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/a4eb56148ed34fbf82bb8fd3401096df.png",
-    "ref": "image387"
+    "name": "스크린샷 2026-11-30 오후 6.32.05.png"
   },
   {
-    "name": "스크린샷 2026-11-30 오후 6.32.21.png",
+    "ref": "image388",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/b40f8faf8cf446a7847115cef209d625.png",
-    "ref": "image388"
+    "name": "스크린샷 2026-11-30 오후 6.32.21.png"
+  },
+  {
+    "name": "스크린샷 2026-11-30 오후 6.32.25.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/d516a8c661024fec950d0c7eeb6b5b8d.png",
+    "ref": "image389"
   }
 ]
