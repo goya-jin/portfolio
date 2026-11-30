@@ -1910,8 +1910,13 @@
     "name": "스크린샷 2026-11-30 오후 5.43.03.jpg"
   },
   {
-    "name": "20240227501362.png",
+    "ref": "image383",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/761f4c68b7b4489783961289caec6773.png",
-    "ref": "image383"
+    "name": "20240227501362.png"
+  },
+  {
+    "name": "8d9f87749e3d48ca.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/0aea39c42afb4ff5b82a047682da6c1a.jpg",
+    "ref": "image384"
   }
 ]
