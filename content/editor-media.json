@@ -1875,8 +1875,18 @@
     "name": "wedding1.jpg"
   },
   {
-    "name": "wedding2.jpg",
+    "ref": "image376",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/0acf90ae27c347a5bab0c02d4d1244e4.jpg",
-    "ref": "image376"
+    "name": "wedding2.jpg"
+  },
+  {
+    "name": "dd88c4100ec74b7bfdf2fb4d289ed69e8b81be27.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/743102852ee945189e4871648d4ad918.jpg",
+    "ref": "image377"
+  },
+  {
+    "name": "5038f9f12af95aa46ea3797538ff2d0bb0c9b651.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/9a7c30ccd3164e4fb60ee7a910fcc6c9.jpg",
+    "ref": "image378"
   }
 ]
