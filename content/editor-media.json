@@ -1970,8 +1970,13 @@
     "name": "20240227501362 (1).jpg"
   },
   {
-    "name": "nahoonah_retirement.png",
+    "ref": "image395",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/d84151b3a1784f128a575be7d7a35539.png",
-    "ref": "image395"
+    "name": "nahoonah_retirement.png"
+  },
+  {
+    "name": "nahoonah_retirement2.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/b5d4ef40693c41e886dd8bddedba974e.png",
+    "ref": "image396"
   }
 ]
