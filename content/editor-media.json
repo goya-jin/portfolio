@@ -1960,8 +1960,13 @@
     "name": "deepcare.png"
   },
   {
-    "name": "자동 손글씨 감사 카드 생성 프로토타입.jpg",
+    "ref": "image393",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/d721a1a2d0c449c08e7a2a2ed57c9edc.jpg",
-    "ref": "image393"
+    "name": "자동 손글씨 감사 카드 생성 프로토타입.jpg"
+  },
+  {
+    "name": "20240227501362 (1).jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/12694e6484474ce19a1d1bd28c4e5de5.jpg",
+    "ref": "image394"
   }
 ]
