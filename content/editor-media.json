@@ -1980,13 +1980,18 @@
     "name": "nahoonah_retirement2.png"
   },
   {
-    "name": "스크린샷 2026-12-08 오전 12.21.28.png",
+    "ref": "image397",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/7bce92a35b7b497a91f145acd82e4eca.png",
-    "ref": "image397"
+    "name": "스크린샷 2026-12-08 오전 12.21.28.png"
   },
   {
-    "name": "포켓스프라이트1.jpg",
+    "ref": "image398",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/78293b68533b41bd84578a16d61e7459.jpg",
-    "ref": "image398"
+    "name": "포켓스프라이트1.jpg"
+  },
+  {
+    "name": "nick drnaso, acting class.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/374ce1d519d44c27a02c6d8c2b4fd0bf.jpg",
+    "ref": "image399"
   }
 ]
