@@ -2040,8 +2040,13 @@
     "name": "gaaaameboooy.jpeg"
   },
   {
-    "name": "다운로드 (2).png",
+    "ref": "image409",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/357923bcfa62457d9cfd3ad7fa887b83.png",
-    "ref": "image409"
+    "name": "다운로드 (2).png"
+  },
+  {
+    "name": "IMG_6970.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/baa583278cd14e6cb27726248487ccad.jpg",
+    "ref": "image410"
   }
 ]
