@@ -94,7 +94,7 @@ export default function RichEditor({value='',onChange,onBusyChange,onMessage,lab
   setVideoBusy(true);setPending(1);report('영상 업로드를 준비하고 있습니다.');
   try{
    const blob=await uploadBlob('writing-videos/'+crypto.randomUUID()+'.'+extension,file,{access:'public',handleUploadUrl:'/api/writing-video',multipart:true,contentType,onUploadProgress:({percentage})=>report('영상 업로드 중: '+Math.round(percentage)+'%')});
-   let pos;try{pos=filePosition.current?.resolve(editor.state.doc).from}catch{filePosition.current=null;throw Error('영상은 업로드됐지만 편집 위치가 바뀌었습니다. 본문에 영상 주소를 다시 넣어 주세요: '+blob.url)}
+   let pos;try{pos=filePosition.current?.resolve(editor.state.doc).from}catch{filePosition.current=null;throw Error('영상은 업로드됐지만 편집 위치가 바뀌었습니다. 본문에 영상 주소를 다시 넣어 주세요: '+blob.url)}if(!Number.isInteger(pos))throw Error('영상은 업로드됐지만 편집 위치를 찾지 못했습니다. 본문에 영상 주소를 다시 넣어 주세요: '+blob.url)
    filePosition.current=null;
    if(editor.isDestroyed)return;
    const node=embedNode(blob.url);if(!node)throw Error('영상은 업로드됐지만 주소를 본문에 넣지 못했습니다: '+blob.url);
