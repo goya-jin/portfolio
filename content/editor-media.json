@@ -2035,8 +2035,13 @@
     "name": "스크린샷 2026-12-07 오후 12.09.26.png"
   },
   {
-    "name": "gaaaameboooy.jpeg",
+    "ref": "image408",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/dde5818848ef40ad986de45dcdf8b94c.jpeg",
-    "ref": "image408"
+    "name": "gaaaameboooy.jpeg"
+  },
+  {
+    "name": "다운로드 (2).png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/357923bcfa62457d9cfd3ad7fa887b83.png",
+    "ref": "image409"
   }
 ]
