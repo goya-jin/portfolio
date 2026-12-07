@@ -1995,8 +1995,13 @@
     "name": "nick drnaso, acting class.jpg"
   },
   {
-    "name": "IMG_6970.jpg",
+    "ref": "image400",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/c1b163b72bb6498495223337cf20989b.jpg",
-    "ref": "image400"
+    "name": "IMG_6970.jpg"
+  },
+  {
+    "name": "connectome_multi_world.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/059583018b0d4b41ac72674aa93c2249.png",
+    "ref": "image401"
   }
 ]
