@@ -2005,13 +2005,23 @@
     "name": "connectome_multi_world.png"
   },
   {
-    "name": "connectome_fly_life_v01_world.png",
+    "ref": "image402",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/95bf879fcc1c400fb85a506e8b332f4c.png",
-    "ref": "image402"
+    "name": "connectome_fly_life_v01_world.png"
   },
   {
-    "name": "connectome_fly_life_v03.png",
+    "ref": "image403",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/fc952602e07d422b948dd9376f1a11cd.png",
-    "ref": "image403"
+    "name": "connectome_fly_life_v03.png"
+  },
+  {
+    "name": "connectome_fly_world_v02.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/2317676c461f417daa284cf3fb5a099a.png",
+    "ref": "image404"
+  },
+  {
+    "name": "connectome_fly_world_v03.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/fd1e8ab7d6914a3d8ac7bb38ba9168cb.png",
+    "ref": "image405"
   }
 ]
