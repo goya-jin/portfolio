@@ -1990,8 +1990,13 @@
     "name": "포켓스프라이트1.jpg"
   },
   {
-    "name": "nick drnaso, acting class.jpg",
+    "ref": "image399",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/374ce1d519d44c27a02c6d8c2b4fd0bf.jpg",
-    "ref": "image399"
+    "name": "nick drnaso, acting class.jpg"
+  },
+  {
+    "name": "IMG_6970.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/c1b163b72bb6498495223337cf20989b.jpg",
+    "ref": "image400"
   }
 ]
