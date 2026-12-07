@@ -2030,8 +2030,13 @@
     "name": "280a738cae698e7ea3cedfe3b056f08b.jpg"
   },
   {
-    "name": "스크린샷 2026-12-07 오후 12.09.26.png",
+    "ref": "image407",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/bbf54649a46548e9b4b93d315f087f3c.png",
-    "ref": "image407"
+    "name": "스크린샷 2026-12-07 오후 12.09.26.png"
+  },
+  {
+    "name": "gaaaameboooy.jpeg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/dde5818848ef40ad986de45dcdf8b94c.jpeg",
+    "ref": "image408"
   }
 ]
