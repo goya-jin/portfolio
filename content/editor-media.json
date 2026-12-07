@@ -2000,8 +2000,18 @@
     "name": "IMG_6970.jpg"
   },
   {
-    "name": "connectome_multi_world.png",
+    "ref": "image401",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/059583018b0d4b41ac72674aa93c2249.png",
-    "ref": "image401"
+    "name": "connectome_multi_world.png"
+  },
+  {
+    "name": "connectome_fly_life_v01_world.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/95bf879fcc1c400fb85a506e8b332f4c.png",
+    "ref": "image402"
+  },
+  {
+    "name": "connectome_fly_life_v03.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/fc952602e07d422b948dd9376f1a11cd.png",
+    "ref": "image403"
   }
 ]
