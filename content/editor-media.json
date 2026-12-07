@@ -2025,8 +2025,13 @@
     "name": "connectome_fly_world_v03.png"
   },
   {
-    "name": "280a738cae698e7ea3cedfe3b056f08b.jpg",
+    "ref": "image406",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/d9030c9e89ab4b0cbae9aaa2d9c95022.jpg",
-    "ref": "image406"
+    "name": "280a738cae698e7ea3cedfe3b056f08b.jpg"
+  },
+  {
+    "name": "스크린샷 2026-12-07 오후 12.09.26.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/bbf54649a46548e9b4b93d315f087f3c.png",
+    "ref": "image407"
   }
 ]
