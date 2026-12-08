@@ -37,3 +37,5 @@
  .rich-editor.publication-layout-single .tiptap{margin-left:calc(clamp(20px,4vw,48px) - 11px)}
  .rich-editor.publication-layout-split-first .tiptap,.rich-editor.publication-layout-split-second .tiptap{margin-left:calc(clamp(16px,4vw,28px) - 11px)}
 }
+
+@media(max-width:760px){.rich-editor[class*="publication-layout-"]{font-size:min(var(--editor-font-size,11px),16px)}}
