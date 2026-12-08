@@ -2050,8 +2050,13 @@
     "name": "IMG_6970.jpg"
   },
   {
-    "name": "스크린샷 2026-12-08 오전 12.20.17.png",
+    "ref": "image411",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/5a54ea39a05c4f3e886ecd1cf23034bb.png",
-    "ref": "image411"
+    "name": "스크린샷 2026-12-08 오전 12.20.17.png"
+  },
+  {
+    "name": "vlcsnap-2026-12-08-14h22m03s687.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/32ba3d038112423ba6fe7aba0428ec89.jpg",
+    "ref": "image412"
   }
 ]
