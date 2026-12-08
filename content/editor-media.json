@@ -2045,8 +2045,13 @@
     "name": "다운로드 (2).png"
   },
   {
-    "name": "IMG_6970.jpg",
+    "ref": "image410",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/baa583278cd14e6cb27726248487ccad.jpg",
-    "ref": "image410"
+    "name": "IMG_6970.jpg"
+  },
+  {
+    "name": "스크린샷 2026-12-08 오전 12.20.17.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/5a54ea39a05c4f3e886ecd1cf23034bb.png",
+    "ref": "image411"
   }
 ]
