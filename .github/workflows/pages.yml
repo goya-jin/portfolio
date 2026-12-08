@@ -29,6 +29,10 @@ jobs:
           python-version: '3.13'
       - run: pip install -r requirements-writing.txt
       - run: python scripts/build_writing.py
+      - name: Generate first-frame video posters
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python scripts/build_video_posters.py
       - uses: actions/configure-pages@v5
       - name: Prepare public files only
         run: |
