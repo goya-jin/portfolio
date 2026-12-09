@@ -21,7 +21,7 @@ async function firstFrame(file){
   if(!video.videoWidth||!video.videoHeight)throw Error('영상 프레임 크기를 확인하지 못했습니다.');
   const scale=Math.min(1,640/video.videoWidth),canvas=document.createElement('canvas');canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
   const blob=await new Promise((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(Error('썸네일을 만들지 못했습니다.')),'image/jpeg',0.82));
-  return new File([blob],file.name.replace(/\\.[^.]+$/,'')+'-poster.jpg',{type:'image/jpeg'});
+  return new File([blob],file.name.replace(/\.[^.]+$/,'')+'-poster.jpg',{type:'image/jpeg'});
  }finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(objectURL)}
 }
 export default function ProjectCanvas({document:source,path,sha,disabled=false,onChange,onReady,onMessage,onBusyChange,onDirty,typography,chromeTitle,chromeDate,demo=false,initialItems=[]}){
@@ -94,7 +94,7 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
    const uploaded=await uploadBlob('portfolio-videos/'+crypto.randomUUID()+'.'+extension,file,{access:'public',handleUploadUrl:'/api/portfolio-video',multipart:true,contentType});
    const posterAttribute=posterURL?' poster="'+escapeHTML(posterURL)+'"':'';
    await insertCanvasBlock(editor.current,'<video controls playsinline preload="metadata" src="'+escapeHTML(uploaded.url)+'"'+posterAttribute+' style="display:block;width:100%;height:auto"></video>',caret.current);caret.current=null;
-   notify('영상과 첫 프레임 썸네일을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.');
+   notify(posterURL?'영상과 첫 프레임 썸네일을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.':'영상을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.');
   }catch(error){notify(error instanceof Error?error.message:'영상 업로드를 완료하지 못했습니다.')}
   finally{uploadLock.current=false;setUploading(false);callbacks.current.onBusyChange?.(false)}
  }
