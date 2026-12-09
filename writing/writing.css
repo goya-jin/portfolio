@@ -99,5 +99,6 @@ main [data-writing-image-row]{display:grid;grid-template-columns:repeat(2,minmax
  .writing-group-tabs button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:4px}
  .writing-reading-panel{display:none}
  .writing-reading-panel[data-mobile-active]{display:block}
+ .writing-group-label{display:none}
  .writing-reading-panel+.writing-reading-panel{border:0;padding:0;margin:0}
 }
