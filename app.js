@@ -108,7 +108,7 @@ projectVideos.forEach(video => video.addEventListener('loadedmetadata', pairAdja
 pairAdjacentPortraitVideos();
 
 // Instagram's copied embed markup is a placeholder until embed.js processes it.
-if(document.querySelector('blockquote.instagram-media')){
+if(/(?:^|\/)space-event\.html$/i.test(location.pathname)&&document.querySelector('blockquote.instagram-media')){
   const processInstagram=()=>window.instgrm?.Embeds?.process?.();
   const existing=document.querySelector('script[src*="instagram.com/embed.js"]');
   if(existing){existing.addEventListener('load',processInstagram,{once:true});processInstagram()}
