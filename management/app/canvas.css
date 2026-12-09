@@ -5,3 +5,8 @@
 
 /* Show layout controls without exposing internal paragraph/component badges. */
 .visual-editor .gjs-badge,.visual-editor .gjs-selected-parent{display:none!important}.visual-editor.is-writing .gjs-highlighter,.visual-editor.is-writing .gjs-toolbar{display:none!important}
+
+/* Photo galleries keep every thumbnail in an even grid and open as a navigable lightbox. */
+.photo-gallery{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:12px;align-items:start;width:100%;margin:0 0 1.2em}
+.photo-gallery>figure{min-width:0;margin:0;width:100%}
+.photo-gallery img{display:block;width:100%;height:auto;cursor:zoom-in}

@@ -41,12 +41,9 @@ export async function insertCanvasBlock(editor,html,remembered){
 export function columnHTML(count=2){return `<column-set data-visual-columns="${count}" style="display:flex;gap:12px;margin:0 0 var(--writing-paragraph-gap,1.2em)">${Array.from({length:count},()=>'<column-unit style="flex:1;min-width:0"><p data-gjs-type="text" style="min-height:1.4em"><br></p></column-unit>').join('')}</column-set>`}
 export function photoHTML(items){
  const figures=items.map(i=>`<figure style="margin:0;width:100%"><img src="${escapeHTML(i.src)}" alt="${escapeHTML(i.name)}" style="width:100%;height:auto"/></figure>`);
- const rows=[];
- for(let i=0;i<figures.length;i+=2){
-  if(figures[i+1])rows.push(`<div data-visual-photos="2" style="display:grid;gap:12px;margin:0 0 var(--writing-paragraph-gap,1.2em)">${figures[i]}${figures[i+1]}</div>`);
-  else rows.push(figures[i]);
- }
- return rows.join('');
+ if(figures.length<=1)return figures.join('');
+ const columns=Math.min(figures.length,3);
+ return `<div class="gallery photo-gallery" data-photo-gallery style="--cols:${columns};--gallery-gap:12px;--mobile-gallery-gap:12px">${figures.join('')}</div>`;
 }
 export function pairNextPhoto(editor){
  const c=selectedBlock(editor);if(!c||c.get('tagName')!=='figure')return false;
