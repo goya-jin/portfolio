@@ -41,7 +41,7 @@ async function makeVideoPoster(video,name){
 }
 async function firstFrame(file){
  const objectURL=URL.createObjectURL(file),video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='auto';
- try{const loaded=waitForMediaEvent(video,'loadeddata');video.src=objectURL;await loaded;if(!video.videoWidth||!video.videoHeight)throw Error('영상 프레임 크기를 확인하지 못했습니다.');return await makeVideoPoster(video,file.name.replace(/\\.[^.]+$/,'')+'-poster.jpg')}
+ try{const loaded=waitForMediaEvent(video,'loadeddata');video.src=objectURL;await loaded;if(!video.videoWidth||!video.videoHeight)throw Error('영상 프레임 크기를 확인하지 못했습니다.');return await makeVideoPoster(video,file.name.replace(/\.[^.]+$/,'')+'-poster.jpg')}
  finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(objectURL)}
 }
 async function posterFromURL(source,name){
