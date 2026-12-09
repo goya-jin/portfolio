@@ -15,7 +15,7 @@ export async function POST(request){
     return {allowedContentTypes:videoTypes,maximumSizeInBytes:videoMaximum,addRandomSuffix:true,cacheControlMaxAge:31536000};
    }
    if(pathname.startsWith('portfolio-posters/')){
-    if(!/\\.jpg$/i.test(pathname))throw Error('썸네일 파일 형식을 확인해 주세요.');
+    if(!/\.jpg$/i.test(pathname))throw Error('썸네일 파일 형식을 확인해 주세요.');
     return {allowedContentTypes:['image/jpeg'],maximumSizeInBytes:posterMaximum,addRandomSuffix:true,cacheControlMaxAge:31536000};
    }
    throw Error('포트폴리오 영상 저장 경로가 올바르지 않습니다.');
