@@ -2,6 +2,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import 'grapesjs/dist/css/grapes.min.css';
 import {compressImage} from './media-utils.mjs';
+import {upload as uploadBlob} from '@vercel/blob/client';
 import {BUBBLE_STYLE} from '../../lib/bubble.mjs';
 import {imageReferences} from '../../lib/image-layout.mjs';
 import {installCanvasTypes,setCanvasColumns,captureCanvasCaret,nearestColumns,flushCanvasText,activeTextDraft,restoreActiveText,mainComponent,isInMain,selectedBlock,insertCanvasBlock,columnHTML,photoHTML,pairNextPhoto,splitPhotoRow,exportCanvas,escapeHTML} from './canvas-tools.mjs';
@@ -13,8 +14,18 @@ function PhotoSpacingField({target,property,label,disabled}){
  return <label style={{display:'inline-flex',alignItems:'center',gap:6,margin:0}}>{label}<input type="number" min="0" max="240" step="1" aria-label={label} disabled={disabled} value={value} style={{width:72,margin:0,padding:'4px 6px'}} onChange={e=>{setValue(e.target.value);setPhotoSpacing(target,property,e.target.value)}} onBlur={()=>{if(value==='')setValue(String(spacingValue(target,property)))}}/>px</label>;
 }
 const BASE='https://goya-jin.github.io/portfolio/',RAW='https://raw.githubusercontent.com/goya-jin/portfolio/main/';
+async function firstFrame(file){
+ const objectURL=URL.createObjectURL(file),video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='auto';video.src=objectURL;
+ try{
+  await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('첫 프레임을 읽지 못했습니다.')),12000);video.addEventListener('loadeddata',()=>{clearTimeout(timeout);resolve()},{once:true});video.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('이 영상의 첫 프레임을 읽지 못했습니다.'))},{once:true})});
+  if(!video.videoWidth||!video.videoHeight)throw Error('영상 프레임 크기를 확인하지 못했습니다.');
+  const scale=Math.min(1,640/video.videoWidth),canvas=document.createElement('canvas');canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(Error('썸네일을 만들지 못했습니다.')),'image/jpeg',0.82));
+  return new File([blob],file.name.replace(/\.[^.]+$/,'')+'-poster.jpg',{type:'image/jpeg'});
+ }finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(objectURL)}
+}
 export default function ProjectCanvas({document:source,path,sha,disabled=false,onChange,onReady,onMessage,onBusyChange,onDirty,typography,chromeTitle,chromeDate,demo=false,initialItems=[]}){
- const lastText=useRef(null),uploadLock=useRef(false),caret=useRef(null),host=useRef(null),editor=useRef(null),shelf=useRef(null),file=useRef(null),catalog=useRef([]),callbacks=useRef({onChange,onReady,onMessage,onBusyChange,onDirty});callbacks.current={onChange,onReady,onMessage,onBusyChange,onDirty};
+ const lastText=useRef(null),uploadLock=useRef(false),caret=useRef(null),host=useRef(null),editor=useRef(null),shelf=useRef(null),file=useRef(null),videoFile=useRef(null),catalog=useRef([]),callbacks=useRef({onChange,onReady,onMessage,onBusyChange,onDirty});callbacks.current={onChange,onReady,onMessage,onBusyChange,onDirty};
  const [editingText,setEditingText]=useState(false);
  const [ready,setReady]=useState(false),[items,setItems]=useState([]),[chosen,setChosen]=useState([]),[uploading,setUploading]=useState(false),[selection,setSelection]=useState(null),[device,setDevice]=useState('desktop'),[search,setSearch]=useState(''),[all,setAll]=useState(false),[error,setError]=useState('');catalog.current=items;
  const [,refreshSelection]=useState(0);
@@ -70,6 +81,23 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
  },[source,path,sha]);
  useEffect(()=>{const doc=editor.current?.Canvas.getDocument();if(!doc)return;const title=doc.querySelector('[data-canvas-title]'),date=doc.querySelector('[data-canvas-date]');if(title&&chromeTitle!==undefined)title.textContent=chromeTitle;if(date&&chromeDate!==undefined)date.textContent=chromeDate;if(typography){doc.documentElement.style.setProperty('--writing-font-size',typography.fontSize+'px');doc.documentElement.style.setProperty('--writing-line-height',typography.lineHeight);doc.documentElement.style.setProperty('--writing-paragraph-gap',typography.paragraphGap+'em')}},[ready,typography,chromeTitle,chromeDate]);
  const insert=async html=>{try{await insertCanvasBlock(editor.current,html,caret.current);caret.current=null;notify('선택한 요소 아래에 넣었습니다. 끌어서 위치를 바꿀 수 있습니다.')}catch(e){notify(e.message)}};
+ async function uploadVideo(file){
+  if(!file)return;
+  const extension=file.name.split('.').pop()?.toLowerCase(),types={mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',m4v:'video/x-m4v'},contentType=types[extension];
+  if(!contentType||file.size>500*1024*1024){notify('MP4·WebM·MOV·M4V 영상 파일을 파일당 500MB 이하로 올려 주세요.');return}
+  if(uploadLock.current)return;
+  uploadLock.current=true;setUploading(true);const position=captureCanvasCaret(editor.current);if(position)caret.current=position;callbacks.current.onBusyChange?.(true);
+  try{
+   let posterURL='';
+   try{notify('첫 프레임 썸네일을 만드는 중…');const poster=await firstFrame(file);const uploadedPoster=await uploadBlob('portfolio-posters/'+crypto.randomUUID()+'.jpg',poster,{access:'public',handleUploadUrl:'/api/portfolio-video',contentType:'image/jpeg'});posterURL=uploadedPoster.url}catch(error){notify('썸네일 생성은 건너뛰고 영상을 업로드합니다.')}
+   notify('영상을 저장 공간에 업로드하는 중…');
+   const uploaded=await uploadBlob('portfolio-videos/'+crypto.randomUUID()+'.'+extension,file,{access:'public',handleUploadUrl:'/api/portfolio-video',multipart:true,contentType});
+   const posterAttribute=posterURL?' poster="'+escapeHTML(posterURL)+'"':'';
+   await insertCanvasBlock(editor.current,'<video controls playsinline preload="metadata" src="'+escapeHTML(uploaded.url)+'"'+posterAttribute+' style="display:block;width:100%;height:auto"></video>',caret.current);caret.current=null;
+   notify(posterURL?'영상과 첫 프레임 썸네일을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.':'영상을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.');
+  }catch(error){notify(error instanceof Error?error.message:'영상 업로드를 완료하지 못했습니다.')}
+  finally{uploadLock.current=false;setUploading(false);callbacks.current.onBusyChange?.(false)}
+ }
  async function upload(files,immediate=false){
   if(uploadLock.current||!files.length)return;if(files.length>8||files.some(f=>!/^image\/(jpeg|png|gif|webp|avif)$/.test(f.type))){notify('사진은 한 번에 8개까지 선택해 주세요.');return}
   uploadLock.current=true;setUploading(true);const position=captureCanvasCaret(editor.current);if(position)caret.current=position;callbacks.current.onBusyChange?.(true);notify('사진을 사이트에 업로드하는 중…');
@@ -90,7 +118,7 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
  return <div className={'visual-editor'+(editingText?' is-writing':'')} onMouseDownCapture={()=>{const current=captureCanvasCaret(editor.current);if(current)caret.current=current}} onMouseDown={e=>{if(!e.target.closest('.canvas-host'))e.stopPropagation()}}>
   <div className="canvas-toolbar" aria-label="페이지 편집 도구" role="toolbar">
    <button type="button" disabled={locked} onMouseDown={e=>e.preventDefault()} onClick={()=>file.current?.click()}>사진</button><button type="button" disabled={locked} onClick={()=>insert('<p data-gjs-type="text" style="min-height:1.4em"><br></p>')}>글</button>
-   <button type="button" disabled={locked} onMouseDown={e=>e.preventDefault()} onClick={async()=>{try{await makeTextColumns(editor.current,lastText.current)}catch(e){notify(e.message)}}}>텍스트 2열</button><button type="button" disabled={locked} onClick={video}>영상</button><button type="button" disabled={locked} onClick={()=>insert('<hr>')}>구분선</button><button type="button" disabled={locked} onClick={()=>insert('<table style="border-collapse:collapse;width:100%"><tbody>'+Array.from({length:2},()=>'<tr>'+Array.from({length:2},()=>'<td style="border:1px solid #bbb;padding:10px"><p data-gjs-type="text"><br></p></td>').join('')+'</tr>').join('')+'</tbody></table>')}>표</button>
+   <button type="button" disabled={locked} onMouseDown={e=>e.preventDefault()} onClick={async()=>{try{await makeTextColumns(editor.current,lastText.current)}catch(e){notify(e.message)}}}>텍스트 2열</button><button type="button" disabled={locked} onClick={video}>영상 주소</button><button type="button" disabled={locked} onMouseDown={e=>e.preventDefault()} onClick={()=>videoFile.current?.click()}>영상 파일</button><button type="button" disabled={locked} onClick={()=>insert('<hr>')}>구분선</button><button type="button" disabled={locked} onClick={()=>insert('<table style="border-collapse:collapse;width:100%"><tbody>'+Array.from({length:2},()=>'<tr>'+Array.from({length:2},()=>'<td style="border:1px solid #bbb;padding:10px"><p data-gjs-type="text"><br></p></td>').join('')+'</tr>').join('')+'</tbody></table>')}>표</button>
    <span className="toolbar-spacer"/><button type="button" aria-pressed={device==='desktop'} onClick={()=>{setDevice('desktop');editor.current?.Devices.select('desktop')}}>PC</button><button type="button" aria-pressed={device==='mobile'} onClick={()=>{setDevice('mobile');editor.current?.Devices.select('mobile')}}>모바일</button>
   </div>
   <div className="canvas-toolbar text-tools" aria-label="텍스트 서식" role="toolbar" onMouseDown={e=>{e.stopPropagation();if(e.target.tagName==='BUTTON')e.preventDefault()}}>
@@ -110,7 +138,7 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
   <p className="canvas-hint">본문을 클릭해 입력하세요. 텍스트 2열을 누르면 바로 좌우로 작성할 수 있습니다.</p>
   <section className="canvas-attachments" ref={shelf} aria-label="첨부 사진">
    <div className="shelf-heading"><h3>첨부 사진 <small>{items.length}</small></h3><button type="button" disabled={locked} onClick={()=>file.current?.click()}>사진 업로드</button></div>
-   <input hidden type="file" ref={file} aria-label="사진 업로드" multiple accept="image/jpeg,image/png,image/gif,image/webp,image/avif" onChange={e=>{const files=Array.from(e.target.files||[]);e.target.value='';upload(files,true)}}/>
+   <input hidden type="file" ref={file} aria-label="사진 업로드" multiple accept="image/jpeg,image/png,image/gif,image/webp,image/avif" onChange={e=>{const files=Array.from(e.target.files||[]);e.target.value='';upload(files,true)}}/><input hidden type="file" ref={videoFile} aria-label="영상 파일 업로드" accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mp4,.webm,.mov,.m4v" onChange={e=>{const selected=e.target.files?.[0];e.target.value='';uploadVideo(selected)}}/>
    {items.length>12&&<input type="search" aria-label="사진 검색" placeholder="파일 이름 또는 image 번호" value={search} onChange={e=>setSearch(e.target.value)}/>}
    <div className="attachment-strip">{photos.map(i=><button type="button" className="attachment-photo" key={i.ref} aria-label={'첨부 '+i.ref} aria-pressed={chosen.includes(i.ref)} disabled={locked} onClick={()=>setChosen(current=>current.includes(i.ref)?current.filter(v=>v!==i.ref):[...current.slice(-1),i.ref])}><img loading="lazy" src={i.src.startsWith(BASE+'assets/')?RAW+i.src.slice(BASE.length):i.src} alt={i.name}/><span>{'{'+i.ref+'}'}</span></button>)}</div>
    {items.length>12&&!all&&!search&&<button type="button" onClick={()=>setAll(true)}>전체 사진 보기</button>}
