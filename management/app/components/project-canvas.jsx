@@ -14,16 +14,46 @@ function PhotoSpacingField({target,property,label,disabled}){
  return <label style={{display:'inline-flex',alignItems:'center',gap:6,margin:0}}>{label}<input type="number" min="0" max="240" step="1" aria-label={label} disabled={disabled} value={value} style={{width:72,margin:0,padding:'4px 6px'}} onChange={e=>{setValue(e.target.value);setPhotoSpacing(target,property,e.target.value)}} onBlur={()=>{if(value==='')setValue(String(spacingValue(target,property)))}}/>px</label>;
 }
 const BASE='https://goya-jin.github.io/portfolio/',RAW='https://raw.githubusercontent.com/goya-jin/portfolio/main/';
-async function firstFrame(file){
- const objectURL=URL.createObjectURL(file),video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='auto';video.src=objectURL;
- try{
-  await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('첫 프레임을 읽지 못했습니다.')),12000);video.addEventListener('loadeddata',()=>{clearTimeout(timeout);resolve()},{once:true});video.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('이 영상의 첫 프레임을 읽지 못했습니다.'))},{once:true})});
-  if(!video.videoWidth||!video.videoHeight)throw Error('영상 프레임 크기를 확인하지 못했습니다.');
-  const scale=Math.min(1,640/video.videoWidth),canvas=document.createElement('canvas');canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
-  const blob=await new Promise((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(Error('썸네일을 만들지 못했습니다.')),'image/jpeg',0.82));
-  return new File([blob],file.name.replace(/\.[^.]+$/,'')+'-poster.jpg',{type:'image/jpeg'});
- }finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(objectURL)}
+async function waitForMediaEvent(media,eventName,timeoutMs=12000){
+ return new Promise((resolve,reject)=>{const finish=fn=>event=>{clearTimeout(timer);media.removeEventListener(eventName,onDone);media.removeEventListener('error',onError);fn(event)};const onDone=finish(resolve),onError=finish(()=>reject(Error('영상 프레임을 읽지 못했습니다.'))),timer=setTimeout(()=>{media.removeEventListener(eventName,onDone);media.removeEventListener('error',onError);reject(Error('영상 프레임을 읽지 못했습니다.'))},timeoutMs);media.addEventListener(eventName,onDone,{once:true});media.addEventListener('error',onError,{once:true})});
 }
+async function seekMedia(video,time){
+ if(Math.abs(video.currentTime-time)<0.04)return;
+ const seeking=waitForMediaEvent(video,'seeked');video.currentTime=time;await seeking;
+}
+function frameScore(video){
+ const canvas=document.createElement('canvas');canvas.width=40;canvas.height=23;const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(video,0,0,canvas.width,canvas.height);
+ const pixels=context.getImageData(0,0,canvas.width,canvas.height).data;let sum=0,visible=0,count=pixels.length/4;
+ for(let i=0;i<pixels.length;i+=4){const luminance=(pixels[i]*0.2126+pixels[i+1]*0.7152+pixels[i+2]*0.0722);sum+=luminance;if(luminance>18)visible++}
+ return {mean:sum/count,visible:visible/count};
+}
+async function makeVideoPoster(video,name){
+ const duration=Number.isFinite(video.duration)?video.duration:0;
+ const candidates=[0,0.2,0.5,0.8,1.2,1.8,2.5,3.5,5,7,9].filter((time,index)=>time===0||time<duration-0.04);
+ if(!candidates.length)candidates.push(0);
+ let best={time:candidates[0],score:-1},chosen=candidates[0];
+ for(const time of candidates){
+  try{await seekMedia(video,time)}catch{continue}
+  const score=frameScore(video),combined=score.mean+score.visible*36;if(combined>best.score)best={time,score:combined};
+  if(score.mean>16&&score.visible>0.1){chosen=time;break}
+  chosen=best.time;
+ }
+ await seekMedia(video,chosen);
+ const scale=Math.min(1,640/video.videoWidth),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(video.videoWidth*scale));canvas.height=Math.max(1,Math.round(video.videoHeight*scale));canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+ const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('썸네일 이미지를 만들지 못했습니다.')),'image/jpeg',0.82));
+ return new File([blob],name,{type:'image/jpeg'});
+}
+async function posterFromFile(file){
+ const source=URL.createObjectURL(file),video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='auto';
+ try{const loaded=waitForMediaEvent(video,'loadeddata');video.src=source;await loaded;if(!video.videoWidth||!video.videoHeight)throw Error('영상 프레임 크기를 확인하지 못했습니다.');return await makeVideoPoster(video,file.name.replace(/\\.[^.]+$/,'')+'-poster.jpg')}
+ finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(source)}
+}
+async function posterFromURL(source,name){
+ const video=document.createElement('video');video.crossOrigin='anonymous';video.muted=true;video.playsInline=true;video.preload='auto';
+ try{const loaded=waitForMediaEvent(video,'loadeddata');video.src=source;await loaded;if(!video.videoWidth||!video.videoHeight)throw Error('영상 프레임 크기를 확인하지 못했습니다.');return await makeVideoPoster(video,name)}
+ finally{video.pause();video.removeAttribute('src');video.load()}
+}
+
 export default function ProjectCanvas({document:source,path,sha,disabled=false,onChange,onReady,onMessage,onBusyChange,onDirty,typography,chromeTitle,chromeDate,demo=false,initialItems=[]}){
  const lastText=useRef(null),uploadLock=useRef(false),caret=useRef(null),host=useRef(null),editor=useRef(null),shelf=useRef(null),file=useRef(null),videoFile=useRef(null),catalog=useRef([]),callbacks=useRef({onChange,onReady,onMessage,onBusyChange,onDirty});callbacks.current={onChange,onReady,onMessage,onBusyChange,onDirty};
  const [editingText,setEditingText]=useState(false);
@@ -90,13 +120,25 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
   uploadLock.current=true;setUploading(true);const position=captureCanvasCaret(editor.current);if(position)caret.current=position;callbacks.current.onBusyChange?.(true);
   try{
    let posterURL='';
-   try{notify('첫 프레임 썸네일을 만드는 중…');const poster=await firstFrame(file);const uploadedPoster=await uploadBlob('portfolio-posters/'+crypto.randomUUID()+'.jpg',poster,{access:'public',handleUploadUrl:'/api/portfolio-video',contentType:'image/jpeg'});posterURL=uploadedPoster.url}catch(error){notify('썸네일 생성은 건너뛰고 영상을 업로드합니다.')}
+   try{notify('첫 화면이 보이는 시점으로 썸네일을 만드는 중…');const poster=await posterFromFile(file);const uploadedPoster=await uploadBlob('portfolio-posters/'+crypto.randomUUID()+'.jpg',poster,{access:'public',handleUploadUrl:'/api/portfolio-video',contentType:'image/jpeg'});posterURL=uploadedPoster.url}catch(error){notify('썸네일 생성은 건너뛰고 영상을 업로드합니다.')}
    notify('영상을 저장 공간에 업로드하는 중…');
    const uploaded=await uploadBlob('portfolio-videos/'+crypto.randomUUID()+'.'+extension,file,{access:'public',handleUploadUrl:'/api/portfolio-video',multipart:true,contentType});
    const posterAttribute=posterURL?' poster="'+escapeHTML(posterURL)+'"':'';
    await insertCanvasBlock(editor.current,'<video controls playsinline preload="metadata" src="'+escapeHTML(uploaded.url)+'"'+posterAttribute+' style="display:block;width:100%;height:auto"></video>',caret.current);caret.current=null;
-   notify(posterURL?'영상과 첫 프레임 썸네일을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.':'영상을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.');
+   notify(posterURL?'영상과 화면이 보이는 프레임 썸네일을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.':'영상을 넣었습니다. 저장·사이트 반영을 눌러 공개하세요.');
   }catch(error){notify(error instanceof Error?error.message:'영상 업로드를 완료하지 못했습니다.')}
+  finally{uploadLock.current=false;setUploading(false);callbacks.current.onBusyChange?.(false)}
+ }
+ async function regeneratePoster(){
+  if(!videoSelection||uploadLock.current)return;
+  const source=videoSelection.getAttributes().src||'';if(!source){notify('영상 주소를 확인할 수 없습니다.');return}
+  uploadLock.current=true;setUploading(true);callbacks.current.onBusyChange?.(true);
+  try{
+   notify('검은 리더를 건너뛰어 썸네일을 만드는 중…');
+   const poster=await posterFromURL(new URL(source,BASE).href,'video-poster.jpg');
+   const uploaded=await uploadBlob('portfolio-posters/'+crypto.randomUUID()+'.jpg',poster,{access:'public',handleUploadUrl:'/api/portfolio-video',contentType:'image/jpeg'});
+   videoSelection.addAttributes({poster:uploaded.url});notify('썸네일을 바꿨습니다. 저장·사이트 반영을 눌러 공개하세요.');
+  }catch(error){notify(error instanceof Error?error.message:'썸네일을 다시 만들지 못했습니다. 영상 호스트의 CORS 설정을 확인해 주세요.')}
   finally{uploadLock.current=false;setUploading(false);callbacks.current.onBusyChange?.(false)}
  }
  async function upload(files,immediate=false){
@@ -114,6 +156,7 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
  function link(){const url=window.prompt('연결할 주소 · 비우면 링크 해제');if(url===null)return;if(!url.trim())action('unlink');else if(/^(https?:\/\/|mailto:)/i.test(url))action('createLink',url.trim());else notify('https:// 또는 mailto:로 시작하는 주소를 넣어 주세요.')}
  function video(){const url=window.prompt('YouTube 또는 Vimeo 주소');if(!url)return;let src='';try{const u=new URL(url),id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||/^\/(?:embed|shorts)\/([^/]+)/.exec(u.pathname)?.[1];if(['youtu.be','youtube.com','www.youtube.com'].includes(u.hostname)&&/^[\w-]{11}$/.test(id||''))src='https://www.youtube.com/embed/'+id;else if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(u.hostname)&&/\d+/.test(u.pathname))src='https://player.vimeo.com/video/'+u.pathname.match(/\d+/)[0]}catch{}if(!src)return notify('YouTube 또는 Vimeo 영상 주소를 확인해 주세요.');insert(`<iframe src="${src}" title="영상" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0"></iframe>`)}
  const image=selection?.get('tagName')==='img'?selection:selection?.get('tagName')==='figure'?selection.find('img')[0]:null;
+ const videoSelection=selection?.get('tagName')==='video'?selection:null;
  const simpleColumns=textColumns(selection),columns=nearestColumns(selection),photoLayout=photoSpacingTarget(selection),photoRow=photoLayout&&(photoLayout.get('tagName')==='column-set'||photoLayout.getAttributes()['data-visual-photos']||/(?:^|\s)gallery(?:\s|$)/.test(photoLayout.getAttributes().class||''));
  const locked=disabled||!ready||uploading,matching=items.filter(i=>(i.name+' '+i.ref).toLowerCase().includes(search.toLowerCase())),photos=all||search?matching:matching.slice(-12);
  return <div className={'visual-editor'+(editingText?' is-writing':'')} onMouseDownCapture={()=>{const current=captureCanvasCaret(editor.current);if(current)caret.current=current}} onMouseDown={e=>{if(!e.target.closest('.canvas-host'))e.stopPropagation()}}>
@@ -131,6 +174,7 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
    <details className="toolbar-more"><summary>더보기</summary><div><button type="button" onClick={()=>insert('<div data-writing-bubble="true" style="'+BUBBLE_STYLE+'"><p data-gjs-type="text" style="min-height:1.4em"><br></p></div>')}>말풍선</button><button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>action('formatBlock','blockquote')}>인용문</button><button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>action('removeFormat')}>서식 지우기</button><select aria-label="줄 간격" defaultValue="" onChange={e=>{const c=selectedBlock(editor.current);if(c&&c!==mainComponent(editor.current))c.addStyle({'line-height':e.target.value});e.target.value=''}}><option value="" disabled>줄 간격</option>{[1.3,1.4,1.6,1.8,2].map(n=><option key={n}>{n}</option>)}</select></div></details>
    <span className="toolbar-spacer"/><button type="button" disabled={locked} onClick={()=>editor.current?.UndoManager.undo()}>되돌리기</button><button type="button" disabled={locked} onClick={()=>editor.current?.UndoManager.redo()}>다시 실행</button>
   </div>
+  {videoSelection&&<div className="selection-tools" role="group" aria-label="영상 썸네일"><span>선택한 영상</span><button type="button" disabled={locked} onClick={regeneratePoster}>썸네일 다시 만들기</button><span className="muted">검은 시작 화면을 건너뛰어 프레임을 선택합니다.</span></div>}
   {image&&<div className="selection-tools"><span>선택한 사진</span><select aria-label="선택한 사진 너비" value={image.parent()?.getStyle().width||'100%'} onChange={e=>image.parent()?.addStyle({width:e.target.value})}>{['100%','75%','50%','25%'].map(v=><option key={v}>{v}</option>)}</select><button type="button" onClick={()=>{if(!pairNextPhoto(editor.current))notify('바로 다음에도 사진이 있어야 나란히 묶을 수 있습니다.')}}>다음 사진과 나란히</button><button type="button" onClick={()=>splitPhotoRow(editor.current)}>세로로 분리</button><button type="button" onClick={()=>{const parent=image.parent(),figure=parent?.get('tagName')==='figure'?parent:null;if(!figure)return;let caption=figure.find('figcaption')[0];if(!caption)caption=figure.append({tagName:'figcaption',type:'text',content:'<br>'})[0];editor.current.select(caption);caption.trigger('active')}}>캡션 편집</button></div>}
   {photoLayout&&<div className="selection-tools" role="group" aria-label="사진 간격"><span>{photoRow?'사진 묶음 간격':'사진 간격'}</span>{[['margin-top','위 여백'],['margin-bottom','아래 여백'],...(photoRow?[['column-gap','가로 간격'],['row-gap','세로 간격']]:[])].map(([property,label])=><PhotoSpacingField key={photoLayout.cid+property} target={photoLayout} property={property} label={label} disabled={locked}/>)}</div>}
   {simpleColumns&&<div className="selection-tools" role="group" aria-label="텍스트 2열 배치"><span>텍스트 2열</span><select aria-label="텍스트 열 너비" disabled={locked} value={simpleColumns.getAttributes()['data-text-ratio']||'equal'} onChange={e=>{setTextRatio(simpleColumns,e.target.value);refreshSelection(n=>n+1)}}><option value="equal">같은 너비</option><option value="left">왼쪽 넓게</option><option value="right">오른쪽 넓게</option></select>{[['column-gap','열 사이 간격'],['margin-top','텍스트 위 여백'],['margin-bottom','텍스트 아래 여백']].map(([property,label])=><PhotoSpacingField key={simpleColumns.cid+property} target={simpleColumns} property={property} label={label} disabled={locked}/>)}<button type="button" disabled={locked} onMouseDown={e=>e.preventDefault()} onClick={async()=>{try{await mergeTextColumns(editor.current,lastText.current)}catch(e){notify(e.message)}}}>1열로 합치기</button></div>}
