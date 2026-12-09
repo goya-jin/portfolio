@@ -23,6 +23,7 @@ export function cleanCanvasHTML(html){
 export function applyCanvas(html,canvas){
  if(!canvas)throw Error('페이지 내용을 확인해 주세요.');validateCanvasCSS(canvas.css);
  const $=load(html),content=load(cleanCanvasHTML(canvas.html),null,false);
+ content('iframe[src]').each((_,el)=>{try{const url=new URL(content(el).attr('src'));if(['youtube.com','www.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(url.hostname)&&url.pathname.startsWith('/embed/'))content(el).attr('referrerpolicy','strict-origin-when-cross-origin')}catch{}});
  content('img,a,video,audio,source').each((_,el)=>{const n=content(el),key=el.name==='a'?'href':'src',value=n.attr(key)||'';if(value.startsWith(BASE))n.attr(key,value.slice(BASE.length));});
  content('[data-project-hidden="true"]').attr('hidden','').each((_,el)=>content(el).attr('style',(content(el).attr('style')||'')+';display:none!important'));
  content('[data-gjs-type],[data-gjs-highlightable]').removeAttr('data-gjs-type data-gjs-highlightable');
