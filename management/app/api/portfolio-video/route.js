@@ -11,7 +11,7 @@ export async function POST(request){
   }
   const result=await handleUpload({body,request,onBeforeGenerateToken:async pathname=>{
    if(pathname.startsWith('portfolio-videos/')){
-    if(!/\\.(mp4|webm|mov|m4v)$/i.test(pathname))throw Error('영상 파일 형식을 확인해 주세요.');
+    if(!/\.(mp4|webm|mov|m4v)$/i.test(pathname))throw Error('영상 파일 형식을 확인해 주세요.');
     return {allowedContentTypes:videoTypes,maximumSizeInBytes:videoMaximum,addRandomSuffix:true,cacheControlMaxAge:31536000};
    }
    if(pathname.startsWith('portfolio-posters/')){
