@@ -83,9 +83,12 @@ def has_group_content(html):
 
 def split_body(title, date_value, first, second):
     return (f'<section class="reading-document"><header class="reading-post-heading"><h1>{e(title)}</h1><p><time datetime="{e(date_value)}">{e(date_value)}</time></p></header>'
-            '<div class="writing-reading-columns">'
-            '<section class="writing-reading-panel" role="region" tabindex="0" aria-label="그룹 1 본문"><article id="writing-group-1">' + first + '</article></section>'
-            '<section class="writing-reading-panel" role="region" tabindex="0" aria-label="그룹 2 본문"><article id="writing-group-2">' + second + '</article></section>'
+            '<div class="writing-group-tabs" role="group" aria-label="언어 선택">'
+            '<button type="button" id="writing-group-tab-1" data-group="1" aria-pressed="true">(KOR)</button>'
+            '<button type="button" id="writing-group-tab-2" data-group="2" aria-pressed="false">(ENG)</button>'
+            '</div><div class="writing-reading-columns">'
+            '<section class="writing-reading-panel" id="writing-group-panel-1" data-writing-group="1" data-mobile-active role="tabpanel" tabindex="0" aria-labelledby="writing-group-tab-1"><article id="writing-group-1">' + first + '</article></section>'
+            '<section class="writing-reading-panel" id="writing-group-panel-2" data-writing-group="2" role="tabpanel" tabindex="0" aria-labelledby="writing-group-tab-2"><article id="writing-group-2">' + second + '</article></section>'
             '</div></section>')
 
 
@@ -97,6 +100,22 @@ def page(title, body, depth=0, current='', custom_css='', splitView=False):
     variables = typography()
     html_style = f' style="{variables}"' if variables else ''
     social_script = '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' if 'twitter-tweet' in body and 'platform.twitter.com/widgets.js' not in body else ''
+    split_script = """<script>
+document.querySelectorAll('.writing-group-tabs').forEach(tabs => {
+  const post = tabs.closest('.split-post');
+  if (!post) return;
+  tabs.querySelectorAll('button[data-group]').forEach(button => {
+    button.addEventListener('click', () => {
+      const group = button.dataset.group;
+      tabs.querySelectorAll('button[data-group]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+      post.querySelectorAll('.writing-reading-panel').forEach(panel => {
+        if (panel.dataset.writingGroup === group) panel.setAttribute('data-mobile-active', '');
+        else panel.removeAttribute('data-mobile-active');
+      });
+    });
+  });
+});
+</script>""" if splitView else ''
     css_version = hashlib.sha256((DEST / "writing.css").read_bytes()).hexdigest()[:12]
     nav = ' · '.join(f'<a href="{href}"' + (' aria-current="page"' if label == current else '') + f'>{label}</a>' for label, href in [('About', prefix+'../info.html'), ('Posts', prefix+'index.html'), ('Portfolio', prefix+'../index.html')])
     body_class = ' class="split-post"' if splitView else ''
@@ -105,7 +124,7 @@ def page(title, body, depth=0, current='', custom_css='', splitView=False):
 <title>{e(title)} — Goya Jin</title><meta name="description" content="Goya Jin의 글과 기록.">
 <link rel="stylesheet" href="{prefix}writing.css?v={css_version}">{post_style}</head>
 <body{body_class}><header><p><a href="{prefix}index.html">~goya jin</a></p><nav aria-label="주요 메뉴">{nav}</nav></header>
-<main id="content">{body}</main><footer><hr><p>Goya Jin · <a href="mailto:09190kk@gmail.com">Email</a></p></footer>{social_script}</body></html>'''
+<main id="content">{body}</main><footer><hr><p>Goya Jin · <a href="mailto:09190kk@gmail.com">Email</a></p></footer>{social_script}{split_script}</body></html>'''
 
 def row(p):
     return f'<li><time datetime="{p["date"]}">{p["date"]}</time> — <a href="{p["slug"]}/index.html">{e(p["title"])}</a></li>'
