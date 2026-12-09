@@ -106,3 +106,11 @@ function pairAdjacentPortraitVideos() {
 const projectVideos = Array.from(document.querySelectorAll('main video'));
 projectVideos.forEach(video => video.addEventListener('loadedmetadata', pairAdjacentPortraitVideos));
 pairAdjacentPortraitVideos();
+
+// Instagram's copied embed markup is a placeholder until embed.js processes it.
+if(document.querySelector('blockquote.instagram-media')){
+  const processInstagram=()=>window.instgrm?.Embeds?.process?.();
+  const existing=document.querySelector('script[src*="instagram.com/embed.js"]');
+  if(existing){existing.addEventListener('load',processInstagram,{once:true});processInstagram()}
+  else{const script=document.createElement('script');script.async=true;script.src='https://www.instagram.com/embed.js';script.onload=processInstagram;document.body.append(script)}
+}
