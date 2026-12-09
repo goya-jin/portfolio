@@ -52,3 +52,40 @@ if(emailLink){
     if(!panel.hidden&&!panel.contains(event.target)&&!emailLink.contains(event.target))close();
   });
 }
+
+
+// Pair adjacent portrait videos so consecutive vertical clips share a row.
+function pairAdjacentPortraitVideos() {
+  const isPortrait = video => video.videoWidth > 0 && video.videoHeight / video.videoWidth > 1.12;
+  const parents = new Set(Array.from(document.querySelectorAll('main video')).map(video => video.parentElement).filter(Boolean));
+
+  for (const parent of parents) {
+    for (const first of Array.from(parent.children)) {
+      if (first.tagName !== 'VIDEO' || first.dataset.portraitPaired || !isPortrait(first)) continue;
+
+      const firstCaption = first.nextElementSibling?.tagName === 'P' ? first.nextElementSibling : null;
+      const second = firstCaption ? firstCaption.nextElementSibling : first.nextElementSibling;
+      if (second?.tagName !== 'VIDEO' || second.dataset.portraitPaired || !isPortrait(second)) continue;
+      const secondCaption = second.nextElementSibling?.tagName === 'P' ? second.nextElementSibling : null;
+
+      const pair = document.createElement('div');
+      pair.className = 'portrait-video-pair';
+      const firstItem = document.createElement('div');
+      const secondItem = document.createElement('div');
+      firstItem.className = secondItem.className = 'portrait-video-item';
+
+      parent.insertBefore(pair, first);
+      pair.append(firstItem, secondItem);
+      firstItem.append(first);
+      if (firstCaption) firstItem.append(firstCaption);
+      secondItem.append(second);
+      if (secondCaption) secondItem.append(secondCaption);
+      first.dataset.portraitPaired = 'true';
+      second.dataset.portraitPaired = 'true';
+    }
+  }
+}
+
+const projectVideos = Array.from(document.querySelectorAll('main video'));
+projectVideos.forEach(video => video.addEventListener('loadedmetadata', pairAdjacentPortraitVideos));
+pairAdjacentPortraitVideos();
