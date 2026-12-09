@@ -104,6 +104,12 @@ def page(title, body, depth=0, current='', custom_css='', splitView=False):
 document.querySelectorAll('.writing-group-tabs').forEach(tabs => {
   const post = tabs.closest('.split-post');
   if (!post) return;
+  post.querySelectorAll('.writing-reading-panel > article').forEach(article => {
+    const label = article.firstElementChild;
+    if (label && /^\\((?:KOR|ENG)\\)$/i.test(label.textContent.trim())) {
+      label.classList.add('writing-group-label');
+    }
+  });
   tabs.querySelectorAll('button[data-group]').forEach(button => {
     button.addEventListener('click', () => {
       const group = button.dataset.group;
