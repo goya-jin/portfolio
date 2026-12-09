@@ -72,7 +72,7 @@ main .freeze-frame-list{gap:12px}
  main{padding:6px 12px 12px}
  aside{padding:0 12px 24px}
  .mobile-header{padding:6px 12px}
- .nav-section li>a,.nav-unavailable{min-height:32px;padding:10px 0}
+ .nav-section li>a,.nav-unavailable{min-height:0;padding:0 0 3px}
  .nav-section h2{margin-bottom:4px}
  .nav-header{margin-bottom:24px}
 }
