@@ -24,19 +24,15 @@ async function seekMedia(video,time){
 function frameScore(video){
  const canvas=document.createElement('canvas');canvas.width=40;canvas.height=23;const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(video,0,0,canvas.width,canvas.height);
  const pixels=context.getImageData(0,0,canvas.width,canvas.height).data;let sum=0,visible=0,count=pixels.length/4;
- for(let i=0;i<pixels.length;i+=4){const luminance=(pixels[i]*0.2126+pixels[i+1]*0.7152+pixels[i+2]*0.0722);sum+=luminance;if(luminance>18)visible++}
+ for(let i=0;i<pixels.length;i+=4){const luminance=(pixels[i]*0.2126+pixels[i+1]*0.7152+pixels[i+2]*0.0722);sum+=luminance;if(luminance>24)visible++}
  return {mean:sum/count,visible:visible/count};
 }
 async function makeVideoPoster(video,name){
- const duration=Number.isFinite(video.duration)?video.duration:0;
- const candidates=[0,0.2,0.5,0.8,1.2,1.8,2.5,3.5,5,7,9].filter((time,index)=>time===0||time<duration-0.04);
- if(!candidates.length)candidates.push(0);
- let best={time:candidates[0],score:-1},chosen=candidates[0];
- for(const time of candidates){
-  try{await seekMedia(video,time)}catch{continue}
-  const score=frameScore(video),combined=score.mean+score.visible*36;if(combined>best.score)best={time,score:combined};
-  if(score.mean>16&&score.visible>0.1){chosen=time;break}
-  chosen=best.time;
+ const duration=Number.isFinite(video.duration)?video.duration:0,horizon=duration>0?Math.max(0,Math.min(10,duration-0.05)):8,step=0.25;
+ let best={time:0,score:-1},chosen=0;
+ for(let time=0;time<=horizon+0.001;time+=step){
+  const sample=Math.min(time,horizon);
+  try{if(sample>0)await seekMedia(video,sample);const score=frameScore(video),combined=score.mean+score.visible*50;if(combined>best.score)best={time:sample,score:combined};if(score.mean>9&&score.visible>0.06){chosen=sample;break}chosen=best.time}catch{continue}
  }
  await seekMedia(video,chosen);
  const scale=Math.min(1,640/video.videoWidth),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(video.videoWidth*scale));canvas.height=Math.max(1,Math.round(video.videoHeight*scale));canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
@@ -129,17 +125,31 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
   }catch(error){notify(error instanceof Error?error.message:'영상 업로드를 완료하지 못했습니다.')}
   finally{uploadLock.current=false;setUploading(false);callbacks.current.onBusyChange?.(false)}
  }
+ async function regeneratePosterFor(component){
+  const source=component?.getAttributes().src||'';if(!source)throw Error('영상 주소를 확인할 수 없습니다.');
+  const poster=await posterFromURL(new URL(source,BASE).href,'video-poster.jpg');
+  const uploaded=await uploadBlob('portfolio-posters/'+crypto.randomUUID()+'.jpg',poster,{access:'public',handleUploadUrl:'/api/portfolio-video',contentType:'image/jpeg'});
+  component.addAttributes({poster:uploaded.url});
+ }
  async function regeneratePoster(){
   if(!videoSelection||uploadLock.current)return;
-  const source=videoSelection.getAttributes().src||'';if(!source){notify('영상 주소를 확인할 수 없습니다.');return}
   uploadLock.current=true;setUploading(true);callbacks.current.onBusyChange?.(true);
-  try{
-   notify('검은 리더를 건너뛰어 썸네일을 만드는 중…');
-   const poster=await posterFromURL(new URL(source,BASE).href,'video-poster.jpg');
-   const uploaded=await uploadBlob('portfolio-posters/'+crypto.randomUUID()+'.jpg',poster,{access:'public',handleUploadUrl:'/api/portfolio-video',contentType:'image/jpeg'});
-   videoSelection.addAttributes({poster:uploaded.url});notify('썸네일을 바꿨습니다. 저장·사이트 반영을 눌러 공개하세요.');
-  }catch(error){notify(error instanceof Error?error.message:'썸네일을 다시 만들지 못했습니다. 영상 호스트의 CORS 설정을 확인해 주세요.')}
+  try{notify('검은 시작 화면을 건너뛰어 썸네일을 만드는 중…');await regeneratePosterFor(videoSelection);notify('썸네일을 바꿨습니다. 저장·사이트 반영을 눌러 공개하세요.')}
+  catch(error){notify(error instanceof Error?error.message:'썸네일을 다시 만들지 못했습니다. 영상 호스트의 CORS 설정을 확인해 주세요.')}
   finally{uploadLock.current=false;setUploading(false);callbacks.current.onBusyChange?.(false)}
+ }
+ async function regeneratePagePosters(){
+  const videos=(editor.current?.getWrapper().find('video')||[]).filter(component=>component.getAttributes().src);
+  if(!videos.length||uploadLock.current)return;
+  uploadLock.current=true;setUploading(true);callbacks.current.onBusyChange?.(true);
+  let completed=0,failed=0;
+  try{
+   for(let index=0;index<videos.length;index++){
+    try{notify('페이지 썸네일을 다시 만드는 중… '+(index+1)+'/'+videos.length);await regeneratePosterFor(videos[index]);completed++}
+    catch{failed++}
+   }
+   notify('썸네일 '+completed+'개를 교체했습니다.'+(failed?' '+failed+'개는 영상 호스트에서 프레임을 읽지 못했습니다.':'')+' 저장·사이트 반영을 눌러 공개하세요.')
+  }finally{uploadLock.current=false;setUploading(false);callbacks.current.onBusyChange?.(false)}
  }
  async function upload(files,immediate=false){
   if(uploadLock.current||!files.length)return;if(files.length>8||files.some(f=>!/^image\/(jpeg|png|gif|webp|avif)$/.test(f.type))){notify('사진은 한 번에 8개까지 선택해 주세요.');return}
@@ -174,7 +184,7 @@ export default function ProjectCanvas({document:source,path,sha,disabled=false,o
    <details className="toolbar-more"><summary>더보기</summary><div><button type="button" onClick={()=>insert('<div data-writing-bubble="true" style="'+BUBBLE_STYLE+'"><p data-gjs-type="text" style="min-height:1.4em"><br></p></div>')}>말풍선</button><button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>action('formatBlock','blockquote')}>인용문</button><button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>action('removeFormat')}>서식 지우기</button><select aria-label="줄 간격" defaultValue="" onChange={e=>{const c=selectedBlock(editor.current);if(c&&c!==mainComponent(editor.current))c.addStyle({'line-height':e.target.value});e.target.value=''}}><option value="" disabled>줄 간격</option>{[1.3,1.4,1.6,1.8,2].map(n=><option key={n}>{n}</option>)}</select></div></details>
    <span className="toolbar-spacer"/><button type="button" disabled={locked} onClick={()=>editor.current?.UndoManager.undo()}>되돌리기</button><button type="button" disabled={locked} onClick={()=>editor.current?.UndoManager.redo()}>다시 실행</button>
   </div>
-  {videoSelection&&<div className="selection-tools" role="group" aria-label="영상 썸네일"><span>선택한 영상</span><button type="button" disabled={locked} onClick={regeneratePoster}>썸네일 다시 만들기</button><span className="muted">검은 시작 화면을 건너뛰어 프레임을 선택합니다.</span></div>}
+  {videoSelection&&<div className="selection-tools" role="group" aria-label="영상 썸네일"><span>선택한 영상</span><button type="button" disabled={locked} onClick={regeneratePoster}>선택 영상 썸네일</button><button type="button" disabled={locked} onClick={regeneratePagePosters}>이 페이지 영상 전체</button><span className="muted">검은 시작 구간을 건너뛰어 첫 화면을 찾습니다.</span></div>}
   {image&&<div className="selection-tools"><span>선택한 사진</span><select aria-label="선택한 사진 너비" value={image.parent()?.getStyle().width||'100%'} onChange={e=>image.parent()?.addStyle({width:e.target.value})}>{['100%','75%','50%','25%'].map(v=><option key={v}>{v}</option>)}</select><button type="button" onClick={()=>{if(!pairNextPhoto(editor.current))notify('바로 다음에도 사진이 있어야 나란히 묶을 수 있습니다.')}}>다음 사진과 나란히</button><button type="button" onClick={()=>splitPhotoRow(editor.current)}>세로로 분리</button><button type="button" onClick={()=>{const parent=image.parent(),figure=parent?.get('tagName')==='figure'?parent:null;if(!figure)return;let caption=figure.find('figcaption')[0];if(!caption)caption=figure.append({tagName:'figcaption',type:'text',content:'<br>'})[0];editor.current.select(caption);caption.trigger('active')}}>캡션 편집</button></div>}
   {photoLayout&&<div className="selection-tools" role="group" aria-label="사진 간격"><span>{photoRow?'사진 묶음 간격':'사진 간격'}</span>{[['margin-top','위 여백'],['margin-bottom','아래 여백'],...(photoRow?[['column-gap','가로 간격'],['row-gap','세로 간격']]:[])].map(([property,label])=><PhotoSpacingField key={photoLayout.cid+property} target={photoLayout} property={property} label={label} disabled={locked}/>)}</div>}
   {simpleColumns&&<div className="selection-tools" role="group" aria-label="텍스트 2열 배치"><span>텍스트 2열</span><select aria-label="텍스트 열 너비" disabled={locked} value={simpleColumns.getAttributes()['data-text-ratio']||'equal'} onChange={e=>{setTextRatio(simpleColumns,e.target.value);refreshSelection(n=>n+1)}}><option value="equal">같은 너비</option><option value="left">왼쪽 넓게</option><option value="right">오른쪽 넓게</option></select>{[['column-gap','열 사이 간격'],['margin-top','텍스트 위 여백'],['margin-bottom','텍스트 아래 여백']].map(([property,label])=><PhotoSpacingField key={simpleColumns.cid+property} target={simpleColumns} property={property} label={label} disabled={locked}/>)}<button type="button" disabled={locked} onMouseDown={e=>e.preventDefault()} onClick={async()=>{try{await mergeTextColumns(editor.current,lastText.current)}catch(e){notify(e.message)}}}>1열로 합치기</button></div>}
