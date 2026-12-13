@@ -2060,8 +2060,13 @@
     "name": "vlcsnap-2026-12-08-14h22m03s687.jpg"
   },
   {
-    "name": "vlcsnap-2026-12-08-14h23m40s647.png",
+    "ref": "image413",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/31f9bf2eb6f7460daa79f2262f078aa5.png",
-    "ref": "image413"
+    "name": "vlcsnap-2026-12-08-14h23m40s647.png"
+  },
+  {
+    "name": "26.12.09.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/7edbf76353ac4518b2aacded4764f2a0.png",
+    "ref": "image414"
   }
 ]
