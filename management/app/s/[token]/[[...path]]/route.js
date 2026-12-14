@@ -1,7 +1,7 @@
 import {isActive,pagePath,rewritePage,SITE,REGISTRY,TOKEN} from '../../../../lib/share-links.mjs';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-const headers={'Cache-Control':'private, no-store, max-age=0','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer','Content-Type':'text/html; charset=utf-8'};
+const headers={'Cache-Control':'private, no-store, max-age=0','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'origin','Content-Type':'text/html; charset=utf-8'};
 function message(status,title,body){return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><body style="font:14px Arial,sans-serif;padding:40px"><h1 style="font-size:18px">'+title+'</h1><p>'+body+'</p></body></html>',{status,headers})}
 export async function GET(request,{params}){
  const {token,path=[]}=await params;

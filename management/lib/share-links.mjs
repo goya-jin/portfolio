@@ -17,12 +17,14 @@ function localURL(value,upstream){try{const u=new URL(value,upstream);return u.o
 export function rewritePage(html,path){
  const upstream=new URL(path,SITE),$=load(html);
  $('base,script#site-freshness,meta[http-equiv="refresh"]').remove();
- $('head').append('<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive">');
+ $('meta[name="referrer" i]').remove();
+ $('head').append('<meta name="referrer" content="origin"><meta name="robots" content="noindex, nofollow, noarchive">');
  $('a[href]').each((_,el)=>{const a=$(el),value=a.attr('href');if(!value||value.startsWith('#'))return;const u=localURL(value,upstream);if(!u)return;let target=pagePath(u.pathname.slice('/portfolio/'.length).split('/').filter(Boolean));if(target){const relative=posix.relative(posix.dirname(path),target)||posix.basename(target);a.attr('href',relative+u.search+u.hash)}else a.attr('href',u.href)});
  for(const attr of ['src','poster','data-src','data-poster','data-original','href']){
   const selector=attr==='href'?'link[href]':'['+attr+']';
   $(selector).each((_,el)=>{const e=$(el),v=e.attr(attr);if(!v||v.startsWith('#'))return;const u=localURL(v,upstream);if(u)e.attr(attr,u.href)});
  }
  $('[srcset]').each((_,el)=>{const e=$(el),v=e.attr('srcset');if(!v||v.includes('data:'))return;e.attr('srcset',v.split(',').map(part=>{const [url,...rest]=part.trim().split(/\s+/);const u=localURL(url,upstream);return [u?.href||url,...rest].join(' ')}).join(', '))});
+ $('iframe[src]').each((_,el)=>{const frame=$(el);try{const u=new URL(frame.attr('src'),upstream);if(['www.youtube.com','youtube.com','www.youtube-nocookie.com','youtube-nocookie.com'].includes(u.hostname))frame.attr('referrerpolicy','strict-origin-when-cross-origin')}catch{}});
  return $.html();
 }
