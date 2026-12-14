@@ -105,7 +105,7 @@ main [data-visual-photos="2"]{grid-template-columns:repeat(2,minmax(0,1fr));alig
 .project-accordion .nav-section summary::after{content:"+";display:inline-block;margin-left:.65em;font-weight:400}
 .project-accordion .nav-section details[open]>summary::after{content:"−"}
 .project-accordion .nav-section summary:focus-visible{outline:1px solid;outline-offset:4px}
-.project-accordion .nav-section details[open]>ul{padding-left:1rem;margin-top:4px;animation:nav-reveal 160ms ease-out}
+.project-accordion .nav-section details[open]>ul{padding-left:1rem;margin-top:4px}
 .project-accordion .nav-section li>a,.project-accordion .nav-section li>a:hover,.project-accordion .nav-section li>a[aria-current=page]{font-weight:400}
 .project-accordion .nav-section li>a:hover,.project-accordion .nav-section li>a[aria-current=page]{text-decoration:underline;text-underline-offset:.15em}
 @keyframes nav-reveal{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
@@ -114,3 +114,5 @@ main [data-visual-photos="2"]{grid-template-columns:repeat(2,minmax(0,1fr));alig
 /* Compact spacing between project categories. */
 .project-accordion .nav-section{margin-bottom:4px}
 .project-accordion .nav-section:last-child{margin-bottom:0}
+
+.project-accordion details[data-sliding="closing"]>summary::after{content:"+"}

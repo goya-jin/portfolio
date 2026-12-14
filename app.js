@@ -1,4 +1,33 @@
 
+/* Slide disclosure in both directions, keeping native keyboard controls. */
+(function(){
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.project-accordion details').forEach(detail=>{
+    const summary=detail.querySelector('summary');
+    let animation=null, target=detail.open;
+    summary.addEventListener('click',event=>{
+      if(reduced.matches||typeof detail.animate!=='function')return;
+      event.preventDefault();
+      const start=detail.getBoundingClientRect().height;
+      if(animation){animation.cancel();animation=null}
+      target=!target;
+      detail.open=true;
+      detail.style.height='auto';
+      const end=target?detail.getBoundingClientRect().height:summary.getBoundingClientRect().height;
+      detail.style.overflow='hidden';
+      detail.dataset.sliding=target?'opening':'closing';
+      animation=detail.animate([{height:start+'px'},{height:end+'px'}],{duration:230,easing:'cubic-bezier(.25,.7,.3,1)'});
+      animation.onfinish=()=>{
+        detail.open=target;
+        detail.style.removeProperty('height');
+        detail.style.removeProperty('overflow');
+        delete detail.dataset.sliding;
+        animation=null;
+      };
+    });
+  });
+})();
+
 // Remember expanded categories within this browser tab. Always reveal the current project.
 (function(){
   const sections=Array.from(document.querySelectorAll('.project-accordion details[data-nav-group]'));
