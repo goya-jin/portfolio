@@ -2130,8 +2130,13 @@
     "name": "re-copy.jpg"
   },
   {
-    "name": "pdf file for fig.png",
+    "ref": "image427",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/dce468e36cfd4b95a063058648a563fe.png",
-    "ref": "image427"
+    "name": "pdf file for fig.png"
+  },
+  {
+    "name": "bold 2.0 visual note.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/35fc9dfabec542e987937d610a28b077.jpg",
+    "ref": "image428"
   }
 ]
