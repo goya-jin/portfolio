@@ -2095,8 +2095,13 @@
     "name": "handwriting_claude.png"
   },
   {
-    "name": "chat GPT logo.png",
+    "ref": "image420",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/8a347bf33d8e4843b7925ffe12abd605.png",
-    "ref": "image420"
+    "name": "chat GPT logo.png"
+  },
+  {
+    "name": "bokdungee_art1.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/ab4276b1e6244e989b7f6856f13ed091.jpg",
+    "ref": "image421"
   }
 ]
