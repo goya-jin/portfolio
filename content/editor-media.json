@@ -2080,8 +2080,18 @@
     "name": "apology letter_blur.png"
   },
   {
-    "name": "nahoona_handwriting.png",
+    "ref": "image417",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/0a076a1d45644b58aa311da61f8ac834.png",
-    "ref": "image417"
+    "name": "nahoona_handwriting.png"
+  },
+  {
+    "name": "handwriting_chatGPT.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/15fe943e51704e678aa771873a99b68b.png",
+    "ref": "image418"
+  },
+  {
+    "name": "handwriting_claude.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/6b9a4b5699e94b89ae13aee5eceb53a8.png",
+    "ref": "image419"
   }
 ]
