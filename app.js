@@ -1,3 +1,24 @@
+
+// Remember expanded categories within this browser tab. Always reveal the current project.
+(function(){
+  const sections=Array.from(document.querySelectorAll('.project-accordion details[data-nav-group]'));
+  if(!sections.length)return;
+  const key='portfolio-project-accordion-v1';
+  let saved={};
+  try{saved=JSON.parse(sessionStorage.getItem(key)||'{}')||{}}catch(e){}
+  const current=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+  const home=current==='index.html';
+  sections.forEach(section=>{
+    const id=section.dataset.navGroup;
+    const active=Array.from(section.querySelectorAll('a')).find(a=>a.getAttribute('href')===current);
+    if(active)active.setAttribute('aria-current','page');
+    section.open=Boolean(active||(!home&&saved[id]));
+  });
+  sections.forEach(section=>section.addEventListener('toggle',()=>{
+    const state=Object.fromEntries(sections.map(s=>[s.dataset.navGroup,s.open]));
+    try{sessionStorage.setItem(key,JSON.stringify(state))}catch(e){}
+  }));
+})();
 const menu=document.querySelector('.menu-toggle');
 menu.addEventListener('click',()=>{const open=document.body.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open));menu.querySelector('span').textContent=open?'Close −':'Menu +'});
 const box=document.querySelector('#lightbox');

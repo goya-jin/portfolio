@@ -97,3 +97,16 @@ main [data-visual-photos="2"]{grid-template-columns:repeat(2,minmax(0,1fr));alig
 .portrait-video-item video{display:block!important;width:100%!important;max-width:100%!important;height:auto!important}
 .portrait-video-item>p{margin:.5rem 0 0}
 @media(max-width:760px){.portrait-video-pair{grid-template-columns:minmax(0,1fr)}}
+
+/* Project index accordion: stable type weights, minimal disclosure markers. */
+.project-accordion .nav-section summary{display:block;list-style:none;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.4;margin:0;width:max-content;max-width:100%}
+.project-accordion .nav-section summary::-webkit-details-marker{display:none}
+.project-accordion .nav-section summary::marker{content:""}
+.project-accordion .nav-section summary::after{content:"+";display:inline-block;margin-left:.65em;font-weight:400}
+.project-accordion .nav-section details[open]>summary::after{content:"−"}
+.project-accordion .nav-section summary:focus-visible{outline:1px solid;outline-offset:4px}
+.project-accordion .nav-section details[open]>ul{padding-left:1rem;margin-top:4px;animation:nav-reveal 160ms ease-out}
+.project-accordion .nav-section li>a,.project-accordion .nav-section li>a:hover,.project-accordion .nav-section li>a[aria-current=page]{font-weight:400}
+.project-accordion .nav-section li>a:hover,.project-accordion .nav-section li>a[aria-current=page]{text-decoration:underline;text-underline-offset:.15em}
+@keyframes nav-reveal{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.project-accordion .nav-section details[open]>ul{animation:none}}
