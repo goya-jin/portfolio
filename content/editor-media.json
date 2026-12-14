@@ -2065,8 +2065,13 @@
     "name": "vlcsnap-2026-12-08-14h23m40s647.png"
   },
   {
-    "name": "26.12.09.png",
+    "ref": "image414",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/7edbf76353ac4518b2aacded4764f2a0.png",
-    "ref": "image414"
+    "name": "26.12.09.png"
+  },
+  {
+    "name": "나훈아의 마지막 인사 노트.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/eb3f7875811648d0a5dd568532d42e33.png",
+    "ref": "image415"
   }
 ]
