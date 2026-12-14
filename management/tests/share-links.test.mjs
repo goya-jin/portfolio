@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newShare,isActive,pagePath,rewritePage} from '../lib/share-links.mjs';
+test('share tokens are stored only as hashes and revoked tokens fail',()=>{const {token,entry}=newShare('test');assert.notEqual(entry.id,token);assert.equal(isActive({links:[entry]},token),true);assert.equal(isActive({links:[{...entry,revokedAt:'now'}]},token),false)});
+test('only portfolio HTML paths are accepted',()=>{assert.equal(pagePath([]),'index.html');assert.equal(pagePath(['writing','a']),'writing/a/index.html');assert.equal(pagePath(['admin','index.html']),null);assert.equal(pagePath(['..','index.html']),null);assert.equal(pagePath(['assets','a.png']),null)});
+test('shared pages retain internal navigation and public media without freshness redirect',()=>{const html=rewritePage('<html><head><script id="site-freshness" src="../freshness.js"></script><link href="../styles.css" rel="stylesheet"></head><body><a href="../info.html">Info</a><img src="../assets/a.png"><a href="https://goya-jin.github.io/portfolio/index.html">Home</a></body></html>','writing/index.html');assert.match(html,/href="\.\.\/info\.html"/);assert.match(html,/href="\.\.\/index\.html"/);assert.match(html,/src="https:\/\/goya-jin\.github\.io\/portfolio\/assets\/a\.png"/);assert.doesNotMatch(html,/site-freshness/)});

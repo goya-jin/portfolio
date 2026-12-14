@@ -1,0 +1,9 @@
+import {requireOwner} from '../../../lib/owner';
+import {github,decodeFile,saveFile} from '../../../lib/github';
+import {newShare,REGISTRY} from '../../../lib/share-links.mjs';
+export const dynamic='force-dynamic';
+const response=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+async function read(token){const file=await github(token,'/contents/'+REGISTRY+'?ref=main');return {file,registry:JSON.parse(decodeFile(file))}}
+export async function GET(request){const access=await requireOwner(request);if(access.error)return access.error;try{const {registry}=await read(access.token);return response({links:registry.links})}catch(e){return response({error:e.message},502)}}
+export async function POST(request){const access=await requireOwner(request,true);if(access.error)return access.error;try{const body=await request.json();const label=typeof body.label==='string'?body.label.trim():'';if(!label||label.length>100)return response({error:'공유 이름을 100자 이내로 입력하세요.'},400);const {file,registry}=await read(access.token);const {token,entry}=newShare(label);registry.links.push(entry);await saveFile(access.token,{path:REGISTRY,sha:file.sha,content:JSON.stringify(registry,null,2)+'\n',message:'Create portfolio share link'});return response({entry,url:new URL('/s/'+token+'/index.html',request.url).href})}catch(e){return response({error:e.message},400)}}
+export async function PATCH(request){const access=await requireOwner(request,true);if(access.error)return access.error;try{const {id}=await request.json();const {file,registry}=await read(access.token);const entry=registry.links.find(x=>x.id===id);if(!entry)return response({error:'링크를 찾을 수 없습니다.'},404);if(!entry.revokedAt){entry.revokedAt=new Date().toISOString();await saveFile(access.token,{path:REGISTRY,sha:file.sha,content:JSON.stringify(registry,null,2)+'\n',message:'Revoke portfolio share link'})}return response({entry})}catch(e){return response({error:e.message},400)}}
