@@ -110,3 +110,7 @@ main [data-visual-photos="2"]{grid-template-columns:repeat(2,minmax(0,1fr));alig
 .project-accordion .nav-section li>a:hover,.project-accordion .nav-section li>a[aria-current=page]{text-decoration:underline;text-underline-offset:.15em}
 @keyframes nav-reveal{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.project-accordion .nav-section details[open]>ul{animation:none}}
+
+/* Compact spacing between project categories. */
+.project-accordion .nav-section{margin-bottom:4px}
+.project-accordion .nav-section:last-child{margin-bottom:0}
