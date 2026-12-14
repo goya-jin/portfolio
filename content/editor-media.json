@@ -2125,8 +2125,13 @@
     "name": "IMG_3124.jpg"
   },
   {
-    "name": "re-copy.jpg",
+    "ref": "image426",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/1cb3befd47b04cb8a0c1b746f03db92c.jpg",
-    "ref": "image426"
+    "name": "re-copy.jpg"
+  },
+  {
+    "name": "pdf file for fig.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/dce468e36cfd4b95a063058648a563fe.png",
+    "ref": "image427"
   }
 ]
