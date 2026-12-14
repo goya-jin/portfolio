@@ -2115,8 +2115,13 @@
     "name": "bokdungee_paper.jpg"
   },
   {
-    "name": "IMG_0881.jpg",
+    "ref": "image424",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/82d67a4cda0e4db686c6f6f42ee5bcec.jpg",
-    "ref": "image424"
+    "name": "IMG_0881.jpg"
+  },
+  {
+    "name": "IMG_3124.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/cc00197eebf7498f8d01ec8a6eb56d9b.jpg",
+    "ref": "image425"
   }
 ]
