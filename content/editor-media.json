@@ -2110,8 +2110,13 @@
     "name": "스크린샷 2026-12-14 오후 8.34.24.jpg"
   },
   {
-    "name": "bokdungee_paper.jpg",
+    "ref": "image423",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/bda31808f4f74b2fa34b1999c1bd13ad.jpg",
-    "ref": "image423"
+    "name": "bokdungee_paper.jpg"
+  },
+  {
+    "name": "IMG_0881.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/82d67a4cda0e4db686c6f6f42ee5bcec.jpg",
+    "ref": "image424"
   }
 ]
