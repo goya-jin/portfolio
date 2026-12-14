@@ -2075,8 +2075,13 @@
     "name": "나훈아의 마지막 인사 노트.png"
   },
   {
-    "name": "apology letter_blur.png",
+    "ref": "image416",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/2459746f83314541b97ec4e54358fc48.png",
-    "ref": "image416"
+    "name": "apology letter_blur.png"
+  },
+  {
+    "name": "nahoona_handwriting.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/0a076a1d45644b58aa311da61f8ac834.png",
+    "ref": "image417"
   }
 ]
