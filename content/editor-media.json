@@ -2100,8 +2100,13 @@
     "name": "chat GPT logo.png"
   },
   {
-    "name": "bokdungee_art1.jpg",
+    "ref": "image421",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/ab4276b1e6244e989b7f6856f13ed091.jpg",
-    "ref": "image421"
+    "name": "bokdungee_art1.jpg"
+  },
+  {
+    "name": "스크린샷 2026-12-14 오후 8.34.24.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/c351ac95abf043c18e3c86841d14e093.jpg",
+    "ref": "image422"
   }
 ]
