@@ -130,7 +130,7 @@ document.querySelectorAll('.writing-group-tabs').forEach(tabs => {
 <title>{e(title)} — Goya Jin</title><meta name="description" content="Goya Jin의 글과 기록.">
 <link rel="stylesheet" href="{prefix}writing.css?v={css_version}">{post_style}</head>
 <body{body_class}><header><p><a href="{prefix}index.html">~goya jin</a></p><nav aria-label="주요 메뉴">{nav}</nav></header>
-<main id="content">{body}</main><footer><hr><p>~goya jin · <a href="mailto:09190kk@gmail.com">Email</a></p></footer>{social_script}{split_script}</body></html>'''
+<main id="content">{body}</main><footer><hr><p>HYUNJIN KIM · <a href="mailto:09190kk@gmail.com">Email</a></p></footer>{social_script}{split_script}</body></html>'''
 
 def row(p):
     return f'<li><time datetime="{p["date"]}">{p["date"]}</time> — <a href="{p["slug"]}/index.html">{e(p["title"])}</a></li>'
