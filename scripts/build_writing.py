@@ -222,6 +222,16 @@ def build():
         text = page_freshness(text, version, path)
         text = re.sub(r'href="writing/index\.html(?:\?v=[a-z0-9]+)?"', f'href="writing/index.html?v={version}"', text)
         path.write_text(text, encoding='utf-8')
+    # Keep every deployed portfolio, writing and editor HTML page out of search indexes.
+    # Do this after generation so future posts and admin edits inherit the policy.
+    robots = '<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">'
+    for path in [*ROOT.glob('*.html'), *DEST.rglob('*.html'), *(ROOT/'admin').rglob('*.html')]:
+        text = path.read_text(encoding='utf-8')
+        text = re.sub(r'<meta\b(?=[^>]*\bname\s*=\s*["\x27]robots["\x27])[^>]*>', '', text, flags=re.I)
+        text, count = re.subn(r'(<head\b[^>]*>)', lambda m: m[0] + robots, text, count=1, flags=re.I)
+        if count != 1:
+            raise ValueError(f'Missing HTML head: {path}')
+        path.write_text(text, encoding='utf-8')
     print(f'Built {len(posts)} posts grouped by year.')
 
 if __name__ == '__main__':
