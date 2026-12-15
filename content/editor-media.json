@@ -2135,8 +2135,13 @@
     "name": "pdf file for fig.png"
   },
   {
-    "name": "bold 2.0 visual note.jpg",
+    "ref": "image428",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/35fc9dfabec542e987937d610a28b077.jpg",
-    "ref": "image428"
+    "name": "bold 2.0 visual note.jpg"
+  },
+  {
+    "name": "letter.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/9851c6de600d42ea80ad0e641e16a73c.png",
+    "ref": "image429"
   }
 ]
