@@ -1,0 +1,7 @@
+import {list} from '@vercel/blob';
+import {requireOwner} from '../../../lib/owner';
+import {PREFIX,unseal,summarize} from '../../../lib/analytics.mjs';
+import {github,decodeFile} from '../../../lib/github';
+import {REGISTRY} from '../../../lib/share-links.mjs';
+export const dynamic='force-dynamic';
+export async function GET(request){const owner=await requireOwner(request);if(owner.error)return owner.error;try{let cursor,blobs=[],partial=false;do{const p=await list({prefix:PREFIX,limit:1000,cursor});blobs.push(...p.blobs);cursor=p.hasMore?p.cursor:undefined;if(blobs.length>=10000&&cursor){partial=true;break}}while(cursor);const events=[];let failed=0;for(let i=0;i<blobs.length;i+=40){await Promise.all(blobs.slice(i,i+40).map(async b=>{try{const r=await fetch(b.url,{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error();events.push(unseal(await r.text()))}catch{failed++}}))}const registry=JSON.parse(decodeFile(await github(owner.token,'/contents/'+REGISTRY+'?ref=main')));const labels=Object.fromEntries(registry.links.map(x=>[x.id,x.label]));return Response.json({...summarize(events),labels,partial,failed,devices:{mobile:events.filter(x=>x.device==='mobile').length,desktop:events.filter(x=>x.device==='desktop').length}},{headers:{'Cache-Control':'private, no-store'}})}catch{return Response.json({error:'통계 저장소에 접근할 수 없습니다.'},{status:503,headers:{'Cache-Control':'no-store'}})}}

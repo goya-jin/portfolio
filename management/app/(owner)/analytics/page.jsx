@@ -1,0 +1,1 @@
+import Analytics from './analytics';export default function Page(){return <main><h1>방문 통계</h1><Analytics/></main>}

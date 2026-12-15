@@ -232,6 +232,14 @@ def build():
         if count != 1:
             raise ValueError(f'Missing HTML head: {path}')
         path.write_text(text, encoding='utf-8')
+    for path in [*ROOT.glob('*.html'), *DEST.rglob('*.html')]:
+        if path.name in ('analytics-exclude.html', 'archive.html'):
+            continue
+        text = path.read_text(encoding='utf-8')
+        text = re.sub(r'<script\b[^>]*id="portfolio-analytics"[^>]*>.*?</script>', '', text, flags=re.S)
+        page_name = path.relative_to(ROOT).as_posix()
+        tag = f'<script id="portfolio-analytics" defer src="https://goya-jin-management.vercel.app/portfolio-analytics.js" data-page="{e(page_name)}"></script>'
+        path.write_text(text.replace('</head>', tag + '</head>'), encoding='utf-8')
     print(f'Built {len(posts)} posts grouped by year.')
 
 if __name__ == '__main__':
