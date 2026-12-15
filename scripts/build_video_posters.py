@@ -74,7 +74,7 @@ def main():
                     print("Warning: San Jose poster unavailable; using native video preview.", file=sys.stderr)
                     target.unlink(missing_ok=True)
                     page_file = ROOT / page
-                    page_file.write_text(page_file.read_text(encoding="utf-8").replace(' poster="assets/video-posters/san-jose-full-resolution.jpg"\', ""), encoding="utf-8")
+                    page_file.write_text(page_file.read_text(encoding="utf-8").replace(' poster="assets/video-posters/san-jose-full-resolution.jpg"', ""), encoding="utf-8")
                     continue
             raise SystemExit(f"Could not extract first frame from {source}: {result.stderr.strip()}")
     print(f"Generated {len(generated)} first-frame video posters.")
