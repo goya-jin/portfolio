@@ -1,4 +1,5 @@
 import {isActive,pagePath,rewritePage,SITE,REGISTRY,TOKEN,SHORT_TOKEN,digest} from '../../../../lib/share-links.mjs';
+import {applyPortfolioProfile} from '../../../../lib/portfolio-profiles.mjs';
 import {ticket} from '../../../../lib/analytics.mjs';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -15,11 +16,13 @@ export async function GET(request,{params}){
   const target=pagePath(path);if(!target)return message(404,'Page unavailable','This page is not part of the shared portfolio.');
   const short=SHORT_TOKEN.test(token);
   if(path.join('/')!==target&&!(short&&path.length===0)){return new Response(null,{status:302,headers:{...headers,Location:(short?'/':'/s/')+token+'/'+target}})}
+  const entry=registry.links.find(x=>x.id===digest(token)||x.shortId===digest(token));
+  if(entry.profile?.hidden?.includes(target))return message(404,'Page unavailable','This page is not part of the shared portfolio.');
   const source=await fetch(new URL(target,SITE),{cache:'no-store',signal:AbortSignal.timeout(12000)});
   if(source.status===404)return message(404,'Page unavailable','This page is not part of the shared portfolio.');
   if(!source.ok)throw Error('Portfolio unavailable');
-  const id=registry.links.find(x=>x.id===digest(token)||x.shortId===digest(token)).id;
-  const html=rewritePage(await source.text(),target,short?'/'+token:'').replace(/<script\b[^>]*id=["']portfolio-analytics["'][^>]*>[\s\S]*?<\/script>/gi,'');
+  const id=entry.id;
+  const html=rewritePage(applyPortfolioProfile(await source.text(),target,entry.profile),target,short?'/'+token:'').replace(/<script\b[^>]*id=["']portfolio-analytics["'][^>]*>[\s\S]*?<\/script>/gi,'');
   let tag='';try{tag='<script id="portfolio-analytics" defer src="https://goya-jin-management.vercel.app/portfolio-analytics.js" data-page="'+target+'" data-channel="'+id+'" data-proof="'+ticket(id,target)+'"></script>'}catch{}
   return new Response(html.replace('</head>',tag+'</head>'),{headers});
  }catch{return message(503,'Temporarily unavailable','Please try opening this link again.')}
