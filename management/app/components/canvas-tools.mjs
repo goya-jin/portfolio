@@ -70,3 +70,28 @@ export async function setCanvasColumns(editor,count){
  }
  if(selected)editor.select(selected);return selected;
 }
+
+export function selectedPhotoGallery(component){
+ let c=component;
+ while(c&&c.get('tagName')!=='main'){
+  if((c.getAttributes().class||'').split(/\s+/).some(name=>name==='gallery'||name==='photo-gallery'))return c;
+  c=c.parent();
+ }
+ return null;
+}
+export function mobileGalleryPhoto(gallery){
+ return gallery?.find('[data-mobile-extra-photo="true"]')[0]||null;
+}
+export function setMobileGalleryPhoto(gallery,item){
+ if(!gallery?.parent()||!item?.src)return false;
+ const old=mobileGalleryPhoto(gallery);
+ let destination=gallery;
+ const columns=gallery.components().filter(c=>(c.getAttributes().class||'').split(/\s+/).includes('gallery-column'));
+ if(columns.length){
+  destination=[...columns].sort((a,b)=>a.components().length-b.components().length)[0];
+ }
+ const html='<figure data-mobile-extra-photo="true" style="margin:0;width:100%"><img src="'+escapeHTML(item.src)+'" alt="'+escapeHTML(item.name||'')+'" loading="lazy" decoding="async" style="width:100%;height:auto"/></figure>';
+ destination.append(html);
+ if(old)old.remove();
+ return true;
+}
