@@ -1,6 +1,6 @@
 import {load} from 'cheerio';
 import sanitizeHtml from 'sanitize-html';
-import {MOBILE_GALLERY_CSS} from './mobile-gallery.mjs';
+import {MOBILE_GALLERY_CSS,MOBILE_PHOTO_FILTER_CSS} from './mobile-gallery.mjs';
 const BASE='https://goya-jin.github.io/portfolio/';
 export function readCanvas(html){
  const $=load(html);$('script,dialog,noscript').remove();
@@ -33,9 +33,9 @@ export function applyCanvas(html,canvas){
  for(const src of new Set(scripts))$('main').append($('<script async></script>').attr('src',src));
  $('#project-canvas-style').remove();if(canvas.css.trim())$('head').append($('<style id="project-canvas-style"></style>').text(canvas.css));
  $('#mobile-gallery-style').remove();
- if(content('[data-mobile-extra-photo="true"]').length){
-  $('head').append($('<style id="mobile-gallery-style"></style>').text(MOBILE_GALLERY_CSS));
-  $('script[src]').each((_,el)=>{const node=$(el),src=node.attr('src');if(/(?:^|\/)app\.js(?:\?|$)/.test(src||''))node.attr('src',src.split('?')[0]+'?v=mobile-gallery-20261221')});
+ if(content('[data-mobile-extra-photo="true"],[data-mobile-gallery-filter="true"]').length){
+  $('head').append($('<style id="mobile-gallery-style"></style>').text(MOBILE_GALLERY_CSS+'\n'+MOBILE_PHOTO_FILTER_CSS));
+  $('script[src]').each((_,el)=>{const node=$(el),src=node.attr('src');if(/(?:^|\/)app\.js(?:\?|$)/.test(src||''))node.attr('src',src.split('?')[0]+'?v=mobile-gallery-20261221b')});
  }
  return $.html();
 }

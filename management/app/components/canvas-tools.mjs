@@ -114,3 +114,26 @@ export function removeMobileGalleryPhoto(gallery){
  if(gallery.getAttributes()['data-mobile-gallery-enabled'])gallery.removeAttributes('data-mobile-gallery-enabled');
  return gallery;
 }
+
+export function galleryPhotoChoices(gallery){
+ if(!gallery)return [];
+ return gallery.find('img').map(img=>{
+  let target=img,c=img;
+  while(c&&c!==gallery){if(c.getAttributes()['data-mobile-extra-photo']==='true')return null;if(c.get('tagName')==='figure'){target=c;break}c=c.parent()}
+  return {target,img,src:img.getAttributes().src||'',name:img.getAttributes().alt||'사진',visible:target.getAttributes()['data-mobile-hidden-photo']!=='true'};
+ }).filter(Boolean);
+}
+export function setMobilePhotoVisible(gallery,target,visible){
+ if(!gallery||!target||target===gallery)return false;
+ if(visible)target.removeAttributes('data-mobile-hidden-photo');
+ else target.addAttributes({'data-mobile-hidden-photo':'true'});
+ const hidden=gallery.find('[data-mobile-hidden-photo="true"]').length;
+ if(hidden)gallery.addAttributes({'data-mobile-gallery-filter':'true'});
+ else gallery.removeAttributes('data-mobile-gallery-filter');
+ return true;
+}
+export function pagePhotoChoices(editor){
+ if(!editor)return [];
+ const main=mainComponent(editor),seen=new Set();
+ return (main?.find('img')||[]).map(img=>({src:img.getAttributes().src||'',name:img.getAttributes().alt||'사진'})).filter(item=>item.src&&!seen.has(item.src)&&seen.add(item.src));
+}
