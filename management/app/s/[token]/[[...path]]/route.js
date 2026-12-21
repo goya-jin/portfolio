@@ -9,7 +9,7 @@ export async function GET(request,{params}){
  const {token,path=[]}=await params;
  if(!TOKEN.test(token||''))return message(404,'Link unavailable','This portfolio link is no longer available.');
  try{
-  const r=await fetch('https://raw.githubusercontent.com/goya-jin/portfolio/main/'+REGISTRY+'?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});
+  const r=await fetch('https://raw.githubusercontent.com/goya-jin/portfolio/main/'+REGISTRY+'?v='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw Error('Registry unavailable');
   const registry=await r.json();
   if(!isActive(registry,token))return message(404,'Link unavailable','This portfolio link is no longer available.');
@@ -18,7 +18,8 @@ export async function GET(request,{params}){
   if(path.join('/')!==target&&!(short&&path.length===0)){return new Response(null,{status:302,headers:{...headers,Location:(short?'/':'/s/')+token+'/'+target}})}
   const entry=registry.links.find(x=>x.id===digest(token)||x.shortId===digest(token));
   if(entry.profile?.hidden?.includes(target))return message(404,'Page unavailable','This page is not part of the shared portfolio.');
-  const source=await fetch(new URL(target,SITE),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+  const upstream=new URL(target,SITE);upstream.searchParams.set('v',String(Date.now()));
+  const source=await fetch(upstream,{cache:'no-store',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(12000)});
   if(source.status===404)return message(404,'Page unavailable','This page is not part of the shared portfolio.');
   if(!source.ok)throw Error('Portfolio unavailable');
   const id=entry.id;
