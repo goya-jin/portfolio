@@ -2140,8 +2140,13 @@
     "name": "bold 2.0 visual note.jpg"
   },
   {
-    "name": "letter.png",
+    "ref": "image429",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/9851c6de600d42ea80ad0e641e16a73c.png",
-    "ref": "image429"
+    "name": "letter.png"
+  },
+  {
+    "name": "O2937502048975645473843186777021.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/49c9307aea714696a796be6cd6a3e1c2.png",
+    "ref": "image430"
   }
 ]
