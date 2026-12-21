@@ -1,0 +1,1 @@
+export const MOBILE_GALLERY_CSS="[data-mobile-extra-photo=\"true\"]{display:none!important}\n@media(max-width:760px){\n [data-mobile-extra-photo=\"true\"]{display:block!important;min-width:0}\n [data-mobile-extra-photo=\"true\"] img{display:block;width:100%;height:auto}\n}\n";
