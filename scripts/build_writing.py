@@ -151,6 +151,36 @@ def page_freshness(text, version, path):
     return text.replace('</head>', script + '</head>')
 
 
+# The landing page is the canonical source for shared project menu items.
+# Preserve each page's surrounding menu UI and current-page indicator.
+PROJECT_NAV = re.compile(r'<nav\b[^>]*class="project-accordion"[^>]*>.*?</nav>', re.S)
+PROJECT_GROUP = re.compile(r'(<details\b[^>]*\bdata-nav-group="([^"]+)"[^>]*>.*?<ul>)(.*?)(</ul>)', re.S)
+PROJECT_LINK = re.compile(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>')
+
+def project_menu_lists(text):
+    nav = PROJECT_NAV.search(text)
+    if not nav:
+        raise ValueError('Canonical portfolio project navigation is missing')
+    groups = {m[2]: m[3] for m in PROJECT_GROUP.finditer(nav[0])}
+    if not groups:
+        raise ValueError('Canonical project navigation has no groups')
+    return groups
+
+def sync_project_menu(text, canonical, path):
+    def sync_nav(nav):
+        def sync_group(group):
+            if group[2] not in canonical:
+                raise ValueError(f'Unknown project menu group {group[2]} in {path}')
+            items = re.sub(r'\s+aria-current="page"', '', canonical[group[2]])
+            def mark_current(link):
+                href = link[1].split('?', 1)[0]
+                return link[0][:-1] + ' aria-current="page">' if href == path.name else link[0]
+            items = PROJECT_LINK.sub(mark_current, items)
+            return group[1] + items + group[4]
+        return PROJECT_GROUP.sub(sync_group, nav[0])
+    return PROJECT_NAV.sub(sync_nav, text)
+
+
 def build():
     posts = load_posts()  # Validate all input before replacing generated output.
     DEST.mkdir(exist_ok=True)
@@ -214,8 +244,10 @@ def build():
             text = page_freshness(text, version, path)
         path.write_text(text, encoding='utf-8')
     portfolio_css_version = hashlib.sha256((ROOT/'styles.css').read_bytes()).hexdigest()[:12] if (ROOT/'styles.css').exists() else None
+    canonical_menu = project_menu_lists((ROOT/'index.html').read_text(encoding='utf-8'))
     for path in ROOT.glob('*.html'):
         text = path.read_text(encoding='utf-8')
+        text = sync_project_menu(text, canonical_menu, path)
         text = portfolio_typography(text, typography())
         if portfolio_css_version:
             text = re.sub(r'href="styles\.css(?:\?v=[^"]*)?"', f'href="styles.css?v={portfolio_css_version}"', text)
