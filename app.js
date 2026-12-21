@@ -71,7 +71,7 @@ lightboxNext.addEventListener('click',()=>stepLightbox(1));
 box.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();stepLightbox(-1)}if(event.key==='ArrowRight'){event.preventDefault();stepLightbox(1)}});
 box.querySelector('button[aria-label="Close image"]').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close()});
 
-const emailLink=document.querySelector('aside a[href^="mailto:"]');
+const emailLink=document.querySelector('aside .nav-tools > a[href^="mailto:"]');
 if(emailLink){
   const address=decodeURIComponent(emailLink.getAttribute('href').slice(7).split('?')[0]);
   const panel=document.createElement('div');
