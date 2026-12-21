@@ -1,6 +1,6 @@
 import {list} from '@vercel/blob';
 import {requireOwner} from '../../../lib/owner';
-import {PREFIX,unseal,summarize,storageErrorCode,validAnalyticsEvent} from '../../../lib/analytics.mjs';
+import {PREFIX,unseal,summarize,summarizeActivity,storageErrorCode,validAnalyticsEvent} from '../../../lib/analytics.mjs';
 import {github,decodeFile} from '../../../lib/github';
 import {REGISTRY} from '../../../lib/share-links.mjs';
 import cachedRegistry from '../../../share-links.json';
@@ -38,7 +38,7 @@ export async function GET(request){
    let payload;
    try{const r=await fetch(blob.url,{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error();payload=await r.text()}
    catch{failed++;readFailed++;return}
-   try{const event=unseal(payload);if(!validAnalyticsEvent(event))throw Error();events.push({...event,at:new Date(event.at).toISOString()})}
+   try{const value=unseal(payload),batch=Array.isArray(value)?value:[value];if(!batch.length||batch.length>30||batch.some(e=>!validAnalyticsEvent(e)))throw Error();for(const event of batch)events.push({...event,at:new Date(event.at).toISOString()})}
    catch{failed++;decryptionFailed++}
   }));
  }
@@ -48,5 +48,5 @@ export async function GET(request){
  try{const file=await Promise.race([github(owner.token,'/contents/'+REGISTRY+'?ref=main'),new Promise((_,reject)=>setTimeout(()=>reject(Error('label lookup timeout')),3000))]);registry=JSON.parse(decodeFile(file))}
  catch{labelsStale=true}
  const labels=Object.fromEntries((Array.isArray(registry?.links)?registry.links:[]).map(x=>[x.id,x.label]));
- return Response.json({...summarize(events),labels,labelsStale,partial,failed,devices:{mobile:events.filter(x=>x.device==='mobile').length,desktop:events.filter(x=>x.device==='desktop').length}},{headers:{'Cache-Control':'private, no-store'}});
+ return Response.json({...summarize(events),...summarizeActivity(events),labels,labelsStale,partial,failed,devices:{mobile:events.filter(x=>x.kind!=='landing_exposure'&&x.device==='mobile').length,desktop:events.filter(x=>x.kind!=='landing_exposure'&&x.device==='desktop').length}},{headers:{'Cache-Control':'private, no-store'}});
 }

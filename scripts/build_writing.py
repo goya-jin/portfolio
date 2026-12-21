@@ -238,7 +238,7 @@ def build():
         text = path.read_text(encoding='utf-8')
         text = re.sub(r'<script\b[^>]*id="portfolio-analytics"[^>]*>.*?</script>', '', text, flags=re.S)
         page_name = path.relative_to(ROOT).as_posix()
-        tag = f'<script id="portfolio-analytics" defer src="https://goya-jin-management.vercel.app/portfolio-analytics.js" data-page="{e(page_name)}"></script>'
+        tag = f'<script id="portfolio-analytics" defer src="https://goya-jin-management.vercel.app/portfolio-analytics.js?v=2" data-page="{e(page_name)}"></script>'
         path.write_text(text.replace('</head>', tag + '</head>'), encoding='utf-8')
     print(f'Built {len(posts)} posts grouped by year.')
 

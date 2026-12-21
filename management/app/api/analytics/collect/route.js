@@ -1,8 +1,32 @@
 import {put} from '@vercel/blob';
-import {PREFIX,seal,validPage,validTicket,normalizeCountry,storageErrorCode} from '../../../../lib/analytics.mjs';
+import {PREFIX,seal,validPage,validTicket,validProjectKey,normalizeCountry,storageErrorCode} from '../../../../lib/analytics.mjs';
 import {randomUUID} from 'node:crypto';
 export const runtime='nodejs';
 const allowed=new Set(['https://goya-jin.github.io','https://hyunjinkim.vercel.app','https://goya-jin-management.vercel.app']);
 function response(request,status){const origin=request.headers.get('origin');return new Response(null,{status,headers:{'Access-Control-Allow-Origin':allowed.has(origin)?origin:'null','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'}})}
 export async function OPTIONS(request){return response(request,204)}
-export async function POST(request){const origin=request.headers.get('origin');if(!allowed.has(origin))return response(request,403);try{const raw=await request.text();if(raw.length>2048)return response(request,400);const b=JSON.parse(raw);if(!validPage(b.page)||typeof b.visitor!=='string'||!/^[a-f0-9-]{36}$/.test(b.visitor))return response(request,400);const channel=b.channel||'public';if(channel==='public'){if(origin!=='https://goya-jin.github.io')return response(request,403)}else if(!/^[a-f0-9]{64}$/.test(channel)||!validTicket(channel,b.page,b.proof))return response(request,403);const at=new Date().toISOString();const event={at,page:b.page,channel,visitor:b.visitor,country:normalizeCountry(request.headers.get('x-vercel-ip-country')),device:b.device==='mobile'?'mobile':'desktop'};await put(PREFIX+randomUUID()+'.txt',seal(event),{access:'public',contentType:'application/octet-stream',addRandomSuffix:true,cacheControlMaxAge:60});return response(request,204)}catch(error){console.error('analytics collection failed',storageErrorCode(error));return response(request,503)}}
+export async function POST(request){
+ const origin=request.headers.get('origin');if(!allowed.has(origin))return response(request,403);
+ try{
+  const raw=await request.text();if(raw.length>8192)return response(request,400);
+  const b=JSON.parse(raw),exposure=b.kind==='landing_exposure',page=exposure?'index.html':b.page;
+  if(!validPage(page)||typeof b.visitor!=='string'||!/^[a-f0-9-]{36}$/.test(b.visitor))return response(request,400);
+  if(b.kind&&b.kind!=='page_view'&&!exposure)return response(request,400);
+  const channel=b.channel||'public';
+  if(channel==='public'){if(origin!=='https://goya-jin.github.io')return response(request,403)}
+  else if(!/^[a-f0-9]{64}$/.test(channel)||!validTicket(channel,page,b.proof))return response(request,403);
+  const now=Date.now(),at=new Date(now).toISOString();
+  const event={at,page,channel,visitor:b.visitor,country:normalizeCountry(request.headers.get('x-vercel-ip-country')),device:b.device==='mobile'?'mobile':'desktop'};
+  let payload=event;
+  if(exposure){
+   if(!Array.isArray(b.projects)||!b.projects.length||b.projects.length>30||b.projects.some(p=>!p||!validProjectKey(p.project)))return response(request,400);
+   const seen=new Set();
+   payload=b.projects.filter(p=>!seen.has(p.project)&&seen.add(p.project)).map(p=>{
+    const t=Date.parse(p.at);
+    return {...event,kind:'landing_exposure',project:p.project,at:Number.isFinite(t)&&Math.abs(now-t)<300000?new Date(Math.min(now,t)).toISOString():at};
+   });
+  }
+  await put(PREFIX+randomUUID()+'.txt',seal(payload),{access:'public',contentType:'application/octet-stream',addRandomSuffix:true,cacheControlMaxAge:60});
+  return response(request,204)
+ }catch(error){console.error('analytics collection failed',storageErrorCode(error));return response(request,503)}
+}

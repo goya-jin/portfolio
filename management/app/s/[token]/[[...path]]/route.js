@@ -24,7 +24,7 @@ export async function GET(request,{params}){
   if(!source.ok)throw Error('Portfolio unavailable');
   const id=entry.id;
   const html=rewritePage(applyPortfolioProfile(await source.text(),target,entry.profile),target,short?'/'+token:'').replace(/<script\b[^>]*id=["']portfolio-analytics["'][^>]*>[\s\S]*?<\/script>/gi,'');
-  let tag='';try{tag='<script id="portfolio-analytics" defer src="https://goya-jin-management.vercel.app/portfolio-analytics.js" data-page="'+target+'" data-channel="'+id+'" data-proof="'+ticket(id,target)+'"></script>'}catch{}
+  let tag='';try{tag='<script id="portfolio-analytics" defer src="https://goya-jin-management.vercel.app/portfolio-analytics.js?v=2" data-page="'+target+'" data-channel="'+id+'" data-proof="'+ticket(id,target)+'"></script>'}catch{}
   return new Response(html.replace('</head>',tag+'</head>'),{headers});
  }catch{return message(503,'Temporarily unavailable','Please try opening this link again.')}
 }
