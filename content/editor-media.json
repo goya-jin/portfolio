@@ -2150,8 +2150,23 @@
     "name": "O2937502048975645473843186777021.png"
   },
   {
-    "name": "H2937499877203572187870255922109.png",
+    "ref": "image431",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/d34c0325352b4899bd5bd7530e156f6e.png",
-    "ref": "image431"
+    "name": "H2937499877203572187870255922109.png"
+  },
+  {
+    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_1.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/b0f74fe50bcf436896b5989e1e23a5da.jpg",
+    "ref": "image432"
+  },
+  {
+    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_2.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/dddecd1f5e664d8a8a446698b6d38e68.jpg",
+    "ref": "image433"
+  },
+  {
+    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_3.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/405dc929982442c2b0a548062dce56ba.jpg",
+    "ref": "image434"
   }
 ]
