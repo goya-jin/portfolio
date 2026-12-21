@@ -99,7 +99,7 @@ export function setMobileGalleryPhoto(gallery,item){
  let destination=gallery;
  const columns=gallery.components().filter(c=>(c.getAttributes().class||'').split(/\s+/).includes('gallery-column'));
  if(columns.length)destination=[...columns].sort((a,b)=>a.components().length-b.components().length)[0];
- if(attrs['data-visual-photos'])gallery.addAttributes({'data-mobile-gallery-enabled':'true'});
+ gallery.addAttributes({'data-mobile-gallery-enabled':'true'});
  destination.append(html);
  if(old)old.remove();
  return gallery;
