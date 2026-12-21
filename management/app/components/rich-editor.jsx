@@ -25,9 +25,58 @@ export function PhotoCaption({value='',onCommit,label='사진 설명',placeholde
  return <input className="image-caption" contentEditable={false} type={type} aria-label={label} placeholder={placeholder} value={draft} onCompositionStart={()=>{composing.current=true}} onCompositionEnd={e=>{composing.current=false;setDraft(e.currentTarget.value);save(e.currentTarget.value)}} onChange={e=>{const next=e.target.value;setDraft(next);if(!composing.current&&!e.nativeEvent.isComposing)save(next)}} onBlur={e=>{if(!composing.current)save(e.currentTarget.value)}}/>;
 }
 export function photoSourceHref(value){try{const url=new URL(String(value||'').trim());return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:''}catch{return ''}}
-function photoAttributes(el){const caption=el.querySelector('figcaption'),sourceSpan=caption?.querySelector('[data-photo-source]'),source=sourceSpan?.querySelector('a'),copy=caption?.cloneNode(true);copy?.querySelectorAll('[data-photo-source]').forEach(e=>e.remove());const sourceName=(source?.textContent||sourceSpan?.textContent||'').replace(/^출처:\s*/,'').trim();return {src:el.querySelector('img')?.getAttribute('src')||'',alt:el.querySelector('img')?.getAttribute('alt')||'',caption:copy?.textContent?.trimEnd()||'',sourceName,sourceUrl:source?.getAttribute('href')||'',width:photoWidth(el.style.width||100)}}
+function photoAttributes(el){const caption=el.querySelector('figcaption'),sourceSpan=caption?.querySelector('[data-photo-source]'),source=sourceSpan?.querySelector('a'),copy=caption?.cloneNode(true);copy?.querySelectorAll('[data-photo-source]').forEach(e=>e.remove());const sourceName=(source?.textContent||sourceSpan?.textContent||'').replace(/^출처:\s*/,'').trim();return {src:el.querySelector('img')?.getAttribute('src')||'',alt:el.querySelector('img')?.getAttribute('alt')||'',caption:copy?.textContent?.trimEnd()||'',sourceName,sourceUrl:source?.getAttribute('href')||'',width:photoWidth(el.style.width||100),mobileOnly:el.getAttribute('data-mobile-extra-photo')==='true'}}
+// Pair an existing single image with one extra image on mobile.
+function mobilePairLocation(editor,pos){
+ if(!Number.isInteger(pos))return null;
+ const doc=editor.state.doc,node=doc.nodeAt(pos),resolved=doc.resolve(pos);
+ if(node?.type.name!=='writingImage')return null;
+ if(resolved.parent.type.name==='writingImageRow'){
+  if(resolved.parent.childCount!==1)return null;
+  return {node,row:resolved.parent,rowPos:resolved.before(resolved.depth)};
+ }
+ return {node,row:null,rowPos:pos};
+}
+function addMobilePhoto(editor,pos,attrs){
+ const location=mobilePairLocation(editor,pos);if(!location)return false;
+ const {node,row}=location,types=editor.state.schema.nodes,extra=types.writingImage.create({...attrs,mobileOnly:true});
+ const tr=editor.state.tr;
+ if(row)tr.insert(pos+node.nodeSize,extra);
+ else tr.replaceWith(pos,pos+node.nodeSize,types.writingImageRow.create(null,[node,extra]));
+ editor.view.dispatch(tr);return true;
+}
+function removeMobilePhoto(editor,pos){
+ if(!Number.isInteger(pos))return;
+ const resolved=editor.state.doc.resolve(pos),row=resolved.parent;
+ if(row.type.name!=='writingImageRow'){editor.commands.deleteRange({from:pos,to:pos+1});return}
+ const start=resolved.before(resolved.depth),remaining=[];
+ row.forEach((child,offset)=>{if(start+1+offset!==pos)remaining.push(child)});
+ const tr=editor.state.tr;
+ if(remaining.length===1)tr.replaceWith(start,start+row.nodeSize,remaining[0]);
+ else tr.delete(start,start+row.nodeSize);
+ editor.view.dispatch(tr);
+}
 function PhotoView({node,editor,getPos,updateAttributes,deleteNode}){
- const a=node.attrs,width=photoWidth(a.width),drag=useRef(null),[size,setSize]=useState(String(width));
+ const a=node.attrs,width=photoWidth(a.width),drag=useRef(null),mobileInput=useRef(null),[size,setSize]=useState(String(width)),[mobileBusy,setMobileBusy]=useState(false),[mobileMessage,setMobileMessage]=useState('');
+ function position(){try{return getPos()}catch{return null}}
+ async function uploadMobile(event){
+  const file=event.currentTarget.files?.[0];event.currentTarget.value='';if(!file||!editor.isEditable)return;
+  if(!/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type)){setMobileMessage('지원하는 사진 파일을 선택해 주세요.');return}
+  setMobileBusy(true);setMobileMessage('사진 업로드 중…');editor.storage.richEditorUpload?.begin();
+  try{
+   const compressed=await compressImage(file);if(compressed.size>3*1024*1024)throw Error('사진은 3MB 이하로 올려 주세요.');
+   const form=new FormData();form.append('files',compressed);
+   const response=await fetch('/api/writing-media',{method:'POST',body:form}),data=await response.json();
+   if(!response.ok)throw Error(data.error);
+   if(editor.isDestroyed)return;
+   const pos=position(),current=Number.isInteger(pos)?editor.state.doc.nodeAt(pos):null;
+   if(current?.type.name!=='writingImage'||current.attrs.src!==a.src||current.attrs.mobileOnly!==a.mobileOnly)throw Error('사진 위치가 바뀌었습니다. 다시 선택해 주세요.');
+   if(a.mobileOnly)updateAttributes({src:data.items[0].src,alt:file.name,uploadId:null,previewSrc:null});
+   else if(!addMobilePhoto(editor,pos,{src:data.items[0].src,alt:file.name}))throw Error('사진 한 장이 있는 위치를 다시 선택해 주세요.');
+   setMobileMessage('모바일 전용 사진을 지정했습니다.');
+  }catch(error){setMobileMessage(error.message||'사진을 올리지 못했습니다.')}
+  finally{editor.storage.richEditorUpload?.end();setMobileBusy(false)}
+ }
  useEffect(()=>{if(!drag.current)setSize(String(width))},[width]);
  const src=a.previewSrc||(a.src.startsWith(SITE+'assets/')?RAW+a.src.slice(SITE.length):a.src);
  const commit=value=>{const next=photoWidth(value);setSize(String(next));updateAttributes({width:next})};
@@ -41,19 +90,22 @@ function PhotoView({node,editor,getPos,updateAttributes,deleteNode}){
  function moveResize(e){const state=drag.current;if(!state)return;e.preventDefault();state.current=draggedPhotoWidth(state.startPixels,e.clientX-state.startX,state.available);state.figure.style.width=state.current+'%';setSize(String(state.current))}
  function endResize(e,cancel=false){const state=drag.current;if(!state)return;drag.current=null;const next=cancel?state.original:state.current;state.figure.style.width=next+'%';setSize(String(next));if(!cancel)updateAttributes({width:next});if(e.currentTarget.hasPointerCapture?.(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)}
  const disabled=!editor.isEditable;
- return <NodeViewWrapper as="figure" className="editor-image" style={{width:width+'%'}}>
+ return <NodeViewWrapper as="figure" className="editor-image" data-mobile-extra-photo={a.mobileOnly?'true':undefined} style={{width:width+'%'}}>
   <div className="image-handle" contentEditable={false}><span data-drag-handle="">⠿ 사진 이동</span>{a.uploadId&&<span>업로드 중…</span>}</div>
   <div className="image-stage" contentEditable={false}><img src={src} alt={a.alt||a.caption||'사진'} draggable={false}/><button type="button" role="slider" aria-label="사진 모서리 크기 조절" aria-valuemin={1} aria-valuemax={100} aria-valuenow={photoWidth(size)} aria-valuetext={photoWidth(size)+'%'} disabled={disabled} className="image-resize-handle" title="드래그해서 사진 크기 조절" onPointerDown={startResize} onPointerMove={moveResize} onPointerUp={e=>endResize(e)} onPointerCancel={e=>endResize(e,true)} onLostPointerCapture={e=>endResize(e,true)} onKeyDown={e=>{const step=e.shiftKey?10:1;if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();commit(e.key==='Home'?1:e.key==='End'?100:width+(['ArrowLeft','ArrowDown'].includes(e.key)?-step:step))}}}/></div>
-  <div className="image-tools" contentEditable={false}><button type="button" disabled={disabled} aria-label="사진 위로 이동" onClick={()=>moveBlock(editor,getPos(),-1)}>↑</button><button type="button" disabled={disabled} aria-label="사진 아래로 이동" onClick={()=>moveBlock(editor,getPos(),1)}>↓</button><input type="range" aria-label="사진 너비 조절" min="1" max="100" step="0.1" disabled={disabled} value={photoWidth(size)} onChange={e=>commit(e.target.value)}/><label className="image-width-number"><input type="number" aria-label="사진 너비 (%)" min="1" max="100" step="0.1" disabled={disabled} value={size} onChange={e=>{const value=e.target.value;setSize(value);const n=Number.parseFloat(value);if(n>=1&&n<=100)updateAttributes({width:photoWidth(n)})}} onBlur={()=>commit(size)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();commit(size)}}}/> %</label><button type="button" disabled={disabled} onClick={deleteNode}>사진 삭제</button></div>
+  <div className="image-tools" contentEditable={false}><button type="button" disabled={disabled} aria-label="사진 위로 이동" onClick={()=>moveBlock(editor,getPos(),-1)}>↑</button><button type="button" disabled={disabled} aria-label="사진 아래로 이동" onClick={()=>moveBlock(editor,getPos(),1)}>↓</button><input type="range" aria-label="사진 너비 조절" min="1" max="100" step="0.1" disabled={disabled} value={photoWidth(size)} onChange={e=>commit(e.target.value)}/><label className="image-width-number"><input type="number" aria-label="사진 너비 (%)" min="1" max="100" step="0.1" disabled={disabled} value={size} onChange={e=>{const value=e.target.value;setSize(value);const n=Number.parseFloat(value);if(n>=1&&n<=100)updateAttributes({width:photoWidth(n)})}} onBlur={()=>commit(size)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();commit(size)}}}/> %</label>{<button type="button" disabled={disabled||mobileBusy} onClick={()=>{if(!a.mobileOnly&&!mobilePairLocation(editor,position())){setMobileMessage('사진이 한 장인 위치에서 추가해 주세요.');return}mobileInput.current?.click()}}>{a.mobileOnly?'모바일 사진 교체':'모바일 전용 사진 추가'}</button>}
+   <input hidden ref={mobileInput} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" onChange={uploadMobile}/>
+   <button type="button" disabled={disabled||mobileBusy} onClick={()=>a.mobileOnly?removeMobilePhoto(editor,position()):deleteNode()}>{a.mobileOnly?'모바일 사진 삭제':'사진 삭제'}</button>
+   {a.mobileOnly&&<span>모바일 전용</span>}{mobileMessage&&<span role="status">{mobileMessage}</span>}</div>
   <PhotoCaption value={a.caption||''} onCommit={caption=>updateAttributes({caption,alt:caption})}/><div className="image-source" contentEditable={false}><PhotoCaption label="주석 또는 출처" placeholder="주석 또는 출처 텍스트" value={a.sourceName||''} onCommit={sourceName=>updateAttributes({sourceName})}/><PhotoCaption type="url" label="출처 링크 (선택)" placeholder="출처 링크 · https://… (선택)" value={a.sourceUrl||''} onCommit={sourceUrl=>updateAttributes({sourceUrl})}/>{a.sourceUrl&&(photoSourceHref(a.sourceUrl)?<a href={photoSourceHref(a.sourceUrl)} target="_blank" rel="noopener noreferrer">출처: {a.sourceName||'링크 열기'}</a>:<small>출처 URL은 https:// 또는 http://로 시작해야 합니다.</small>)}</div>
  </NodeViewWrapper>
 }
 
 export const WritingImage=Node.create({name:'writingImage',group:'block',atom:true,draggable:true,
- addAttributes(){return {src:{default:''},alt:{default:''},caption:{default:''},sourceName:{default:''},sourceUrl:{default:''},width:{default:100},uploadId:{default:null},previewSrc:{default:null}}},
+ addAttributes(){return {src:{default:''},alt:{default:''},caption:{default:''},sourceName:{default:''},sourceUrl:{default:''},width:{default:100},mobileOnly:{default:false},uploadId:{default:null},previewSrc:{default:null}}},
  parseHTML(){return [{tag:'figure[data-writing-image]',getAttrs:photoAttributes},{tag:'figure',getAttrs:photoAttributes},{tag:'img[src]',getAttrs:el=>({src:el.getAttribute('src'),alt:el.getAttribute('alt')||''})}]},
- renderHTML({node}){const a=node.attrs,href=photoSourceHref(a.sourceUrl),note=String(a.sourceName||'').trim();return ['figure',{'data-writing-image':'true',style:`width:${photoWidth(a.width)}%`},['img',{src:a.src,alt:a.alt,...(a.uploadId?{'data-upload-id':a.uploadId}:{})}],...((a.caption||note||href)?[['figcaption',{},...(a.caption?[a.caption]:[]),...(note||href?[...(a.caption?[' ']:[]),href?['span',{'data-photo-source':'true'},'출처: ',['a',{href,target:'_blank',rel:'noopener noreferrer'},note||'원문']]:['span',{'data-photo-source':'true'},note]]:[])]]:[])]},addNodeView(){return ReactNodeViewRenderer(PhotoView)}});
-export const WritingImageRow=Node.create({name:'writingImageRow',group:'block',content:'writingImage{1,2}',defining:true,parseHTML(){return [{tag:'div[data-writing-image-row]'}]},renderHTML(){return ['div',{'data-writing-image-row':'true'},0]}});
+ renderHTML({node}){const a=node.attrs,href=photoSourceHref(a.sourceUrl),note=String(a.sourceName||'').trim();return ['figure',{'data-writing-image':'true',style:`width:${photoWidth(a.width)}%`,...(a.mobileOnly?{'data-mobile-extra-photo':'true'}:{})},['img',{src:a.src,alt:a.alt,...(a.uploadId?{'data-upload-id':a.uploadId}:{})}],...((a.caption||note||href)?[['figcaption',{},...(a.caption?[a.caption]:[]),...(note||href?[...(a.caption?[' ']:[]),href?['span',{'data-photo-source':'true'},'출처: ',['a',{href,target:'_blank',rel:'noopener noreferrer'},note||'원문']]:['span',{'data-photo-source':'true'},note]]:[])]]:[])]},addNodeView(){return ReactNodeViewRenderer(PhotoView)}});
+export const WritingImageRow=Node.create({name:'writingImageRow',group:'block',content:'writingImage{1,2}',defining:true,parseHTML(){return [{tag:'div[data-writing-image-row]'}]},renderHTML({node}){return ['div',{'data-writing-image-row':'true',...(node.lastChild?.attrs.mobileOnly?{'data-writing-mobile-pair':'true'}:{})},0]}});
 export function cleanEmbed(html){const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(n=>n.remove());const tags=new Set(['P','BR','A','BLOCKQUOTE','STRONG','EM','VIDEO','AUDIO','SOURCE']);doc.body.querySelectorAll('*').forEach(el=>{if(!tags.has(el.tagName)){el.replaceWith(...el.childNodes);return}for(const attr of [...el.attributes]){const name=attr.name;if(['src','poster','href'].includes(name)){if(!/^https:\/\//i.test(attr.value))el.removeAttribute(name)}else if(!['controls','playsinline','preload'].includes(name)&&!(name==='class'&&attr.value==='twitter-tweet'))el.removeAttribute(name)}});return doc.body.innerHTML}
 export function videoPosterURL(html){try{return new DOMParser().parseFromString(String(html||''),'text/html').querySelector('video')?.getAttribute('poster')||''}catch{return ''}}
 export function hasVideoMedia(html){try{return Boolean(new DOMParser().parseFromString(String(html||''),'text/html').querySelector('video'))}catch{return false}}

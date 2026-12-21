@@ -102,3 +102,13 @@ main [data-writing-image-row]{display:grid;grid-template-columns:repeat(2,minmax
  .writing-group-label{display:none}
  .writing-reading-panel+.writing-reading-panel{border:0;padding:0;margin:0}
 }
+
+
+/* Optional mobile photo paired with a single writing image. */
+main [data-mobile-extra-photo="true"]{display:none!important}
+main [data-writing-mobile-pair]{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ main [data-mobile-extra-photo="true"]{display:block!important}
+ main [data-writing-mobile-pair],
+ main [data-writing-image-row]:has(+ [data-writing-mobile-pair]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
