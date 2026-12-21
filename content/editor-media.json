@@ -2145,8 +2145,13 @@
     "name": "letter.png"
   },
   {
-    "name": "O2937502048975645473843186777021.png",
+    "ref": "image430",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/49c9307aea714696a796be6cd6a3e1c2.png",
-    "ref": "image430"
+    "name": "O2937502048975645473843186777021.png"
+  },
+  {
+    "name": "H2937499877203572187870255922109.png",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/d34c0325352b4899bd5bd7530e156f6e.png",
+    "ref": "image431"
   }
 ]
