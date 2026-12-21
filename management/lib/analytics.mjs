@@ -9,3 +9,16 @@ export const validPage=p=>typeof p==='string'&&p.length<200&&/^(?:[A-Za-z0-9_-]+
 const countryNames=new Intl.DisplayNames(['en'],{type:'region',fallback:'none'});
 export function normalizeCountry(value){const code=typeof value==='string'?value.trim().toUpperCase():'';return /^[A-Z]{2}$/.test(code)&&!['XX','ZZ','EU','UN','A1','A2'].includes(code)&&countryNames.of(code)?code:'unknown'}
 export function summarize(events){const views=new Map(),channels=new Map(),days=new Map(),countries=new Map(),channelCountries=new Map(),visitors=new Set();let last=null;for(const e of events){const person=e.channel+':'+e.visitor;const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(e.at));const country=normalizeCountry(e.country);if(!channelCountries.has(e.channel))channelCountries.set(e.channel,new Map());visitors.add(person);views.set(e.page,(views.get(e.page)||0)+1);for(const [map,k] of [[channels,e.channel],[days,day],[countries,country],[channelCountries.get(e.channel),country]]){if(!map.has(k))map.set(k,{views:0,visitors:new Set(),last:null});const row=map.get(k);row.views++;row.visitors.add(person);if(!row.last||e.at>row.last)row.last=e.at}if(!last||e.at>last)last=e.at}const rows=m=>[...m].map(([name,r])=>({name,views:r.views,visitors:r.visitors.size,last:r.last}));return {total:events.length,visitors:visitors.size,last,channels:rows(channels),countries:rows(countries).sort((a,b)=>b.views-a.views),channelCountries:Object.fromEntries([...channelCountries].map(([channel,map])=>[channel,rows(map).sort((a,b)=>b.views-a.views)])),days:rows(days).sort((a,b)=>b.name.localeCompare(a.name)),pages:[...views].map(([name,views])=>({name,views})).sort((a,b)=>b.views-a.views)}}
+
+export function storageErrorCode(error){
+ const message=String(error?.message||'').toLowerCase(),name=String(error?.name||'').toLowerCase(),status=error?.statusCode||error?.status;
+ if(/(no|missing|not found|provide|set).{0,35}(token|credential)|(?:token|credential).{0,35}(missing|not found|required|not set)|blob_store_id/.test(message))return 'storage_configuration';
+ if(status===401||status===403||/unauthorized|forbidden|invalid token|access denied/.test(message+' '+name))return 'storage_authorization';
+ if(status===429||/rate.limit|too many requests/.test(message))return 'storage_rate_limit';
+ if(status===404||/store not found|no such store/.test(message))return 'storage_not_found';
+ return 'storage_unavailable';
+}
+export function validAnalyticsEvent(e){
+ return Boolean(e&&validPage(e.page)&&typeof e.visitor==='string'&&typeof e.channel==='string'&&
+  (e.channel==='public'||/^[a-f0-9]{64}$/.test(e.channel))&&typeof e.at==='string'&&Number.isFinite(Date.parse(e.at)));
+}
