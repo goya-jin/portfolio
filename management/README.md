@@ -79,3 +79,8 @@ OAuth 앱 생성과 승인, 비밀값 등록은 계정 소유자가 직접 완�
 - 테스트는 로그인/운영 토큰 없이 동일한 ArticleWriter, 발행 검증, HTML projection을 사용합니다. 글은 별도 브라우저 localStorage, 미디어는 IndexedDB에 SHA-256 공유 경로로 저장합니다. 운영 API/Blob/GitHub에는 요청하지 않습니다. 테스트 영상/이미지는 20MiB 한도이며 저장소·사이트 간 전송을 검증하지 않습니다. 테스트 게시본은 실제 공개 URL이 없고, JSON/미디어는 브라우저별로 분리됩니다.
 - 실제 GitHub 저장과 Vercel Blob 업로드는 승인 후 운영 연동 검증이 필요합니다. 실제 Production으로 승격하거나 main을 병합하지 마세요.
 - `node --test tests/writing-sandbox.test.mjs tests/article-model.test.mjs`로 로컬 발행 및 접근 차단 검증. `WRITING_CMS_SANDBOX=1 pnpm dev`로 로컬 테스트 화면을 볼 수 있습니다.
+
+### 연속 글쓰기 화면
+
+- 한영 문단마다 반복되던 폼 및 설정 버튼 대신 자동 높이 조절 본문과 선택 블록용 상단 고정 도구를 사용합니다. 한국어 집중/한영 병렬/English 모드를 지원하며 Cmd/Ctrl+Enter로 다음 문단을 추가할 수 있습니다. 데이터 블록 ID, 승인 상태, 기존 초안 저장 키는 유지됩니다.
+- 사진·영상별 `sourceName`, `sourceUrl`을 선택 입력합니다. 공통 출처이며, 이미지 자체 클릭 링크와 별개입니다. 출처 URL은 HTTP(S)로 제한하고 공개 캡션 아래에 표시합니다. 이전 문서에 값이 없으면 렌더링 내용은 변경되지 않습니다.

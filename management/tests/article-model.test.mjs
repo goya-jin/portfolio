@@ -93,3 +93,32 @@ test('nonproduction environment can never write through new APIs',()=>{
  for(const env of [{},{VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'main'},{VERCEL_ENV:'production',VERCEL_GIT_COMMIT_REF:'dev'}])assert.equal(articleWritesAllowed(env),false);
  assert.equal(articleWritesAllowed({VERCEL_ENV:'production',VERCEL_GIT_COMMIT_REF:'main'}),true);
 });
+
+test('each photo can carry its own shared attribution URL and note, separate from click link',()=>{
+ const a=fixture(),media=a.blocks[1],item=media.items[0];
+ media.href='https://example.com/click';
+ item.sourceName='Google Research';
+ item.sourceUrl='https://research.google/blog/?a=1&b=2';
+ const second={id:randomUUID(),src:'assets/second.jpg',alt:'',poster:'',sourceName:'Archive note',sourceUrl:''};
+ media.items.push(second);a.translations[media.id]=approveBlock(media,a.translations[media.id]);
+ const saved=publication(a,null,'both'),[metadata,ko]=projectPost(saved).split('\n---\n'),en=JSON.parse(metadata).secondGroup.body;
+ for(const html of [ko,en]){
+  assert.match(html,/https:\/\/research.google\/blog\/\?a=1&amp;b=2/);
+  assert.match(html,/Google Research/);
+  assert.match(html,/https:\/\/example.com\/click/);
+  assert.match(html,/Archive note/);
+  assert.equal((html.match(/data-photo-source="true"/g)||[]).length,2);
+ }
+ assert.match(ko,/출처: /);assert.match(en,/Source: /);
+ assert.equal(saved.publishedEnglish.blocks[1].items[0].sourceUrl,item.sourceUrl);
+});
+test('photo sources are optional for earlier articles, reject executable links and escape notes',()=>{
+ const a=fixture(),item=a.blocks[1].items[0];
+ const old=projectPost(publication(a,null,'both'));
+ assert.doesNotMatch(old,/data-photo-source/);
+ item.sourceName='<img src=x onerror=alert(1)>';
+ assert.match(projectPost(publication(a,null,'both')),/&lt;img/);
+ for(const url of ['javascript:alert(1)','mailto:foo@example.com','data:text/html,foo']){
+  item.sourceUrl=url;assert.throws(()=>publication(a,null,'both'),/미디어 주소/);
+ }
+});

@@ -1,3 +1,4 @@
+import '../(owner)/write/article-writer.css';
 import {notFound} from 'next/navigation';
 import {writingSandbox} from '../../lib/preview-policy.mjs';
 import ArticleWriter from '../(owner)/write/article-writer';
