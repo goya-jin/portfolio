@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "writing-cms-v2": false
+      "writing-cms-v2": true
     }
   }
 }

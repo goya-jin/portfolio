@@ -111,8 +111,9 @@ export function inline(v){
 export function mediaURL(src,preview=false){
  return src.startsWith('assets/')?(preview?'https://raw.githubusercontent.com/goya-jin/portfolio/main/':'../../')+src:src;
 }
-export function renderBlocks(blocks,translations,lang,{preview=false}={}){
+export function renderBlocks(blocks,translations,lang,{preview=false,resolveMedia}={}){
  return blocks.map(b=>{
+  const resolve=src=>preview&&resolveMedia?resolveMedia(src):mediaURL(src,preview);
   const t=translations[b.id]||blankTranslation(b),ko=lang==='ko';
   const base='text-align:'+b.align+';margin-bottom:'+b.spaceAfter+'em';
   if(b.type==='text'){
@@ -122,8 +123,8 @@ export function renderBlocks(blocks,translations,lang,{preview=false}={}){
   }
   const margin={left:'0 auto 0 0',center:'0 auto',right:'0 0 0 auto'}[b.align];
   const items=b.items.map(i=>{
-   const src=escapeHTML(mediaURL(i.src,preview)),alt=escapeHTML(ko?i.alt:t.alts?.[i.id]||''),kind=mediaKind(i.src);
-   let media=kind==='image'?'<img src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async">':kind==='video'?'<video src="'+src+'" controls playsinline preload="metadata" aria-label="'+alt+'"'+(i.poster?' poster="'+escapeHTML(mediaURL(i.poster,preview))+'"':'')+' style="width:100%;margin:0"></video>':'<iframe src="'+src+'" title="'+alt+'" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+   const src=escapeHTML(resolve(i.src)),alt=escapeHTML(ko?i.alt:t.alts?.[i.id]||''),kind=mediaKind(i.src);
+   let media=kind==='image'?'<img src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async">':kind==='video'?'<video src="'+src+'" controls playsinline preload="metadata" aria-label="'+alt+'"'+(i.poster?' poster="'+escapeHTML(resolve(i.poster))+'"':'')+' style="width:100%;margin:0"></video>':'<iframe src="'+src+'" title="'+alt+'" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
    if(kind==='image'&&b.href)media='<a href="'+escapeHTML(safeLink(b.href))+'" rel="noopener noreferrer">'+media+'</a>';
    return '<div style="min-width:0">'+media+'</div>';
   }).join('');

@@ -1,4 +1,5 @@
 import {put} from '@vercel/blob';
+import {writingSandbox} from '../../../../lib/preview-policy.mjs';
 import {PREFIX,seal,validPage,validTicket,validProjectKey,normalizeCountry,storageErrorCode} from '../../../../lib/analytics.mjs';
 import {randomUUID} from 'node:crypto';
 export const runtime='nodejs';
@@ -6,6 +7,7 @@ const allowed=new Set(['https://goya-jin.github.io','https://hyunjinkim.vercel.a
 function response(request,status){const origin=request.headers.get('origin');return new Response(null,{status,headers:{'Access-Control-Allow-Origin':allowed.has(origin)?origin:'null','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'}})}
 export async function OPTIONS(request){return response(request,204)}
 export async function POST(request){
+ if(writingSandbox())return response(request,403);
  const origin=request.headers.get('origin');if(!allowed.has(origin))return response(request,403);
  try{
   const raw=await request.text();if(raw.length>8192)return response(request,400);
