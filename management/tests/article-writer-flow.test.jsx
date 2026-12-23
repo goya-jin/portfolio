@@ -20,6 +20,13 @@ test('continuous document hides block details, keeps all paragraphs visible, and
  localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
  globalThis.fetch=async()=>({ok:true,json:async()=>({articles:[],writable:true})});
  const screen=render(<ArticleWriter/>);
+ await waitFor(()=>assert.ok(screen.getByLabelText('한국어 문서 본문')));
+ await waitFor(()=>assert.match(screen.getByLabelText('한국어 문서 본문').textContent,/세 번째 문단/));
+ const main=within(screen.getByLabelText('한국어 문서 본문'));
+ fireEvent.click(main.getByRole('button',{name:'미디어 · 출처 설정'}));
+ fireEvent.change(main.getByLabelText('주석 또는 출처'),{target:{value:'Document source'}});
+ await waitFor(()=>assert.equal(JSON.parse(localStorage.getItem(key)).article.blocks[1].items[0].sourceName,'Document source'));
+ fireEvent.click(screen.getByRole('button',{name:'한영 검토'}));
  await waitFor(()=>assert.equal(screen.getByLabelText('한국어 원본 문단 1').value,'첫 번째 문단'));
  assert.equal(screen.getByLabelText('한국어 원본 문단 3').value,'세 번째 문단');
  assert.equal(screen.queryByLabelText('출처 링크 (선택)'),null);
@@ -29,9 +36,10 @@ test('continuous document hides block details, keeps all paragraphs visible, and
  fireEvent.change(screen.getByLabelText('주석 또는 출처'),{target:{value:'Research archive'}});
  fireEvent.change(screen.getByLabelText('출처 링크 (선택)'),{target:{value:'https://example.com/source?q=1'}});
  await waitFor(()=>assert.equal(JSON.parse(localStorage.getItem(key)).article.blocks[1].items[0].sourceUrl,'https://example.com/source?q=1'));
- fireEvent.click(screen.getByRole('button',{name:'한국어 집중'}));
+ fireEvent.click(screen.getByRole('button',{name:'한국어 작성'}));
  assert.equal(screen.queryByLabelText('English paragraph 1'),null);
- assert.equal(screen.getByLabelText('한국어 원본 문단 3').value,'세 번째 문단');
+ assert.match(screen.getByLabelText('한국어 문서 본문').textContent,/세 번째 문단/);
+ fireEvent.click(screen.getByRole('button',{name:'한영 검토'}));
  fireEvent.focus(screen.getByLabelText('한국어 원본 문단 1'));
  fireEvent.keyDown(screen.getByLabelText('한국어 원본 문단 1'),{key:'Enter',ctrlKey:true});
  await waitFor(()=>assert.equal(screen.getByLabelText('한국어 원본 문단 2').value,''));
