@@ -14,9 +14,10 @@ export async function managePost(api,input,action){
   const path=`content/posts/${slug}.md`,old=tree.tree.find(f=>f.path===path&&f.type==='blob');
   if(old?.sha!==sha)fail('이 글이 다른 곳에서 변경되거나 삭제되었습니다. 최신 글을 다시 불러와 주세요.',409);
   let entry={path,mode:'100644',type:'blob',sha:null},title=slug;
+  const blob=await api(`/git/blobs/${sha}`),text=Buffer.from(blob.content,'base64').toString('utf8');
+  const post=parsePost(text);if(post.articleId)fail('한영 병렬 CMS에서 관리해 주세요.',409);
   if(action==='visibility'){
-    const blob=await api(`/git/blobs/${sha}`),text=Buffer.from(blob.content,'base64').toString('utf8');
-    const post=parsePost(text);title=post.title||slug;
+    title=post.title||slug;
     if(Boolean(post.draft)===draft)return {slug,sha,draft,commit:head};
     const separator=text.indexOf('\n---\n'),meta=JSON.parse(text.slice(0,separator));
     const content=JSON.stringify({...meta,draft})+text.slice(separator);

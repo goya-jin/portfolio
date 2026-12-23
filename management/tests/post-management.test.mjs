@@ -32,7 +32,7 @@ for(const draft of [true,false])test(`${draft?'hide':'unhide'} preserves body by
 test('delete removes only the selected markdown, leaving uploaded assets untouched',async()=>{
  const f=fixture();const result=await managePost(f.api,{slug:'example',sha},'delete');
  assert.equal(result.deleted,true);assert.deepEqual(f.calls.find(x=>x.path==='/git/trees').data.tree,[{path:'content/posts/example.md',mode:'100644',type:'blob',sha:null}]);
- assert.equal(f.calls.some(x=>x.path.startsWith('/git/blobs')),false);
+ assert.equal(f.calls.some(x=>x.path.startsWith('/git/blobs')&&x.method!=='GET'),false);
 });
 for(const action of ['visibility','delete'])for(const problem of ['stale','race'])test(`${action} rejects ${problem} without moving main`,async()=>{
  const f=fixture({[problem]:true});await assert.rejects(managePost(f.api,{slug:'example',sha,draft:true},action),e=>e.status===409);
