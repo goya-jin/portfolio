@@ -1,3 +1,4 @@
+import {validTypography,validFontSize,validWeight,blockTypeCSS} from './article-typography.mjs';
 // Writing v2: one Korean document, translation approvals, separate published EN revision.
 export const VERSION=1;
 export const SITE='https://goya-jin.github.io/portfolio/';
@@ -66,12 +67,14 @@ export function moveBlock(blocks,id,offset){
 }
 export function validateArticle(a){
  if(!a||a.version!==VERSION||!ID.test(a.id)||!SLUG.test(a.slug)||!/^\d{4}-\d{2}-\d{2}$/.test(a.date)||Number.isNaN(Date.parse(a.date))||new Date(a.date).toISOString().slice(0,10)!==a.date||!text(a.title,200)||!a.title.trim()||!text(a.titleEn,200))fail('제목, 날짜 또는 Article ID를 확인해 주세요.');
+ if(a.typography!==undefined&&!validTypography(a.typography))fail('문서 글자 크기, 굵기 또는 행간을 확인해 주세요.');
  if(!Array.isArray(a.blocks)||!a.blocks.length||a.blocks.length>250||!a.translations||typeof a.translations!=='object'||Array.isArray(a.translations))fail('콘텐츠 블록을 확인해 주세요.');
  const ids=new Set();
  for(const b of a.blocks){
   if(!b||!ID.test(b.id)||ids.has(b.id)||!alignments.includes(b.align)||typeof b.spaceAfter!=='number'||!Number.isFinite(b.spaceAfter)||b.spaceAfter<0||b.spaceAfter>5)fail('중복 블록 또는 레이아웃 오류');
   ids.add(b.id);
   if(b.type==='text'){
+   if((b.fontSize!=null&&!validFontSize(b.fontSize))||(b.fontWeight!=null&&!validWeight(b.fontWeight)))fail('문단 글자 크기 또는 굵기를 확인해 주세요.');
    if(!styles.includes(b.style)||!text(b.ko)||!b.ko.trim())fail('빈 한국어 문단 또는 알 수 없는 서식');
   }else if(b.type==='media'){
    if(!text(b.koCaption)||!text(b.href,2000)||(b.href&&!safeLink(b.href))||!Number.isInteger(b.width)||b.width<10||b.width>100||![1,2,3].includes(b.columns)||!Number.isInteger(b.gap)||b.gap<0||b.gap>48||!Array.isArray(b.items)||!b.items.length||b.items.length>12)fail('미디어 배치를 확인해 주세요.');
@@ -95,11 +98,11 @@ export function publication(a,previous,mode){
  if(!['both','ko'].includes(mode))fail('발행 대상 오류');
  if(previous&&(previous.id!==a.id||previous.slug!==a.slug))fail('기존 글의 ID/주소는 변경할 수 없습니다.');
  if(!previous&&mode!=='both')fail('첫 발행은 한영 모두 승인해 주세요.');
- const master={version:VERSION,id:a.id,slug:a.slug,date:a.date,title:a.title,blocks:structuredClone(a.blocks)};
+ const master={version:VERSION,id:a.id,slug:a.slug,date:a.date,title:a.title,blocks:structuredClone(a.blocks),...(a.typography?{typography:structuredClone(a.typography)}:{})};
  if(mode==='both'){
   if(!canPublishBoth(a))fail('모든 영어 문단과 제목을 승인해 주세요.');
   const translations=Object.fromEntries(a.blocks.map(b=>[b.id,structuredClone(a.translations[b.id])]));
-  return {...master,titleEn:a.titleEn,titleApproval:a.titleApproval,translations,publishedEnglish:{title:a.titleEn,sourceTitle:a.title,blocks:structuredClone(a.blocks),translations:structuredClone(translations)}};
+  return {...master,titleEn:a.titleEn,titleApproval:a.titleApproval,translations,publishedEnglish:{title:a.titleEn,sourceTitle:a.title,blocks:structuredClone(a.blocks),translations:structuredClone(translations),...(a.typography?{typography:structuredClone(a.typography)}:{})}};
  }
  if(!previous.publishedEnglish)fail('기존 영어 게시본을 확인할 수 없습니다.');
  return {...master,titleEn:previous.titleEn,titleApproval:previous.titleApproval,translations:structuredClone(previous.translations),publishedEnglish:structuredClone(previous.publishedEnglish)};
@@ -114,11 +117,11 @@ export function inline(v){
 export function mediaURL(src,preview=false){
  return src.startsWith('assets/')?(preview?'https://raw.githubusercontent.com/goya-jin/portfolio/main/':'../../')+src:src;
 }
-export function renderBlocks(blocks,translations,lang,{preview=false,resolveMedia}={}){
+export function renderBlocks(blocks,translations,lang,{preview=false,resolveMedia,typography}={}){
  return blocks.map(b=>{
   const resolve=src=>preview&&resolveMedia?resolveMedia(src):mediaURL(src,preview);
   const t=translations[b.id]||blankTranslation(b),ko=lang==='ko';
-  const base='text-align:'+b.align+';margin-bottom:'+b.spaceAfter+'em';
+  const base='text-align:'+b.align+';margin-bottom:'+b.spaceAfter+'em'+blockTypeCSS(b,typography);
   if(b.type==='text'){
    const str=ko?b.ko:t.text||'',tag={paragraph:'p',heading:'h2',quote:'blockquote',code:'pre',list:'ul'}[b.style];
    const body=b.style==='code'?'<code>'+escapeHTML(str)+'</code>':b.style==='list'?str.split('\n').filter(Boolean).map(x=>'<li>'+inline(x)+'</li>').join(''):inline(str);
@@ -140,7 +143,7 @@ export function renderBlocks(blocks,translations,lang,{preview=false,resolveMedi
 export function projectPost(a){
  const en=a.publishedEnglish;
  if(!en)fail('승인된 영어 버전이 없습니다.');
- const koBody=renderBlocks(a.blocks,a.translations,'ko'),enBody=renderBlocks(en.blocks,en.translations,'en');
+ const koBody=renderBlocks(a.blocks,a.translations,'ko',{typography:a.typography}),enBody=renderBlocks(en.blocks,en.translations,'en',{typography:en.typography});
  const meta={articleId:a.id,title:a.title+' | '+en.title,date:a.date,draft:false,format:'html',canvas:true,css:'',splitView:true,firstGroupEnabled:true,secondGroup:{enabled:true,body:enBody,css:'',format:'html',canvas:true}};
  return JSON.stringify(meta)+'\n---\n'+koBody+'\n';
 }

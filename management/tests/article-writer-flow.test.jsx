@@ -6,9 +6,13 @@ import {newArticle,newBlock} from '../lib/article-model.mjs';
 const dom=new JSDOM('<!doctype html><html><body></body></html>',{url:'https://preview.invalid',pretendToBeVisual:true});
 for(const key of ['window','document','Node','Element','HTMLElement','Text','DocumentFragment','DOMParser','MutationObserver','Event','MouseEvent','KeyboardEvent','getComputedStyle','localStorage'])Object.defineProperty(globalThis,key,{value:key==='getComputedStyle'?dom.window.getComputedStyle.bind(dom.window):dom.window[key],configurable:true,writable:true});
 Object.defineProperty(globalThis,'navigator',{value:dom.window.navigator,configurable:true});
+dom.window.Range.prototype.getClientRects=()=>[];
+dom.window.Range.prototype.getBoundingClientRect=()=>({top:0,left:0,right:0,bottom:0,width:0,height:0});
+globalThis.requestAnimationFrame=dom.window.requestAnimationFrame.bind(dom.window);
+globalThis.cancelAnimationFrame=dom.window.cancelAnimationFrame.bind(dom.window);
 globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 const React=await import('react');globalThis.React=React;
-const {render,fireEvent,waitFor,cleanup,within}=await import('@testing-library/react');
+const {render,fireEvent,waitFor,cleanup,within,act}=await import('@testing-library/react');
 const {default:ArticleWriter}=await import('../app/(owner)/write/article-writer.jsx');
 test.afterEach(()=>{cleanup();localStorage.clear()});
 test('continuous document hides block details, keeps all paragraphs visible, and restores per-photo source fields',async()=>{
@@ -45,4 +49,29 @@ test('continuous document hides block details, keeps all paragraphs visible, and
  await waitFor(()=>assert.equal(screen.getByLabelText('한국어 원본 문단 2').value,''));
  assert.equal(screen.getByLabelText('한국어 원본 문단 4').value,'세 번째 문단');
  assert.equal(JSON.parse(localStorage.getItem(key)).article.blocks[2].items[0].sourceName,'Research archive');
+});
+
+test('font controls persist and inherit into English, preview uses public layout',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='글';a.titleEn='Article';a.blocks[0].ko='한국어 문단';
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ globalThis.fetch=async()=>({ok:true,json:async()=>({articles:[],writable:true})});
+ const screen=render(<ArticleWriter/>);
+ await waitFor(()=>assert.ok(screen.getByLabelText('한국어 문서 본문')));
+ assert.equal(screen.getByLabelText('문서 글자 크기').value,'11');
+ fireEvent.change(screen.getByLabelText('문서 행간'),{target:{value:'1.6'}});
+ await waitFor(()=>assert.equal(screen.getByLabelText('선택 문단 크기').disabled,false));
+ await act(async()=>screen.getByLabelText('한국어 문서 본문').editor.commands.setTextSelection(2));
+ fireEvent.change(screen.getByLabelText('선택 문단 크기'),{target:{value:'16'}});
+ fireEvent.change(screen.getByLabelText('선택 문단 굵기'),{target:{value:'700'}});
+ await waitFor(()=>{const a=JSON.parse(localStorage.getItem(key)).article;assert.equal(a.typography.lineHeight,1.6);assert.equal(a.blocks[0].fontSize,16);assert.equal(a.blocks[0].fontWeight,700)});
+ fireEvent.click(screen.getByRole('button',{name:'한영 검토'}));
+ assert.equal(screen.getByLabelText('English paragraph 1').style.fontSize,'16px');
+ assert.equal(screen.getByLabelText('English paragraph 1').style.fontWeight,'700');
+ fireEvent.click(screen.getByRole('button',{name:'미리보기'}));
+ const iframe=screen.getByTitle('공개 Writing 미리보기');
+ assert.match(iframe.getAttribute('srcdoc'),/writing-reading-columns/);
+ assert.match(iframe.getAttribute('srcdoc'),/font-size:16px;font-weight:700;line-height:1.6/);
+ fireEvent.click(screen.getByRole('button',{name:'모바일 ENG'}));
+ assert.match(iframe.getAttribute('srcdoc'),/writing-reading-panel" data-mobile-active><article id="writing-group-2"/);
 });

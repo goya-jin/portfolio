@@ -84,3 +84,26 @@
 .translation-suggestion p{margin:4px 0}
 .translation-suggestion button{font-size:12px;padding:4px 8px}
 @media(max-width:760px){.document-toolbar{top:112px}.article-document-content{font-size:16px}.translation-profile-body{right:auto;left:0}.document-media-actions{opacity:1}}
+
+/* Article typography: editor chrome remains legible; only authored content follows the public scale. */
+.article-cms{--article-font-size:11px;--article-font-weight:500;--article-line-height:1.4}
+.article-typography-tools select{font-size:12px;margin:0;padding:3px 6px}
+.article-typography-tools label{font-size:12px}
+.article-document-content,.article-cms textarea.article-flow-text,.article-cms .document-caption{font-family:"neue-haas-grotesk-text",Helvetica,Arial,sans-serif;font-size:var(--article-font-size);font-weight:var(--article-font-weight);line-height:var(--article-line-height);letter-spacing:normal;word-break:keep-all;overflow-wrap:anywhere}
+.article-document-content{white-space:pre-wrap}
+.article-document-content p{font-size:inherit;line-height:inherit;min-height:1em}
+.article-document-content strong,.article-document-content b{font-weight:700}
+.article-document-content .document-style-heading,.article-cms textarea.style-title,.article-cms textarea.style-heading{font-size:calc(var(--article-font-size)*1.2);font-weight:500;line-height:1.2}
+.article-document-content .document-style-quote{font-style:normal;padding:0;border:0}
+.article-cms textarea.style-quote{font-style:normal}
+.article-document-content .document-style-code,.article-cms textarea.style-code{font-family:monospace}
+.article-cms .article-flow-caption textarea.article-flow-text,.article-cms .document-caption{font-size:calc(var(--article-font-size)*.9 + 1px);color:#777;margin-top:.3em;line-height:var(--article-line-height)}
+.article-source-note,.document-attribution{font-size:calc(var(--article-font-size)*.85);color:inherit;font-weight:var(--article-font-weight);line-height:var(--article-line-height);margin-top:.3em}
+.article-cms textarea.article-flow-text{padding:0;min-height:1em}
+.article-flow-block{font-size:var(--article-font-size)}
+.article-preview-viewport{overflow-x:auto;max-width:100%;border:1px solid #ddd;background:white}
+.article-preview-viewport iframe{display:block;border:0;height:650px;background:white;width:100%}
+.article-preview-viewport.desktop iframe{min-width:1100px}
+.article-preview-viewport.mobile{width:min(390px,100%)}
+
+.article-cms textarea.style-title{font-size:13.2px;line-height:1.2;font-weight:500}

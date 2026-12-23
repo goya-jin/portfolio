@@ -4,6 +4,7 @@ import {EditorContent,NodeViewWrapper,ReactNodeViewRenderer,useEditor} from '@ti
 import StarterKit from '@tiptap/starter-kit';
 import {NodeSelection} from '@tiptap/pm/state';
 import {ArticleParagraph,ArticleMedia,ArticleIds,blocksToDocument,documentToBlocks,insertMediaAtCursor} from '../../../lib/article-document.mjs';
+import {FONT_SIZES,FONT_WEIGHTS} from '../../../lib/article-typography.mjs';
 import {mediaKind,safeSourceLink,normalizeMedia,moveBlock} from '../../../lib/article-model.mjs';
 const Context=createContext(null);
 function Photo({item,resolveMedia}){
@@ -37,7 +38,7 @@ function MediaNode({node,selected,updateAttributes,deleteNode,editor}){
 const MediaExtension=ArticleMedia.extend({addNodeView(){return ReactNodeViewRenderer(MediaNode)}});
 export default function ArticleDocumentEditor(props){
  const latest=useRef(props),editorRef=useRef(null);latest.current=props;
- const last=useRef(props.blocks),fileInput=useRef(null),uploading=useRef(false),[selectedStyle,setStyle]=useState('paragraph');
+ const last=useRef(props.blocks),fileInput=useRef(null),uploading=useRef(false),[selectedStyle,setStyle]=useState('paragraph'),[selectedType,setType]=useState({fontSize:null,fontWeight:null});
  const emit=editor=>{const blocks=documentToBlocks(editor.getJSON(),last.current);last.current=blocks;latest.current.onBlocks(blocks)};
  const editor=useEditor({
   immediatelyRender:false,
@@ -46,8 +47,9 @@ export default function ArticleDocumentEditor(props){
   editorProps:{attributes:{class:'article-document-content','aria-label':'한국어 문서 본문',role:'textbox','aria-multiline':'true'},
    handlePaste(view,event){const file=Array.from(event.clipboardData?.files||[]).find(f=>/^(image|video)\//.test(f.type));if(!file)return false;event.preventDefault();insertFile(file);return true},
    handleDrop(view,event,_slice,moved){if(moved)return false;const file=Array.from(event.dataTransfer?.files||[]).find(f=>/^(image|video)\//.test(f.type));if(!file)return false;event.preventDefault();const at=view.posAtCoords({left:event.clientX,top:event.clientY});if(at)editorRef.current?.commands.setTextSelection(at.pos);insertFile(file);return true}},
-  onUpdate:({editor})=>emit(editor),onSelectionUpdate:({editor})=>setStyle(editor.getAttributes('paragraph').style||'paragraph')
+  onUpdate:({editor})=>{emit(editor);syncType(editor)},onSelectionUpdate:({editor})=>syncType(editor)
  });
+ function syncType(e){const a=e.getAttributes('paragraph');setStyle(a.style||'paragraph');setType({fontSize:a.fontSize??null,fontWeight:a.fontWeight??null})}
  editorRef.current=editor;
  function insertEmpty(){
   const editor=editorRef.current;
@@ -76,6 +78,8 @@ export default function ArticleDocumentEditor(props){
    <button type="button" disabled={!editor||props.busy} onMouseDown={e=>e.preventDefault()} onClick={()=>mark('code')}>코드</button>
    <button type="button" disabled={!editor||props.busy} onMouseDown={e=>e.preventDefault()} onClick={()=>{const url=safeSourceLink(prompt('링크 주소'));if(url)editor.chain().focus().unsetAllMarks().setLink({href:url}).run()}}>링크</button>
    <select aria-label="문단 서식" value={selectedStyle} disabled={!editor||props.busy} onChange={e=>{editor.chain().focus().updateAttributes('paragraph',{style:e.target.value}).run();setStyle(e.target.value)}}><option value="paragraph">본문</option><option value="heading">제목</option><option value="quote">인용</option><option value="code">코드 블록</option><option value="list">목록</option></select>
+   <select aria-label="선택 문단 크기" value={selectedType.fontSize??''} disabled={!editor||props.busy} onChange={e=>{const value=e.target.value?Number(e.target.value):null;editor.chain().focus().updateAttributes('paragraph',{fontSize:value}).run();setType(t=>({...t,fontSize:value}))}}><option value="">크기 · 기본</option>{FONT_SIZES.map(n=><option key={n} value={n}>{n}px</option>)}</select>
+   <select aria-label="선택 문단 굵기" value={selectedType.fontWeight??''} disabled={!editor||props.busy} onChange={e=>{const value=e.target.value?Number(e.target.value):null;editor.chain().focus().updateAttributes('paragraph',{fontWeight:value}).run();setType(t=>({...t,fontWeight:value}))}}><option value="">굵기 · 기본</option>{FONT_WEIGHTS.map(n=><option key={n} value={n}>{n}</option>)}</select>
    <button type="button" onMouseDown={e=>e.preventDefault()} disabled={!editor||!props.writable||props.busy} onClick={()=>fileInput.current?.click()}>＋ 사진·영상</button>
    <button type="button" onMouseDown={e=>e.preventDefault()} disabled={!editor||props.busy} onClick={insertEmpty}>미디어 블록</button>
    <button type="button" onMouseDown={e=>e.preventDefault()} disabled={!editor||props.busy} onClick={()=>editor.chain().focus().undo().run()}>↶</button><button type="button" onMouseDown={e=>e.preventDefault()} disabled={!editor||props.busy} onClick={()=>editor.chain().focus().redo().run()}>↷</button>
