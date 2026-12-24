@@ -59,3 +59,28 @@ OAuth 앱 생성과 승인, 비밀값 등록은 계정 소유자가 직접 완�
 첨부 사진은 저장소에 즉시 업로드하며 `content/editor-media.json`에서 안정적인 image 번호와 원본 파일명을 보존합니다. 아래 첨부함에서 사진을 다시 선택하거나 `{image1}` / `{image1} {image2}`를 입력하고 Enter로 넣을 수 있습니다. Writing은 레이아웃 CSS를 글 메타데이터에 보존하고 Python 빌더가 해당 글에만 삽입합니다. 기존 Markdown/HTML과 글 숨김·삭제 기능을 유지합니다.
 
 `/editor-preview`는 로그인 없이 조작할 수 있는 샘플이며, 샘플 사진은 서버에 업로드하거나 실제 페이지에 저장하지 않습니다. 프로젝트 새로 만들기와 예전 세부 설정은 고급 설정에서 이용할 수 있습니다. 편집기 기본 폰트는 기존 11px Helvetica를 유지합니다.
+
+## Writing CMS v2 — 신규 글 전용 (writing-cms-v2)
+
+- 기존 `/write`에서 한영 병렬 편집과 기존 편집기를 선택합니다. 기존 포스트 원본과 URL은 마이그레이션하지 않습니다.
+- 새 글의 한국어 Master 문단과 공유 미디어를 블록 ID로 저장합니다. 영어는 해당 ID의 별도 텍스트·캡션·대체 텍스트이며 레이아웃은 Master만 편집합니다. 문단별 승인 상태는 승인 당시 한국어와 비교하며, 영어 직접 수정은 재승인이 필요합니다.
+- 새 글은 `content/articles/<UUID>.json`과 기존 발행 형식의 `content/posts/<slug>.md`를 같은 Git 커밋에 기록합니다. 기존 빌더, URL, 공유 토큰, 방문 통계, 그룹 전환 동작은 그대로 사용합니다. 영문까지 발행하기 전에는 이전 승인 영어 스냅샷(레이아웃/미디어 포함)을 공개합니다. 원본 및 발행 HTML에 동시 수정이 있으면 발행을 차단합니다.
+- GitHub 우선 이미지·영상 저장: 파일당 3MiB, 기존 Git blob SHA 동일 파일 재사용, 새 공유 경로는 `assets/writing/shared/<sha256>.<ext>`. 이미지 압축 시 최대 긴 변 2000px, 작은 파일/더 큰 압축 결과는 원본 유지. assets 총합 800MB에서 새 업로드 차단(실측 Pages 전체 크기가 아닌 안전 여유 기준). 큰 영상은 기존 Vercel Blob 저장 경로를 확인 후 사용합니다. 미디어 참조 삭제 시 파일을 삭제하지 않습니다.
+- 번역은 수동 입력 후 승인하며 자동 AI 번역 API는 연결하지 않습니다. 미발행 편집 내용은 브라우저 로컬 초안이며 JSON 백업이 가능합니다. 공개 GitHub에 저장된 승인 문서/미디어는 비밀 데이터가 아닙니다.
+- 기존 글을 새 CMS로 전환하는 도구, 신규 CMS 글의 숨김·삭제 UI, 리치 WYSIWYG 편집은 이번 단계에 포함하지 않습니다. 기존 글은 기존 편집기에서 관리합니다. 신규 글의 구형 편집기 덮어쓰기를 차단합니다.
+- 안전장치: Vercel production + Git main에서만 신규 CMS 쓰기 가능. 개발 브랜치의 Preview 자동 배포는 허용하되, 운영 경로는 Preview에서 차단합니다. 실제 운영 배포에 앞서 환경변수, OAuth, Blob 연결 및 브라우저 검증 필요.
+- 개발 검증: `node --test management/tests/article-model.test.mjs`, `python -m unittest discover -s tests -p test_article_projection.py` (저장소 루트). 임시 디렉터리에만 샘플을 작성해 실제 Pages 빌더를 실행합니다. 운영 저장소에는 샘플을 게시하지 않습니다.
+- 복구: 개발 브랜치는 기존 main 커밋을 부모로 가지며 운영 변경은 없습니다. 운영 적용 후 필요 시 CMS 코드만 되돌리고 발행된 JSON/.md 쌍과 미디어는 보존합니다. 글별 복구는 해당 JSON/.md 쌍을 동일 커밋에서 복원하며 파일 경로·slug·참조는 유지합니다. 기존 글은 수정/삭제하지 않습니다.
+
+### 분리 테스트 환경 (운영 미배포)
+
+- Next.js 16.4.3 → 16.4.5 보안 패치. package.json/pnpm-lock.yaml만 패치 버전에 맞춰 갱신했습니다.
+- Vercel Preview 또는 writing-cms-v2 ref에서는 `/writing-cms-preview`만 열리며 /write와 /는 테스트 화면으로 이동합니다. API·공유 링크·관리 페이지·통계 수집·운영 미디어 업로드는 차단됩니다. 운영 main은 기존 경로와 동작을 유지합니다.
+- 테스트는 로그인/운영 토큰 없이 동일한 ArticleWriter, 발행 검증, HTML projection을 사용합니다. 글은 별도 브라우저 localStorage, 미디어는 IndexedDB에 SHA-256 공유 경로로 저장합니다. 운영 API/Blob/GitHub에는 요청하지 않습니다. 테스트 영상/이미지는 20MiB 한도이며 저장소·사이트 간 전송을 검증하지 않습니다. 테스트 게시본은 실제 공개 URL이 없고, JSON/미디어는 브라우저별로 분리됩니다.
+- 실제 GitHub 저장과 Vercel Blob 업로드는 승인 후 운영 연동 검증이 필요합니다. 실제 Production으로 승격하거나 main을 병합하지 마세요.
+- `node --test tests/writing-sandbox.test.mjs tests/article-model.test.mjs`로 로컬 발행 및 접근 차단 검증. `WRITING_CMS_SANDBOX=1 pnpm dev`로 로컬 테스트 화면을 볼 수 있습니다.
+
+### 연속 글쓰기 화면
+
+- 한영 문단마다 반복되던 폼 및 설정 버튼 대신 자동 높이 조절 본문과 선택 블록용 상단 고정 도구를 사용합니다. 한국어 집중/한영 병렬/English 모드를 지원하며 Cmd/Ctrl+Enter로 다음 문단을 추가할 수 있습니다. 데이터 블록 ID, 승인 상태, 기존 초안 저장 키는 유지됩니다.
+- 사진·영상별 `sourceName`, `sourceUrl`을 선택 입력합니다. 공통 출처이며, 이미지 자체 클릭 링크와 별개입니다. 출처 URL은 HTTP(S)로 제한하고 공개 캡션 아래에 표시합니다. 이전 문서에 값이 없으면 렌더링 내용은 변경되지 않습니다.

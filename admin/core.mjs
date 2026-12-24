@@ -41,7 +41,9 @@ export function postDocument({ title, date, body, attachments, slug }) {
 export function parseDocument(text) {
   const at = text.indexOf('\n---\n');
   if (at < 0) throw new Error('이 글은 편집 가능한 형식이 아닙니다.');
-  return { ...JSON.parse(text.slice(0, at)), body: text.slice(at + 5) };
+  const meta = JSON.parse(text.slice(0, at));
+  if(meta.articleId) throw new Error('한영 병렬 CMS에서 편집해 주세요.');
+  return { ...meta, body: text.slice(at + 5) };
 }
 export function fromBase64(encoded) {
   return new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/\s/g, '')), c => c.charCodeAt(0)));
@@ -93,6 +95,7 @@ export class GitHubClient {
     if (currentTree.truncated) throw new Error('파일 목록을 전부 확인하지 못했습니다. 게시를 중단했습니다.');
     const existing = currentTree.tree.find(item => item.path === path);
     if ((editPath && existing?.sha !== originalSha) || (!editPath && existing)) throw new Error('이 글이 다른 곳에서 수정되었습니다. 초안을 보관한 뒤 최신 글을 다시 불러와 주세요.');
+    if(existing) parseDocument(fromBase64((await this.repo('/git/blobs/'+existing.sha)).content));
     const entries = [];
     for (let i = 0; i < attachments.length; i++) {
       const a = attachments[i];

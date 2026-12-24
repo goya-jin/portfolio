@@ -1,3 +1,4 @@
+import {writingSandbox} from '../../../../lib/preview-policy.mjs';
 import {isActive,pagePath,rewritePage,SITE,REGISTRY,TOKEN,SHORT_TOKEN,digest} from '../../../../lib/share-links.mjs';
 import {applyPortfolioProfile} from '../../../../lib/portfolio-profiles.mjs';
 import {ticket} from '../../../../lib/analytics.mjs';
@@ -6,6 +7,7 @@ export const dynamic='force-dynamic';
 const headers={'Cache-Control':'private, no-store, max-age=0','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'origin','Content-Type':'text/html; charset=utf-8'};
 function message(status,title,body){return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><body style="font:14px Arial,sans-serif;padding:40px"><h1 style="font-size:18px">'+title+'</h1><p>'+body+'</p></body></html>',{status,headers})}
 export async function GET(request,{params}){
+ if(writingSandbox())return message(403,'Preview only','Live sharing is disabled in this test environment.');
  const {token,path=[]}=await params;
  if(!TOKEN.test(token||''))return message(404,'Link unavailable','This portfolio link is no longer available.');
  try{
