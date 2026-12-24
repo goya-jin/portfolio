@@ -6,6 +6,9 @@ import {BASE_TYPOGRAPHY,NEW_TYPOGRAPHY,FONT_SIZES,FONT_WEIGHTS,LINE_HEIGHTS,reso
 import {articlePreviewHTML} from '../../../lib/article-preview.mjs';
 import ArticleDocumentEditor from './article-document-editor';
 import ArticleImage from './article-image';
+import VideoPosterSettings from './video-poster-settings';
+import {captureVideoPoster} from '../../../lib/article-video-poster.mjs';
+import {photoFallback} from '../../../lib/article-photo-source.mjs';
 import {isImageFile,prepareArticleImage,selectArticleMedia} from '../../../lib/article-image-upload.mjs';
 import {publicationDraft} from '../../../lib/article-document.mjs';
 import {DEFAULT_TRANSLATION_STYLE,targetsForArticle,translationInput,applySuggestion,validateTranslationInput,checkTranslationOutput} from '../../../lib/article-translation.mjs';
@@ -29,9 +32,9 @@ function TypeControls({value,onChange,block=false}){
  const change=(k,v)=>onChange({...value,[k]:v===''?null:Number(v)});
  return <><label>{block?'문단 크기':'본문 크기'}<select aria-label={block?'문단 글자 크기':'문서 글자 크기'} value={value.fontSize??''} onChange={e=>change('fontSize',e.target.value)}>{block&&<option value="">기본</option>}{FONT_SIZES.map(n=><option key={n} value={n}>{n}px</option>)}</select></label><label>굵기<select aria-label={block?'문단 글자 굵기':'문서 글자 굵기'} value={value.fontWeight??''} onChange={e=>change('fontWeight',e.target.value)}>{block&&<option value="">기본</option>}{FONT_WEIGHTS.map(n=><option key={n} value={n}>{n}</option>)}</select></label>{!block&&<label>행간<select aria-label="문서 행간" value={value.lineHeight} onChange={e=>change('lineHeight',e.target.value)}>{LINE_HEIGHTS.map(n=><option key={n} value={n}>{n}</option>)}</select></label>}</>;
 }
-function MediaThumb({item,resolveMedia,localPhoto,sandboxMode}){
+function MediaThumb({item,resolveMedia,localPhoto,localPoster,sandboxMode}){
  const kind=mediaKind(item.src);
- return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={resolveMedia(item.src)} poster={item.poster?resolveMedia(item.poster):undefined} controls preload="metadata" playsInline/>:<a href={item.src} target="_blank" rel="noreferrer">영상 링크 ↗</a>;
+ return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={resolveMedia(item.src)} poster={item.poster?(localPoster||(!sandboxMode&&photoFallback(item.poster))||resolveMedia(item.poster)):undefined} controls preload="metadata" playsInline/>:<a href={item.src} target="_blank" rel="noreferrer">영상 링크 ↗</a>;
 }
 function FlowText({value,onChange,label,placeholder,kind='paragraph',onFocus,onKeyDown,focus=false,blockType=null}){
  const ref=useRef(null),typography=useContext(TypographyContext);
@@ -50,7 +53,7 @@ function FlowText({value,onChange,label,placeholder,kind='paragraph',onFocus,onK
 function SourceNote({item}){
  const href=safeSourceLink(item.sourceUrl);return item.sourceName||href?<span className="article-source-note">{href?'출처: ':''}{item.sourceName||'원문 링크'}</span>:null;
 }
-export default function ArticleWriter({sandboxMode=false}){
+export default function ArticleWriter({sandboxMode=false,capturePoster=captureVideoPoster}){
  const prefix=sandboxMode?'goya-writing-sandbox-draft-v1:':'goya-writing-article-v1:';
  const draftKey=id=>prefix+id,activeKey=sandboxMode?'goya-writing-sandbox-active-v1':'goya-writing-article-active-v1';
  const request=sandboxMode?sandboxRequest:json;
@@ -91,10 +94,40 @@ export default function ArticleWriter({sandboxMode=false}){
   if(!clean||(sandboxMode&&!localMedia.some(x=>x.src===clean)&&!clean.startsWith('assets/writing/shared/'))){setMessage('지원되는 미디어 URL이 아닙니다.');return false;}
   if(!target){setMessage('미디어 블록을 찾지 못했습니다. 기존 미디어 재사용에서 저장된 파일을 선택해 주세요.');return false;}
   if(target.items.length>=12){setMessage('한 미디어 블록에 최대 12개까지 넣을 수 있습니다.');return false;}
-  const item={id:uid(),src:clean,alt:'',poster:''};block(id,b=>({...b,items:[...b.items,item]}));return true;
+  const item={id:uid(),src:clean,alt:'',poster:''};block(id,b=>({...b,items:[...b.items,item]}));return item;
  }
  async function openCatalog(id){setCatalogFor(id);setMediaSearch('');try{setCatalog((await request('/api/articles/media')).items)}catch(e){setMessage(e.message)}}
  function reportUpload(id,state,message){setUploadStatus(v=>({...v,[id]:{state,message}}));setMessage(message)}
+ function setVideoPoster(blockId,itemId,src){
+  const clean=normalizeMedia(src),target=current.current?.article.blocks.find(b=>b.id===blockId&&b.type==='media')?.items.find(i=>i.id===itemId);
+  if(!target||mediaKind(target.src)!=='video'||mediaKind(clean)!=='image'||(sandboxMode&&!clean.startsWith('assets/writing/shared/'))){reportUpload(blockId,'error','영상 또는 포스터 이미지 주소를 확인해 주세요.');return false;}
+  block(blockId,b=>({...b,items:b.items.map(i=>i.id===itemId?{...i,poster:clean}:i)}));return true;
+ }
+ function chooseVideoPoster(id,itemId,src){
+  if(!setVideoPoster(id,itemId,src))return false;
+  reportUpload(id,'success','영상 포스터를 지정했습니다.');return true;
+ }
+ async function saveFirstFrame(id,itemId,source){
+  const poster=await capturePoster(source);
+  const form=new FormData();form.append('file',poster);
+  const result=await request('/api/articles/media',{method:'POST',body:form});
+  if(sandboxMode)await refreshMedia();else rememberPhoto(result.src,poster);
+  if(!setVideoPoster(id,itemId,result.src))throw Error('첫 프레임을 영상에 연결하지 못했습니다.');
+ }
+ async function generatePoster(id,itemId,source){
+  if(lock.current||!writable)return;
+  const item=current.current?.article.blocks.find(b=>b.type==='media'&&b.id===id)?.items.find(i=>i.id===itemId);
+  if(!item||mediaKind(item.src)!=='video')return;
+  lock.current=true;setBusy(true);reportUpload(id,'pending','영상 첫 프레임을 추출하는 중…');
+  try{await saveFirstFrame(id,itemId,source||resolveMedia(item.src));reportUpload(id,'success','영상 첫 프레임을 썸네일로 지정했습니다.')}
+  catch(e){reportUpload(id,'error','첫 프레임 자동 추출에 실패했습니다. 기존 영상·포스터는 유지됩니다. 포스터 이미지를 직접 선택할 수 있습니다.')}
+  finally{lock.current=false;setBusy(false)}
+ }
+ function appendExisting(id,src){
+  const item=appendMedia(id,src);
+  if(item&&mediaKind(item.src)==='video')generatePoster(id,item.id);
+  return item;
+ }
  async function upload(id,file,posterFor){
   if(!file)return;
   if(lock.current||!writable){reportUpload(id,'error','다른 작업이 진행 중이거나 파일 저장이 허용되지 않습니다. 잠시 후 다시 선택해 주세요.');return;}
@@ -104,6 +137,7 @@ export default function ArticleWriter({sandboxMode=false}){
   try{
   const f=isImageFile(file)?await prepareArticleImage(file):file;let src;
   if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))throw Error('지원하는 사진 또는 영상 파일을 선택해 주세요.');
+  if(posterFor&&!f.type.startsWith('image/'))throw Error('영상 포스터는 이미지 파일을 선택해 주세요.');
   reportUpload(id,'pending','저장 중: '+file.name);
   if(sandboxMode){
    const form=new FormData();form.append('file',f);const result=await request('/api/articles/media',{method:'POST',body:form});src=result.src;await refreshMedia();setMessage(result.reused?'테스트 미디어 재사용':'브라우저에 테스트 미디어 저장 완료');
@@ -116,10 +150,18 @@ export default function ArticleWriter({sandboxMode=false}){
    const ext={'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/x-m4v':'m4v'}[f.type];if(!ext)throw Error('지원되지 않는 영상 형식입니다.');
    const result=await uploadBlob('writing-videos/'+uid()+'.'+ext,f,{access:'public',handleUploadUrl:'/api/writing-video',multipart:true,contentType:f.type});src=result.url;setMessage('Vercel Blob에 영상을 저장했습니다.');
   }
-  if(!sandboxMode&&!posterFor)rememberPhoto(src,f);
-  if(posterFor){block(id,b=>({...b,items:b.items.map(i=>i.id===posterFor?{...i,poster:src}:i)}));}
-  else if(!appendMedia(id,src))throw Error('파일은 저장되었지만 이 블록에 연결하지 못했습니다. 기존 미디어 재사용에서 다시 선택해 주세요.');
-  reportUpload(id,'success','미디어 연결 완료: '+file.name);
+  if(!sandboxMode)rememberPhoto(src,f);
+  if(posterFor){
+   if(!setVideoPoster(id,posterFor,src))throw Error('포스터를 영상에 연결하지 못했습니다.');
+   reportUpload(id,'success','영상 포스터 지정 완료: '+file.name);
+  }else{
+   const item=appendMedia(id,src);if(!item)throw Error('파일은 저장되었지만 이 블록에 연결하지 못했습니다. 기존 미디어 재사용에서 다시 선택해 주세요.');
+   if(mediaKind(item.src)==='video'){
+    reportUpload(id,'pending','영상 저장 완료 · 첫 프레임을 추출하는 중…');
+    try{await saveFirstFrame(id,item.id,f);reportUpload(id,'success','영상 연결 완료 · 첫 프레임 썸네일 지정')}
+    catch(e){reportUpload(id,'error','영상은 저장되었습니다. 첫 프레임을 추출하지 못했으니 포스터 이미지를 직접 선택하거나 다시 시도해 주세요.')}
+   }else reportUpload(id,'success','미디어 연결 완료: '+file.name);
+  }
  }catch(e){reportUpload(id,'error',e?.message||'미디어를 추가하지 못했습니다.')}finally{lock.current=false;setBusy(false)}}
  async function open(id){if(!id||busy||!persist())return;setBusy(true);try{
   const local=localStorage.getItem(draftKey(id));if(local){adopt(JSON.parse(local));setMessage('이 브라우저의 초안을 열었습니다.');}
@@ -199,7 +241,7 @@ export default function ArticleWriter({sandboxMode=false}){
     {view!=='en'&&<div><span className="article-language">KOR · Master</span><FlowText label="한국어 제목" placeholder="제목" kind="title" value={a.title} onChange={v=>field('title',v.slice(0,200))}/></div>}
     {view!=='ko'&&<div><span className="article-language">ENG</span>{renderSuggestion('title')}<FlowText label="English title" placeholder="Title" kind="title" value={a.titleEn} onChange={v=>edit(x=>({...x,titleEn:v.slice(0,200),titleApproval:null}))}/><button className="article-title-approval" type="button" disabled={!a.titleEn.trim()||!a.title.trim()||a.titleApproval===titleKey(a)} onClick={()=>field('titleApproval',titleKey(a))}>{a.titleApproval===titleKey(a)?'제목 승인 완료':'제목 승인'}</button></div>}
    </div>
-   {view==='ko'?<ArticleDocumentEditor key={a.id} blocks={a.blocks} onBlocks={blocks=>edit(x=>({...x,blocks}))} busy={busy||translating} writable={writable} resolveMedia={resolveMedia} localPhotos={localPhotos} uploadStatus={uploadStatus} sandboxMode={sandboxMode} upload={upload} append={appendMedia} catalog={async()=> (await request('/api/articles/media')).items} report={setMessage}/>:a.blocks.map((b,index)=>{
+   {view==='ko'?<ArticleDocumentEditor key={a.id} blocks={a.blocks} onBlocks={blocks=>edit(x=>({...x,blocks}))} busy={busy||translating} writable={writable} resolveMedia={resolveMedia} localPhotos={localPhotos} uploadStatus={uploadStatus} sandboxMode={sandboxMode} upload={upload} append={appendExisting} generatePoster={generatePoster} choosePoster={chooseVideoPoster} catalog={async()=> (await request('/api/articles/media')).items} report={setMessage}/>:a.blocks.map((b,index)=>{
     const t=a.translations[b.id]||blankTranslation(b),status=approvalStatus(b,t),selected=active?.id===b.id;
     const old=a.publishedEnglish?.translations?.[b.id],oldSource=a.publishedEnglish?.blocks?.find(x=>x.id===b.id);
     const settings=settingsFor===b.id||(b.type==='media'&&(!b.items.length&&view!=='en'||b.items.some(i=>doc.suggestions?.['alt:'+b.id+':'+i.id])));
@@ -211,7 +253,7 @@ export default function ArticleWriter({sandboxMode=false}){
       {view!=='ko'&&<div className="article-en-cell"><FlowText label={'English paragraph '+(index+1)} placeholder="English translation…" value={t.text||''} kind={b.style} blockType={b} onChange={v=>updateTranslation(b,{text:v})}/>{renderSuggestion('text:'+b.id)}<button type="button" className={'article-inline-approval '+status} aria-label={'문단 '+(index+1)+' '+statuses[status]} title={statuses[status]} onClick={()=>approve(b)} disabled={status==='approved'}>{status==='approved'?'✓':'○'}</button></div>}
      </div>:<>
       <div className="article-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap,width:b.width+'%',margin:b.align==='center'?'0 auto':b.align==='right'?'0 0 0 auto':'0 auto 0 0'}}>
-       {b.items.map(i=><div key={i.id}><MediaThumb item={i} resolveMedia={resolveMedia} localPhoto={localPhotos[i.src]} sandboxMode={sandboxMode}/><SourceNote item={i}/></div>)}
+       {b.items.map(i=><div key={i.id}><MediaThumb item={i} resolveMedia={resolveMedia} localPhoto={localPhotos[i.src]} localPoster={localPhotos[i.poster]} sandboxMode={sandboxMode}/><SourceNote item={i}/></div>)}
       </div>
       {b.items.length>0&&<div className={'article-pair article-flow-caption '+(view==='both'?'':'single')}>
        {view!=='en'&&<FlowText label={'한국어 캡션 '+(index+1)} placeholder="캡션 (선택)" value={b.koCaption} onChange={v=>block(b.id,x=>({...x,koCaption:v}))}/>}
@@ -223,12 +265,13 @@ export default function ArticleWriter({sandboxMode=false}){
       {b.type==='text'&&view!=='en'&&<div className="article-controls"><label>서식 <select value={b.style} onChange={e=>block(b.id,x=>({...x,style:e.target.value}))}>{Object.entries(inputStyle).map(([v,l])=><option value={v} key={v}>{l}</option>)}</select></label><TypeControls block value={b} onChange={v=>block(b.id,x=>({...x,fontSize:v.fontSize,fontWeight:v.fontWeight}))}/><small>**굵게**, *기울임*, [링크](URL), 인라인 코드</small></div>}
       {b.type==='media'&&<>
        {b.items.map((i,j)=><div className="article-item-settings" key={i.id}>
-        <div className="article-controls"><strong>미디어 {j+1}</strong>{view!=='en'&&<><button type="button" disabled={!j} onClick={()=>block(b.id,x=>({...x,items:moveBlock(x.items,i.id,-1)}))}>↑</button><button type="button" disabled={j===b.items.length-1} onClick={()=>block(b.id,x=>({...x,items:moveBlock(x.items,i.id,1)}))}>↓</button><button type="button" onClick={()=>{const src=normalizeMedia(prompt('교체할 미디어 URL',i.src));if(src&&(!sandboxMode||localMedia.some(x=>x.src===src)))itemField(b,i,{src});}}>URL 교체</button><button type="button" onClick={()=>block(b.id,x=>({...x,items:x.items.filter(y=>y.id!==i.id)}))}>참조 제거</button>{mediaKind(i.src)==='video'&&<label>포스터<input type="file" accept="image/*" disabled={!writable} onChange={e=>upload(b.id,e.target.files?.[0],i.id)}/></label>}</>}</div>
+        <div className="article-controls"><strong>미디어 {j+1}</strong>{view!=='en'&&<><button type="button" disabled={!j} onClick={()=>block(b.id,x=>({...x,items:moveBlock(x.items,i.id,-1)}))}>↑</button><button type="button" disabled={j===b.items.length-1} onClick={()=>block(b.id,x=>({...x,items:moveBlock(x.items,i.id,1)}))}>↓</button><button type="button" onClick={()=>{const src=normalizeMedia(prompt('교체할 미디어 URL',i.src));if(src&&(!sandboxMode||localMedia.some(x=>x.src===src)))itemField(b,i,{src});}}>URL 교체</button><button type="button" onClick={()=>block(b.id,x=>({...x,items:x.items.filter(y=>y.id!==i.id)}))}>참조 제거</button></>}</div>
+        {view!=='en'&&mediaKind(i.src)==='video'&&<VideoPosterSettings item={i} disabled={!writable||busy} generate={()=>generatePoster(b.id,i.id)} upload={f=>upload(b.id,f,i.id)} choose={src=>chooseVideoPoster(b.id,i.id,src)} catalog={async()=> (await request('/api/articles/media')).items} resolveMedia={resolveMedia} sandboxMode={sandboxMode}/>}
         {view!=='en'&&<div className="article-pair"><label>주석 또는 출처<input value={i.sourceName||''} placeholder="예: Google Research" onChange={e=>itemField(b,i,{sourceName:e.target.value})}/></label><label>출처 링크 (선택)<input type="url" value={i.sourceUrl||''} placeholder="https://…" onChange={e=>itemField(b,i,{sourceUrl:e.target.value})}/>{i.sourceUrl&&!safeSourceLink(i.sourceUrl)&&<small>http:// 또는 https:// 주소를 입력하세요.</small>}</label></div>}
         <div className={'article-pair '+(view==='both'?'':'single')}>{view!=='en'&&<label>한국어 대체 텍스트<input value={i.alt} onChange={e=>itemField(b,i,{alt:e.target.value})}/></label>}{view!=='ko'&&<label>English alt<input value={t.alts?.[i.id]||''} onChange={e=>updateTranslation(b,{alts:{...t.alts,[i.id]:e.target.value}})}/>{renderSuggestion('alt:'+b.id+':'+i.id)}</label>}</div>
        </div>)}
-       {view!=='en'&&<><div className="article-controls"><label>사진·영상 추가<input type="file" accept="image/*,video/*" disabled={!writable} onChange={e=>{const file=e.target.files?.[0];e.target.value='';upload(b.id,file)}}/></label><button type="button" onClick={()=>openCatalog(b.id)}>기존 미디어 재사용</button>{!sandboxMode&&<button type="button" onClick={()=>{const src=prompt('미디어 또는 YouTube/Vimeo 주소');if(src)appendMedia(b.id,src)}}>URL 추가</button>}</div>
-        {catalogFor===b.id&&<div className="article-catalog"><div className="article-controls"><input aria-label="미디어 검색" value={mediaSearch} onChange={e=>setMediaSearch(e.target.value)} placeholder="파일 검색"/><button onClick={()=>setCatalogFor(null)}>닫기</button></div>{selectArticleMedia(catalog,mediaSearch).map(i=><button type="button" key={i.src} onClick={()=>{appendMedia(b.id,i.src);setCatalogFor(null)}}>{i.name}</button>)}</div>}
+       {view!=='en'&&<><div className="article-controls"><label>사진·영상 추가<input type="file" accept="image/*,video/*" disabled={!writable} onChange={e=>{const file=e.target.files?.[0];e.target.value='';upload(b.id,file)}}/></label><button type="button" onClick={()=>openCatalog(b.id)}>기존 미디어 재사용</button>{!sandboxMode&&<button type="button" onClick={()=>{const src=prompt('미디어 또는 YouTube/Vimeo 주소');if(src)appendExisting(b.id,src)}}>URL 추가</button>}</div>
+        {catalogFor===b.id&&<div className="article-catalog"><div className="article-controls"><input aria-label="미디어 검색" value={mediaSearch} onChange={e=>setMediaSearch(e.target.value)} placeholder="파일 검색"/><button onClick={()=>setCatalogFor(null)}>닫기</button></div>{selectArticleMedia(catalog,mediaSearch).map(i=><button type="button" key={i.src} onClick={()=>{appendExisting(b.id,i.src);setCatalogFor(null)}}>{i.name}</button>)}</div>}
         <div className="article-controls"><label>너비 % <input type="number" min={10} max={100} value={b.width} onChange={e=>block(b.id,x=>({...x,width:Number(e.target.value)}))}/></label><label>열 <select value={b.columns} onChange={e=>block(b.id,x=>({...x,columns:Number(e.target.value)}))}>{[1,2,3].map(n=><option key={n}>{n}</option>)}</select></label><label>간격 px <input type="number" min={0} max={48} value={b.gap} onChange={e=>block(b.id,x=>({...x,gap:Number(e.target.value)}))}/></label><label>사진 클릭 링크<input value={b.href} onChange={e=>block(b.id,x=>({...x,href:e.target.value}))}/></label></div></>}
       </>}
       {view!=='en'&&<div className="article-controls"><label>정렬 <select value={b.align} onChange={e=>block(b.id,x=>({...x,align:e.target.value}))}><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label>아래 여백 em <input type="number" step=".1" min={0} max={5} value={b.spaceAfter} onChange={e=>block(b.id,x=>({...x,spaceAfter:Number(e.target.value)}))}/></label></div>}

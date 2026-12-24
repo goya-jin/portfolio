@@ -162,3 +162,76 @@ test('inside-block upload shows a local error then can retry without duplicating
  assert.equal(saved.blocks.find(b=>b.id===video.id).items[0].src,'assets/video.mov');
  assert.equal(requests,2);
 });
+
+test('new video gets a first-frame poster, and a custom image replaces only its poster reference',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='영상 썸네일';
+ const media=newBlock(randomUUID(),'media');a.blocks.push(media);
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ const videoSrc='assets/writing/shared/'+('1'.repeat(64))+'.mp4',posterSrc='assets/writing/shared/'+('2'.repeat(64))+'.jpg',customSrc='assets/writing/shared/'+('3'.repeat(64))+'.jpg';
+ const posted=[];let captureInput;
+ globalThis.fetch=async(url,opts)=>{
+  if(url==='/api/articles/media'&&opts?.method==='POST'){
+   const f=opts.body.get('file');posted.push(f.name);
+   return {ok:true,json:async()=>({src:f.type.startsWith('video/')?videoSrc:f.name==='video-first-frame.jpg'?posterSrc:customSrc})};
+  }
+  return {ok:true,json:async()=>({articles:[],writable:true})};
+ };
+ const screen=render(<ArticleWriter capturePoster={async source=>{captureInput=source;return new File(['frame'],'video-first-frame.jpg',{type:'image/jpeg'})}}/>);
+ const input=await screen.findByLabelText('사진·영상 추가');
+ await waitFor(()=>assert.equal(input.disabled,false));
+ const video=new File(['video'],'clip.mp4',{type:'video/mp4'});
+ fireEvent.change(input,{target:{files:[video]}});
+ const getItem=()=>JSON.parse(localStorage.getItem(key)).article.blocks.find(b=>b.id===media.id).items[0];
+ await waitFor(()=>assert.equal(getItem()?.poster,posterSrc));
+ assert.equal(getItem().src,videoSrc);assert.equal(captureInput.name,'clip.mp4');
+ assert.deepEqual(posted,['clip.mp4','video-first-frame.jpg']);
+ assert.ok(screen.container.querySelector('.document-media-grid video').poster);
+ const imageInput=screen.getByLabelText('포스터 이미지 선택');
+ fireEvent.change(imageInput,{target:{files:[new File(['custom'],'poster.jpg',{type:'image/jpeg'})]}});
+ await waitFor(()=>assert.equal(getItem().poster,customSrc));
+ assert.equal(getItem().src,videoSrc);assert.equal(posted.length,3);
+ // The first-frame control can restore the generated poster without replacing the video.
+ fireEvent.click(screen.getByRole('button',{name:'첫 프레임으로 지정'}));
+ await waitFor(()=>assert.equal(getItem().poster,posterSrc));
+ assert.equal(getItem().src,videoSrc);
+ assert.match(captureInput,/raw\.githubusercontent\.com/);
+});
+test('video remains attached when first-frame capture fails',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='영상';
+ const media=newBlock(randomUUID(),'media');a.blocks.push(media);
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ const videoSrc='assets/writing/shared/'+('4'.repeat(64))+'.mp4';
+ let requests=0;
+ globalThis.fetch=async(url,opts)=>url==='/api/articles/media'&&opts?.method==='POST'?(requests++,{ok:true,json:async()=>({src:videoSrc})}):{ok:true,json:async()=>({articles:[],writable:true})};
+ const screen=render(<ArticleWriter capturePoster={async()=>{throw Error('cannot decode')}}/>);
+ const input=await screen.findByLabelText('사진·영상 추가');await waitFor(()=>assert.equal(input.disabled,false));
+ fireEvent.change(input,{target:{files:[new File(['video'],'clip.mp4',{type:'video/mp4'})]}});
+ await waitFor(()=>assert.match(screen.container.querySelector('.article-upload-status.error').textContent,/영상은 저장되었습니다/));
+ const item=JSON.parse(localStorage.getItem(key)).article.blocks.find(b=>b.id===media.id).items[0];assert.equal(item.src,videoSrc);assert.equal(item.poster,'');assert.equal(requests,1);
+});
+test('an existing photo can be selected as a video poster without reupload; failed recapture keeps it',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='영상';
+ const media=newBlock(randomUUID(),'media');media.items=[{id:randomUUID(),src:'assets/video.mov',poster:'assets/old.jpg',alt:''}];a.blocks.push(media);
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ let uploads=0;
+ globalThis.fetch=async(url,opts)=>{
+  if(url==='/api/articles/media'){if(opts?.method==='POST')uploads++;return {ok:true,json:async()=>({items:[{name:'Library photo',src:'assets/library.jpg',kind:'image'},{name:'Other video',src:'assets/other.mov',kind:'video'}]})}}
+  return {ok:true,json:async()=>({articles:[],writable:true})};
+ };
+ const screen=render(<ArticleWriter capturePoster={async()=>{throw Error('remote frame unavailable')}}/>);
+ await waitFor(()=>assert.ok(screen.container.querySelector('video')));
+ fireEvent.click(screen.getByRole('button',{name:'미디어 · 출처 설정'}));
+ await waitFor(()=>assert.equal(screen.getByRole('button',{name:'기존 사진 선택'}).disabled,false));
+ fireEvent.click(screen.getByRole('button',{name:'기존 사진 선택'}));
+ const choice=await screen.findByRole('button',{name:'Library photo'});
+ assert.equal(screen.queryByRole('button',{name:'Other video'}),null);
+ fireEvent.click(choice);
+ const item=()=>JSON.parse(localStorage.getItem(key)).article.blocks.find(b=>b.id===media.id).items[0];
+ await waitFor(()=>assert.equal(item().poster,'assets/library.jpg'));
+ fireEvent.click(screen.getByRole('button',{name:'첫 프레임으로 지정'}));
+ await waitFor(()=>assert.match(screen.container.querySelector('.article-upload-status.error').textContent,/기존 영상·포스터는 유지/));
+ assert.equal(item().poster,'assets/library.jpg');assert.equal(item().src,'assets/video.mov');assert.equal(uploads,0);
+});

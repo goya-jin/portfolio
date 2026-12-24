@@ -7,11 +7,13 @@ import {ArticleParagraph,ArticleMedia,ArticleIds,blocksToDocument,documentToBloc
 import {FONT_SIZES,FONT_WEIGHTS} from '../../../lib/article-typography.mjs';
 import {mediaKind,safeSourceLink,normalizeMedia,moveBlock} from '../../../lib/article-model.mjs';
 import ArticleImage from './article-image';
+import VideoPosterSettings from './video-poster-settings';
+import {photoFallback} from '../../../lib/article-photo-source.mjs';
 import {selectArticleMedia,isImageFile} from '../../../lib/article-image-upload.mjs';
 const Context=createContext(null);
-function Photo({item,resolveMedia,localPhoto,sandboxMode}){
+function Photo({item,resolveMedia,localPhoto,localPoster,sandboxMode}){
  const kind=mediaKind(item.src),src=resolveMedia(item.src);
- return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={src||undefined} poster={item.poster?resolveMedia(item.poster):undefined} controls preload="metadata" playsInline/>:<span>영상 링크 · {item.src}</span>;
+ return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={src||undefined} poster={item.poster?(localPoster||(!sandboxMode&&photoFallback(item.poster))||resolveMedia(item.poster)):undefined} controls preload="metadata" playsInline/>:<span>영상 링크 · {item.src}</span>;
 }
 function MediaNode({node,selected,updateAttributes,deleteNode,editor}){
  const ctx=useContext(Context),b=node.attrs.data, [settings,setSettings]=useState(!b.items.length),[query,setQuery]=useState(''),[catalog,setCatalog]=useState(null);
@@ -19,7 +21,7 @@ function MediaNode({node,selected,updateAttributes,deleteNode,editor}){
  const attach=async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(f)await ctx.upload(b.id,f)};
  return <NodeViewWrapper className={'document-media '+(selected?'is-selected':'')} contentEditable={false}>
   <div className="document-media-visual" style={{width:b.width+'%',margin:b.align==='center'?'0 auto':b.align==='right'?'0 0 0 auto':'0 auto 0 0'}}>
-   <div className="document-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap}}>{b.items.map(i=><div key={i.id}><Photo item={i} resolveMedia={ctx.resolveMedia} localPhoto={ctx.localPhotos?.[i.src]} sandboxMode={ctx.sandboxMode}/>{(i.sourceName||safeSourceLink(i.sourceUrl))&&<small className="document-attribution">{i.sourceUrl?'출처: ':''}{i.sourceName||'원문'}</small>}</div>)}</div>
+   <div className="document-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap}}>{b.items.map(i=><div key={i.id}><Photo item={i} resolveMedia={ctx.resolveMedia} localPhoto={ctx.localPhotos?.[i.src]} localPoster={ctx.localPhotos?.[i.poster]} sandboxMode={ctx.sandboxMode}/>{(i.sourceName||safeSourceLink(i.sourceUrl))&&<small className="document-attribution">{i.sourceUrl?'출처: ':''}{i.sourceName||'원문'}</small>}</div>)}</div>
    {b.items.length>0&&<input className="document-caption" aria-label="한국어 미디어 캡션" placeholder="캡션 추가" value={b.koCaption} onChange={e=>patch({koCaption:e.target.value})} disabled={!editor.isEditable}/>}
   </div>
   <div className="document-media-actions"><span data-drag-handle="" title="드래그하여 미디어 이동" className="document-drag">⠿</span><button type="button" onClick={()=>setSettings(!settings)} aria-expanded={settings}>미디어 · 출처 설정</button></div>
@@ -29,7 +31,7 @@ function MediaNode({node,selected,updateAttributes,deleteNode,editor}){
     <div className="article-controls"><small>미디어 {index+1}</small><button type="button" disabled={!index} onClick={()=>patch({items:moveBlock(b.items,i.id,-1)})}>↑</button><button type="button" disabled={index===b.items.length-1} onClick={()=>patch({items:moveBlock(b.items,i.id,1)})}>↓</button><button type="button" onClick={()=>{if(confirm('이 미디어 참조를 제거할까요? 파일은 삭제되지 않습니다.'))patch({items:b.items.filter(j=>j.id!==i.id)})}}>참조 제거</button></div>
     <div className="article-pair"><label>주석 또는 출처<input value={i.sourceName||''} onChange={e=>itemPatch(i,{sourceName:e.target.value})}/></label><label>출처 링크<input type="url" value={i.sourceUrl||''} placeholder="https://…" onChange={e=>itemPatch(i,{sourceUrl:e.target.value})}/>{i.sourceUrl&&!safeSourceLink(i.sourceUrl)&&<small>http 또는 https 주소를 입력하세요.</small>}</label></div>
     <label>대체 텍스트<input value={i.alt} onChange={e=>itemPatch(i,{alt:e.target.value})}/></label>
-    {mediaKind(i.src)==='video'&&<label>포스터 선택<input type="file" accept="image/*" disabled={!ctx.writable||ctx.busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)ctx.upload(b.id,file,i.id)}}/></label>}
+    {mediaKind(i.src)==='video'&&<VideoPosterSettings item={i} disabled={!ctx.writable||ctx.busy} generate={()=>ctx.generatePoster(b.id,i.id)} upload={f=>ctx.upload(b.id,f,i.id)} choose={src=>ctx.choosePoster(b.id,i.id,src)} catalog={ctx.catalog} resolveMedia={ctx.resolveMedia} sandboxMode={ctx.sandboxMode}/>}
    </div>)}
    <div className="article-controls"><label>사진·영상 추가<input type="file" accept="image/*,video/*" disabled={!ctx.writable||ctx.busy} onChange={attach}/></label><button type="button" onClick={async()=>{try{setCatalog(await ctx.catalog())}catch(e){ctx.report(e.message)}}}>기존 미디어 재사용</button>{!ctx.sandboxMode&&<button type="button" onClick={()=>{const url=normalizeMedia(prompt('사진 또는 영상 URL'));if(url)ctx.append(b.id,url);else ctx.report('지원하지 않는 미디어 URL입니다.')}}>URL 추가</button>}</div>
    {catalog&&<div className="article-catalog"><input aria-label="미디어 검색" placeholder="파일 검색" value={query} onChange={e=>setQuery(e.target.value)}/>{selectArticleMedia(catalog,query).map(i=><div className="document-catalog-item" key={i.src}>{i.src.startsWith('assets/writing/shared/')&&mediaKind(i.src)==='image'&&<ArticleImage item={i} resolveMedia={ctx.resolveMedia} localPhoto={ctx.localPhotos?.[i.src]} sandboxMode={ctx.sandboxMode}/>}<button type="button" onClick={()=>{if(ctx.append(b.id,i.src)!==false)setCatalog(null)}}>{i.name}</button></div>)}</div>}

@@ -114,3 +114,7 @@
 .document-catalog-item{display:flex!important;align-items:center;gap:8px;text-align:left;width:100%}
 .document-catalog-item img{width:64px;height:48px;object-fit:contain;background:#eee;flex:none}
 .document-catalog-item button{overflow-wrap:anywhere;min-width:0}
+.video-poster-settings{border-top:1px solid #ddd;padding:10px 0;margin-top:8px}
+.video-poster-settings>strong{font-weight:600;margin-right:8px}
+.video-poster-settings>small{color:#666}
+.video-poster-settings .article-controls{margin:5px 0}
