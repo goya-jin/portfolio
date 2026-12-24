@@ -5,6 +5,7 @@ import {newArticle,newBlock,blankTranslation,approvalStatus,approveBlock,moveBlo
 import {BASE_TYPOGRAPHY,NEW_TYPOGRAPHY,FONT_SIZES,FONT_WEIGHTS,LINE_HEIGHTS,resolvedTypography,textType,typeVars} from '../../../lib/article-typography.mjs';
 import {articlePreviewHTML} from '../../../lib/article-preview.mjs';
 import ArticleDocumentEditor from './article-document-editor';
+import ArticleImage from './article-image';
 import {publicationDraft} from '../../../lib/article-document.mjs';
 import {DEFAULT_TRANSLATION_STYLE,targetsForArticle,translationInput,applySuggestion,validateTranslationInput,checkTranslationOutput} from '../../../lib/article-translation.mjs';
 import {sandboxRequest,sandboxMedia} from '../../../lib/article-sandbox.mjs';
@@ -27,9 +28,9 @@ function TypeControls({value,onChange,block=false}){
  const change=(k,v)=>onChange({...value,[k]:v===''?null:Number(v)});
  return <><label>{block?'문단 크기':'본문 크기'}<select aria-label={block?'문단 글자 크기':'문서 글자 크기'} value={value.fontSize??''} onChange={e=>change('fontSize',e.target.value)}>{block&&<option value="">기본</option>}{FONT_SIZES.map(n=><option key={n} value={n}>{n}px</option>)}</select></label><label>굵기<select aria-label={block?'문단 글자 굵기':'문서 글자 굵기'} value={value.fontWeight??''} onChange={e=>change('fontWeight',e.target.value)}>{block&&<option value="">기본</option>}{FONT_WEIGHTS.map(n=><option key={n} value={n}>{n}</option>)}</select></label>{!block&&<label>행간<select aria-label="문서 행간" value={value.lineHeight} onChange={e=>change('lineHeight',e.target.value)}>{LINE_HEIGHTS.map(n=><option key={n} value={n}>{n}</option>)}</select></label>}</>;
 }
-function MediaThumb({item,resolveMedia}){
+function MediaThumb({item,resolveMedia,localPhoto,sandboxMode}){
  const kind=mediaKind(item.src);
- return kind==='image'?<img src={resolveMedia(item.src)} alt={item.alt||''} loading="lazy"/>:kind==='video'?<video src={resolveMedia(item.src)} poster={item.poster?resolveMedia(item.poster):undefined} controls preload="metadata" playsInline/>:<a href={item.src} target="_blank" rel="noreferrer">영상 링크 ↗</a>;
+ return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={resolveMedia(item.src)} poster={item.poster?resolveMedia(item.poster):undefined} controls preload="metadata" playsInline/>:<a href={item.src} target="_blank" rel="noreferrer">영상 링크 ↗</a>;
 }
 function FlowText({value,onChange,label,placeholder,kind='paragraph',onFocus,onKeyDown,focus=false,blockType=null}){
  const ref=useRef(null),typography=useContext(TypographyContext);
@@ -59,7 +60,13 @@ export default function ArticleWriter({sandboxMode=false}){
  const prefix=sandboxMode?'goya-writing-sandbox-draft-v1:':'goya-writing-article-v1:';
  const draftKey=id=>prefix+id,activeKey=sandboxMode?'goya-writing-sandbox-active-v1':'goya-writing-article-active-v1';
  const request=sandboxMode?sandboxRequest:json;
- const [localMedia,setLocalMedia]=useState([]);
+ const [localMedia,setLocalMedia]=useState([]),[localPhotos,setLocalPhotos]=useState({});
+ const photoUrls=useRef({});
+ function rememberPhoto(src,file){
+  if(!file.type.startsWith('image/')||photoUrls.current[src]||typeof URL.createObjectURL!=='function')return;
+  try{photoUrls.current[src]=URL.createObjectURL(file);setLocalPhotos({...photoUrls.current})}catch{}
+ }
+ useEffect(()=>()=>{for(const url of Object.values(photoUrls.current))URL.revokeObjectURL(url);photoUrls.current={}},[]);
  const resolveMedia=sandboxMode?src=>localMedia.find(x=>x.src===src)?.url||'':rawMedia;
  async function refreshMedia(){if(sandboxMode)setLocalMedia(await sandboxMedia());}
  const [doc,setDoc]=useState(null),[articles,setArticles]=useState([]),[localDrafts,setLocalDrafts]=useState([]),[writable,setWritable]=useState(false),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[choice,setChoice]=useState(''),[view,setView]=useState('ko'),[preview,setPreview]=useState(false),[previewMode,setPreviewMode]=useState('both'),[catalog,setCatalog]=useState([]),[mediaSearch,setMediaSearch]=useState(''),[catalogFor,setCatalogFor]=useState(null);
@@ -100,6 +107,7 @@ export default function ArticleWriter({sandboxMode=false}){
    const ext={'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/x-m4v':'m4v'}[f.type];if(!ext)throw Error('지원되지 않는 영상 형식입니다.');
    const result=await uploadBlob('writing-videos/'+uid()+'.'+ext,f,{access:'public',handleUploadUrl:'/api/writing-video',multipart:true,contentType:f.type});src=result.url;setMessage('Vercel Blob에 영상을 저장했습니다.');
   }
+  if(!sandboxMode&&!posterFor)rememberPhoto(src,f);
   if(posterFor){block(id,b=>({...b,items:b.items.map(i=>i.id===posterFor?{...i,poster:src}:i)}));}else appendMedia(id,src);
  }catch(e){setMessage(e.message)}finally{lock.current=false;setBusy(false)}}
  async function open(id){if(!id||busy||!persist())return;setBusy(true);try{
@@ -180,7 +188,7 @@ export default function ArticleWriter({sandboxMode=false}){
     {view!=='en'&&<div><span className="article-language">KOR · Master</span><FlowText label="한국어 제목" placeholder="제목" kind="title" value={a.title} onChange={v=>field('title',v.slice(0,200))}/></div>}
     {view!=='ko'&&<div><span className="article-language">ENG</span>{renderSuggestion('title')}<FlowText label="English title" placeholder="Title" kind="title" value={a.titleEn} onChange={v=>edit(x=>({...x,titleEn:v.slice(0,200),titleApproval:null}))}/><button className="article-title-approval" type="button" disabled={!a.titleEn.trim()||!a.title.trim()||a.titleApproval===titleKey(a)} onClick={()=>field('titleApproval',titleKey(a))}>{a.titleApproval===titleKey(a)?'제목 승인 완료':'제목 승인'}</button></div>}
    </div>
-   {view==='ko'?<ArticleDocumentEditor key={a.id} blocks={a.blocks} onBlocks={blocks=>edit(x=>({...x,blocks}))} busy={busy||translating} writable={writable} resolveMedia={resolveMedia} sandboxMode={sandboxMode} upload={upload} append={appendMedia} catalog={async()=> (await request('/api/articles/media')).items} report={setMessage}/>:a.blocks.map((b,index)=>{
+   {view==='ko'?<ArticleDocumentEditor key={a.id} blocks={a.blocks} onBlocks={blocks=>edit(x=>({...x,blocks}))} busy={busy||translating} writable={writable} resolveMedia={resolveMedia} localPhotos={localPhotos} sandboxMode={sandboxMode} upload={upload} append={appendMedia} catalog={async()=> (await request('/api/articles/media')).items} report={setMessage}/>:a.blocks.map((b,index)=>{
     const t=a.translations[b.id]||blankTranslation(b),status=approvalStatus(b,t),selected=active?.id===b.id;
     const old=a.publishedEnglish?.translations?.[b.id],oldSource=a.publishedEnglish?.blocks?.find(x=>x.id===b.id);
     const settings=settingsFor===b.id||(b.type==='media'&&(!b.items.length&&view!=='en'||b.items.some(i=>doc.suggestions?.['alt:'+b.id+':'+i.id])));
@@ -191,7 +199,7 @@ export default function ArticleWriter({sandboxMode=false}){
       {view!=='ko'&&<div className="article-en-cell"><FlowText label={'English paragraph '+(index+1)} placeholder="English translation…" value={t.text||''} kind={b.style} blockType={b} onChange={v=>updateTranslation(b,{text:v})}/>{renderSuggestion('text:'+b.id)}<button type="button" className={'article-inline-approval '+status} aria-label={'문단 '+(index+1)+' '+statuses[status]} title={statuses[status]} onClick={()=>approve(b)} disabled={status==='approved'}>{status==='approved'?'✓':'○'}</button></div>}
      </div>:<>
       <div className="article-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap,width:b.width+'%',margin:b.align==='center'?'0 auto':b.align==='right'?'0 0 0 auto':'0 auto 0 0'}}>
-       {b.items.map(i=><div key={i.id}><MediaThumb item={i} resolveMedia={resolveMedia}/><SourceNote item={i}/></div>)}
+       {b.items.map(i=><div key={i.id}><MediaThumb item={i} resolveMedia={resolveMedia} localPhoto={localPhotos[i.src]} sandboxMode={sandboxMode}/><SourceNote item={i}/></div>)}
       </div>
       {b.items.length>0&&<div className={'article-pair article-flow-caption '+(view==='both'?'':'single')}>
        {view!=='en'&&<FlowText label={'한국어 캡션 '+(index+1)} placeholder="캡션 (선택)" value={b.koCaption} onChange={v=>block(b.id,x=>({...x,koCaption:v}))}/>}
