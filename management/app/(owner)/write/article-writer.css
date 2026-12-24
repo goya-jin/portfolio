@@ -107,3 +107,10 @@
 .article-preview-viewport.mobile{width:min(390px,100%)}
 
 .article-cms textarea.style-title{font-size:13.2px;line-height:1.2;font-weight:500}
+
+.article-upload-status{font-size:12px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere;color:#555}
+.article-upload-status.error{color:#a12626}
+.article-upload-status.success{color:#27613b}
+.document-catalog-item{display:flex!important;align-items:center;gap:8px;text-align:left;width:100%}
+.document-catalog-item img{width:64px;height:48px;object-fit:contain;background:#eee;flex:none}
+.document-catalog-item button{overflow-wrap:anywhere;min-width:0}

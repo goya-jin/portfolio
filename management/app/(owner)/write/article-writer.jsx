@@ -6,6 +6,7 @@ import {BASE_TYPOGRAPHY,NEW_TYPOGRAPHY,FONT_SIZES,FONT_WEIGHTS,LINE_HEIGHTS,reso
 import {articlePreviewHTML} from '../../../lib/article-preview.mjs';
 import ArticleDocumentEditor from './article-document-editor';
 import ArticleImage from './article-image';
+import {isImageFile,prepareArticleImage,selectArticleMedia} from '../../../lib/article-image-upload.mjs';
 import {publicationDraft} from '../../../lib/article-document.mjs';
 import {DEFAULT_TRANSLATION_STYLE,targetsForArticle,translationInput,applySuggestion,validateTranslationInput,checkTranslationOutput} from '../../../lib/article-translation.mjs';
 import {sandboxRequest,sandboxMedia} from '../../../lib/article-sandbox.mjs';
@@ -49,18 +50,11 @@ function FlowText({value,onChange,label,placeholder,kind='paragraph',onFocus,onK
 function SourceNote({item}){
  const href=safeSourceLink(item.sourceUrl);return item.sourceName||href?<span className="article-source-note">{href?'출처: ':''}{item.sourceName||'원문 링크'}</span>:null;
 }
-async function compressImage(file){
- if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<700000)return file;
- const image=await createImageBitmap(file),scale=Math.min(1,2000/Math.max(image.width,image.height)),canvas=document.createElement('canvas');
- canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
- const type=file.type==='image/png'?'image/webp':'image/jpeg',blob=await new Promise(r=>canvas.toBlob(r,type,.84));
- return blob&&blob.size<file.size?new File([blob],file.name.replace(/\.[^.]+$/,type==='image/webp'?'.webp':'.jpg'),{type}):file;
-}
 export default function ArticleWriter({sandboxMode=false}){
  const prefix=sandboxMode?'goya-writing-sandbox-draft-v1:':'goya-writing-article-v1:';
  const draftKey=id=>prefix+id,activeKey=sandboxMode?'goya-writing-sandbox-active-v1':'goya-writing-article-active-v1';
  const request=sandboxMode?sandboxRequest:json;
- const [localMedia,setLocalMedia]=useState([]),[localPhotos,setLocalPhotos]=useState({});
+ const [localMedia,setLocalMedia]=useState([]),[localPhotos,setLocalPhotos]=useState({}),[uploadStatus,setUploadStatus]=useState({});
  const photoUrls=useRef({});
  function rememberPhoto(src,file){
   if(!file.type.startsWith('image/')||photoUrls.current[src]||typeof URL.createObjectURL!=='function')return;
@@ -73,8 +67,8 @@ export default function ArticleWriter({sandboxMode=false}){
  const current=useRef(null),lock=useRef(false);
  const [profile,setProfile]=useState({style:DEFAULT_TRANSLATION_STYLE,examples:''}),[previewSecret,setPreviewSecret]=useState(''),[translating,setTranslating]=useState(false);
  const [selectedId,setSelectedId]=useState(null),[settingsFor,setSettingsFor]=useState(null),[focusId,setFocusId]=useState(null);
- function change(fn){setDoc(prev=>{const next=fn(prev);current.current=next;return next;});}
- function adopt(next){current.current=next;setDoc(next);setChoice(next.article.id);setSelectedId(null);setSettingsFor(null);setFocusId(null);}
+ function change(fn){if(!current.current)return;const next=fn(current.current);current.current=next;setDoc(next);}
+ function adopt(next){setUploadStatus({});current.current=next;setDoc(next);setChoice(next.article.id);setSelectedId(null);setSettingsFor(null);setFocusId(null);}
  function refreshDrafts(){try{setLocalDrafts(Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&k!==prefix+'translation-profile').map(k=>JSON.parse(localStorage.getItem(k)).article).filter(Boolean).map(x=>({id:x.id,title:x.title||"제목 없는 초안"})));}catch{}}
  function persist(next=current.current){if(!next)return true;try{localStorage.setItem(draftKey(next.article.id),JSON.stringify(next));localStorage.setItem(activeKey,next.article.id);refreshDrafts();return true}catch{setMessage('브라우저 초안 공간이 부족합니다. JSON 백업을 내려받아 주세요.');return false;}}
  async function list(){try{const d=await request('/api/articles');setArticles(d.articles);setWritable(d.writable);}catch(e){setMessage(e.message);}}
@@ -92,24 +86,41 @@ export default function ArticleWriter({sandboxMode=false}){
  function approve(b){try{const t=approveBlock(b,a.translations[b.id]);translation(b,()=>t);setMessage('문단 번역을 승인했습니다.');}catch(e){setMessage(e.message)}}
  function add(type,after){const b=newBlock(uid(),type);edit(x=>{const blocks=x.blocks.slice(),at=after?blocks.findIndex(b=>b.id===after)+1:blocks.length;blocks.splice(at,0,b);return {...x,blocks};});setSelectedId(b.id);if(type==='media'){setSettingsFor(b.id);setFocusId(null)}else{setSettingsFor(null);setFocusId(b.id)}}
  function remove(b){if(!confirm('이 블록을 삭제할까요? 기존 공개 영어는 발행 승인 전까지 유지되며 미디어 파일은 삭제하지 않습니다.'))return;edit(x=>({...x,blocks:x.blocks.filter(i=>i.id!==b.id)}))}
- function appendMedia(id,src){const clean=normalizeMedia(src);if(!clean||(sandboxMode&&!localMedia.some(x=>x.src===clean)&&!clean.startsWith('assets/writing/shared/'))){setMessage('지원되는 미디어 URL이 아닙니다.');return;}block(id,b=>({...b,items:b.items.length<12?[...b.items,{id:uid(),src:clean,alt:'',poster:''}]:b.items}));}
+ function appendMedia(id,src){
+  const clean=normalizeMedia(src),target=current.current?.article.blocks.find(b=>b.id===id&&b.type==='media');
+  if(!clean||(sandboxMode&&!localMedia.some(x=>x.src===clean)&&!clean.startsWith('assets/writing/shared/'))){setMessage('지원되는 미디어 URL이 아닙니다.');return false;}
+  if(!target){setMessage('미디어 블록을 찾지 못했습니다. 기존 미디어 재사용에서 저장된 파일을 선택해 주세요.');return false;}
+  if(target.items.length>=12){setMessage('한 미디어 블록에 최대 12개까지 넣을 수 있습니다.');return false;}
+  const item={id:uid(),src:clean,alt:'',poster:''};block(id,b=>({...b,items:[...b.items,item]}));return true;
+ }
  async function openCatalog(id){setCatalogFor(id);setMediaSearch('');try{setCatalog((await request('/api/articles/media')).items)}catch(e){setMessage(e.message)}}
- async function upload(id,file,posterFor){if(!file||lock.current||!writable)return;lock.current=true;setBusy(true);try{
-  const f=file.type.startsWith('image/')?await compressImage(file):file;let src;
+ function reportUpload(id,state,message){setUploadStatus(v=>({...v,[id]:{state,message}}));setMessage(message)}
+ async function upload(id,file,posterFor){
+  if(!file)return;
+  if(lock.current||!writable){reportUpload(id,'error','다른 작업이 진행 중이거나 파일 저장이 허용되지 않습니다. 잠시 후 다시 선택해 주세요.');return;}
+  const target=current.current?.article.blocks.find(b=>b.id===id&&b.type==='media');
+  if(!target||(!posterFor&&target.items.length>=12)){reportUpload(id,'error','사진을 넣을 미디어 블록을 확인해 주세요. 블록당 최대 12개입니다.');return;}
+  lock.current=true;setBusy(true);reportUpload(id,'pending','사진·영상 준비 중: '+file.name);
+  try{
+  const f=isImageFile(file)?await prepareArticleImage(file):file;let src;
+  if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))throw Error('지원하는 사진 또는 영상 파일을 선택해 주세요.');
+  reportUpload(id,'pending','저장 중: '+file.name);
   if(sandboxMode){
    const form=new FormData();form.append('file',f);const result=await request('/api/articles/media',{method:'POST',body:form});src=result.src;await refreshMedia();setMessage(result.reused?'테스트 미디어 재사용':'브라우저에 테스트 미디어 저장 완료');
   }else if(f.size<=MAX_GIT_MEDIA){
    const form=new FormData();form.append('file',f);const result=await request('/api/articles/media',{method:'POST',body:form});src=result.src;setMessage(result.reused?'동일 파일을 재사용했습니다.':'GitHub에 공유 미디어를 저장했습니다.');
   }else{
    if(!f.type.startsWith('video/')||posterFor)throw Error('이미지는 압축 후 3MiB 이하로 올려 주세요.');
-   if(!confirm('3MiB를 초과한 영상은 Vercel Blob에 저장합니다. 기존 스토리지 사용량에 합산됩니다. 계속할까요?'))return;
+   if(!confirm('3MiB를 초과한 영상은 Vercel Blob에 저장합니다. 기존 스토리지 사용량에 합산됩니다. 계속할까요?')){reportUpload(id,'error','영상 저장을 취소했습니다.');return;}
    if(f.size>500*1024*1024)throw Error('영상은 500MiB 이하여야 합니다.');
    const ext={'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/x-m4v':'m4v'}[f.type];if(!ext)throw Error('지원되지 않는 영상 형식입니다.');
    const result=await uploadBlob('writing-videos/'+uid()+'.'+ext,f,{access:'public',handleUploadUrl:'/api/writing-video',multipart:true,contentType:f.type});src=result.url;setMessage('Vercel Blob에 영상을 저장했습니다.');
   }
   if(!sandboxMode&&!posterFor)rememberPhoto(src,f);
-  if(posterFor){block(id,b=>({...b,items:b.items.map(i=>i.id===posterFor?{...i,poster:src}:i)}));}else appendMedia(id,src);
- }catch(e){setMessage(e.message)}finally{lock.current=false;setBusy(false)}}
+  if(posterFor){block(id,b=>({...b,items:b.items.map(i=>i.id===posterFor?{...i,poster:src}:i)}));}
+  else if(!appendMedia(id,src))throw Error('파일은 저장되었지만 이 블록에 연결하지 못했습니다. 기존 미디어 재사용에서 다시 선택해 주세요.');
+  reportUpload(id,'success','미디어 연결 완료: '+file.name);
+ }catch(e){reportUpload(id,'error',e?.message||'미디어를 추가하지 못했습니다.')}finally{lock.current=false;setBusy(false)}}
  async function open(id){if(!id||busy||!persist())return;setBusy(true);try{
   const local=localStorage.getItem(draftKey(id));if(local){adopt(JSON.parse(local));setMessage('이 브라우저의 초안을 열었습니다.');}
   else{adopt(await request('/api/articles?id='+encodeURIComponent(id)));setMessage('게시된 글을 열었습니다.');}
@@ -188,12 +199,13 @@ export default function ArticleWriter({sandboxMode=false}){
     {view!=='en'&&<div><span className="article-language">KOR · Master</span><FlowText label="한국어 제목" placeholder="제목" kind="title" value={a.title} onChange={v=>field('title',v.slice(0,200))}/></div>}
     {view!=='ko'&&<div><span className="article-language">ENG</span>{renderSuggestion('title')}<FlowText label="English title" placeholder="Title" kind="title" value={a.titleEn} onChange={v=>edit(x=>({...x,titleEn:v.slice(0,200),titleApproval:null}))}/><button className="article-title-approval" type="button" disabled={!a.titleEn.trim()||!a.title.trim()||a.titleApproval===titleKey(a)} onClick={()=>field('titleApproval',titleKey(a))}>{a.titleApproval===titleKey(a)?'제목 승인 완료':'제목 승인'}</button></div>}
    </div>
-   {view==='ko'?<ArticleDocumentEditor key={a.id} blocks={a.blocks} onBlocks={blocks=>edit(x=>({...x,blocks}))} busy={busy||translating} writable={writable} resolveMedia={resolveMedia} localPhotos={localPhotos} sandboxMode={sandboxMode} upload={upload} append={appendMedia} catalog={async()=> (await request('/api/articles/media')).items} report={setMessage}/>:a.blocks.map((b,index)=>{
+   {view==='ko'?<ArticleDocumentEditor key={a.id} blocks={a.blocks} onBlocks={blocks=>edit(x=>({...x,blocks}))} busy={busy||translating} writable={writable} resolveMedia={resolveMedia} localPhotos={localPhotos} uploadStatus={uploadStatus} sandboxMode={sandboxMode} upload={upload} append={appendMedia} catalog={async()=> (await request('/api/articles/media')).items} report={setMessage}/>:a.blocks.map((b,index)=>{
     const t=a.translations[b.id]||blankTranslation(b),status=approvalStatus(b,t),selected=active?.id===b.id;
     const old=a.publishedEnglish?.translations?.[b.id],oldSource=a.publishedEnglish?.blocks?.find(x=>x.id===b.id);
     const settings=settingsFor===b.id||(b.type==='media'&&(!b.items.length&&view!=='en'||b.items.some(i=>doc.suggestions?.['alt:'+b.id+':'+i.id])));
     const select=()=>selectBlock(b.id);
     return <section className={'article-block article-flow-block '+(selected?'selected ':'')+(b.type==='media'?'is-media':'is-text')} key={b.id} onFocusCapture={select} onClick={select} style={{marginBottom:b.spaceAfter+'em',fontSize:b.type==='text'?textType(b,typography).fontSize:typography.fontSize}}>
+     {b.type==='media'&&uploadStatus[b.id]&&<p className={'article-upload-status '+uploadStatus[b.id].state} role="status">{uploadStatus[b.id].message}</p>}
      {b.type==='text'?<div className={'article-pair '+(view==='both'?'':'single')}>
       {view!=='en'&&<FlowText label={'한국어 원본 문단 '+(index+1)} placeholder="문단을 작성하세요…" value={b.ko} kind={b.style} blockType={b} onChange={v=>block(b.id,x=>({...x,ko:v}))} onKeyDown={e=>shortcut(e,b)} focus={focusId===b.id}/>}
       {view!=='ko'&&<div className="article-en-cell"><FlowText label={'English paragraph '+(index+1)} placeholder="English translation…" value={t.text||''} kind={b.style} blockType={b} onChange={v=>updateTranslation(b,{text:v})}/>{renderSuggestion('text:'+b.id)}<button type="button" className={'article-inline-approval '+status} aria-label={'문단 '+(index+1)+' '+statuses[status]} title={statuses[status]} onClick={()=>approve(b)} disabled={status==='approved'}>{status==='approved'?'✓':'○'}</button></div>}
@@ -216,7 +228,7 @@ export default function ArticleWriter({sandboxMode=false}){
         <div className={'article-pair '+(view==='both'?'':'single')}>{view!=='en'&&<label>한국어 대체 텍스트<input value={i.alt} onChange={e=>itemField(b,i,{alt:e.target.value})}/></label>}{view!=='ko'&&<label>English alt<input value={t.alts?.[i.id]||''} onChange={e=>updateTranslation(b,{alts:{...t.alts,[i.id]:e.target.value}})}/>{renderSuggestion('alt:'+b.id+':'+i.id)}</label>}</div>
        </div>)}
        {view!=='en'&&<><div className="article-controls"><label>사진·영상 추가<input type="file" accept="image/*,video/*" disabled={!writable} onChange={e=>{const file=e.target.files?.[0];e.target.value='';upload(b.id,file)}}/></label><button type="button" onClick={()=>openCatalog(b.id)}>기존 미디어 재사용</button>{!sandboxMode&&<button type="button" onClick={()=>{const src=prompt('미디어 또는 YouTube/Vimeo 주소');if(src)appendMedia(b.id,src)}}>URL 추가</button>}</div>
-        {catalogFor===b.id&&<div className="article-catalog"><div className="article-controls"><input aria-label="미디어 검색" value={mediaSearch} onChange={e=>setMediaSearch(e.target.value)} placeholder="파일 검색"/><button onClick={()=>setCatalogFor(null)}>닫기</button></div>{catalog.filter(i=>i.src.toLowerCase().includes(mediaSearch.toLowerCase())).slice(0,40).map(i=><button type="button" key={i.src} onClick={()=>{appendMedia(b.id,i.src);setCatalogFor(null)}}>{i.name}</button>)}</div>}
+        {catalogFor===b.id&&<div className="article-catalog"><div className="article-controls"><input aria-label="미디어 검색" value={mediaSearch} onChange={e=>setMediaSearch(e.target.value)} placeholder="파일 검색"/><button onClick={()=>setCatalogFor(null)}>닫기</button></div>{selectArticleMedia(catalog,mediaSearch).map(i=><button type="button" key={i.src} onClick={()=>{appendMedia(b.id,i.src);setCatalogFor(null)}}>{i.name}</button>)}</div>}
         <div className="article-controls"><label>너비 % <input type="number" min={10} max={100} value={b.width} onChange={e=>block(b.id,x=>({...x,width:Number(e.target.value)}))}/></label><label>열 <select value={b.columns} onChange={e=>block(b.id,x=>({...x,columns:Number(e.target.value)}))}>{[1,2,3].map(n=><option key={n}>{n}</option>)}</select></label><label>간격 px <input type="number" min={0} max={48} value={b.gap} onChange={e=>block(b.id,x=>({...x,gap:Number(e.target.value)}))}/></label><label>사진 클릭 링크<input value={b.href} onChange={e=>block(b.id,x=>({...x,href:e.target.value}))}/></label></div></>}
       </>}
       {view!=='en'&&<div className="article-controls"><label>정렬 <select value={b.align} onChange={e=>block(b.id,x=>({...x,align:e.target.value}))}><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label>아래 여백 em <input type="number" step=".1" min={0} max={5} value={b.spaceAfter} onChange={e=>block(b.id,x=>({...x,spaceAfter:Number(e.target.value)}))}/></label></div>}
