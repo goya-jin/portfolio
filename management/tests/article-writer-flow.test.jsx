@@ -75,3 +75,36 @@ test('font controls persist and inherit into English, preview uses public layout
  fireEvent.click(screen.getByRole('button',{name:'모바일 ENG'}));
  assert.match(iframe.getAttribute('srcdoc'),/writing-reading-panel" data-mobile-active><article id="writing-group-2"/);
 });
+
+test('uploaded photo appears immediately from the selected file, persists only the GitHub path, and recovers on read failure',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='글';a.blocks[0].ko='한국어 문단';
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ const src='assets/writing/shared/'+('a'.repeat(64))+'.jpg';
+ let requests=0;
+ globalThis.fetch=async(url,opts)=>({ok:true,json:async()=>{if(url==='/api/articles/media'){requests++;assert.equal(opts.method,'POST');return {src,reused:false}}return {articles:[],writable:true}}});
+ const screen=render(<ArticleWriter/>);
+ const button=await screen.findByRole('button',{name:'＋ 사진·영상'});
+ await waitFor(()=>assert.equal(button.disabled,false));
+ await act(async()=>screen.getByLabelText('한국어 문서 본문').editor.commands.setTextSelection(2));
+ const input=screen.container.querySelector('input[type=file][hidden]');
+ fireEvent.change(input,{target:{files:[new File([new Uint8Array([255,216,255])],'photo.jpg',{type:'image/jpeg'})]}});
+ await waitFor(()=>{assert.equal(requests,1);const saved=JSON.parse(localStorage.getItem(key)).article;assert.equal(saved.blocks.find(b=>b.type==='media')?.items[0]?.src,src)});
+ const image=()=>screen.container.querySelector('.document-media-grid img');
+ await waitFor(()=>assert.match(image().getAttribute('src'),/^blob:/));
+ assert.equal(image().getAttribute('loading'),'eager');
+ fireEvent.error(image());
+ await waitFor(()=>assert.match(image().getAttribute('src'),/^https:\/\/raw\.githubusercontent\.com\//));
+ fireEvent.error(image());
+ await waitFor(()=>assert.equal(image().getAttribute('src'),'/api/articles/media?image='+encodeURIComponent(src)));
+ fireEvent.load(image());
+ assert.equal(requests,1);
+ assert.equal(JSON.parse(localStorage.getItem(key)).article.blocks.find(b=>b.type==='media').items[0].src,src);
+ screen.unmount();
+ const reopened=render(<ArticleWriter/>);
+ const reopenedImage=()=>reopened.container.querySelector('.document-media-grid img');
+ await waitFor(()=>assert.match(reopenedImage().getAttribute('src'),/^https:\/\/raw\.githubusercontent\.com\//));
+ fireEvent.error(reopenedImage());
+ await waitFor(()=>assert.equal(reopenedImage().getAttribute('src'),'/api/articles/media?image='+encodeURIComponent(src)));
+ assert.equal(requests,1);
+});

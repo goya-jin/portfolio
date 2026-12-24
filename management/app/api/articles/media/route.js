@@ -1,10 +1,13 @@
 import {requireOwner} from '../../../../lib/owner';
 import {github} from '../../../../lib/github';
 import {articleWritesAllowed,snapshot,listMedia,storeMedia} from '../../../../lib/article-store.mjs';
+import {articlePhotoResponse} from '../../../../lib/article-photo-response.mjs';
 import {MAX_GIT_MEDIA} from '../../../../lib/article-model.mjs';
 const noStore={'Cache-Control':'no-store'};
 export async function GET(request){
  const owner=await requireOwner(request);if(owner.error)return owner.error;
+ const photo=new URL(request.url).searchParams.get('image');
+ if(photo!==null)return articlePhotoResponse(photo,owner.token);
  try{return Response.json({items:listMedia(await snapshot((...args)=>github(owner.token,...args)))},{headers:noStore});}
  catch(e){return Response.json({error:e.message},{status:e.status||400});}
 }

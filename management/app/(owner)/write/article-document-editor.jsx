@@ -6,10 +6,11 @@ import {NodeSelection} from '@tiptap/pm/state';
 import {ArticleParagraph,ArticleMedia,ArticleIds,blocksToDocument,documentToBlocks,insertMediaAtCursor} from '../../../lib/article-document.mjs';
 import {FONT_SIZES,FONT_WEIGHTS} from '../../../lib/article-typography.mjs';
 import {mediaKind,safeSourceLink,normalizeMedia,moveBlock} from '../../../lib/article-model.mjs';
+import ArticleImage from './article-image';
 const Context=createContext(null);
-function Photo({item,resolveMedia}){
+function Photo({item,resolveMedia,localPhoto,sandboxMode}){
  const kind=mediaKind(item.src),src=resolveMedia(item.src);
- return kind==='image'?<img src={src||undefined} alt={item.alt||''} loading="lazy" draggable={false}/>:kind==='video'?<video src={src||undefined} poster={item.poster?resolveMedia(item.poster):undefined} controls preload="metadata" playsInline/>:<span>영상 링크 · {item.src}</span>;
+ return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={src||undefined} poster={item.poster?resolveMedia(item.poster):undefined} controls preload="metadata" playsInline/>:<span>영상 링크 · {item.src}</span>;
 }
 function MediaNode({node,selected,updateAttributes,deleteNode,editor}){
  const ctx=useContext(Context),b=node.attrs.data, [settings,setSettings]=useState(!b.items.length),[query,setQuery]=useState(''),[catalog,setCatalog]=useState(null);
@@ -17,7 +18,7 @@ function MediaNode({node,selected,updateAttributes,deleteNode,editor}){
  const attach=async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(f)await ctx.upload(b.id,f)};
  return <NodeViewWrapper className={'document-media '+(selected?'is-selected':'')} contentEditable={false}>
   <div className="document-media-visual" style={{width:b.width+'%',margin:b.align==='center'?'0 auto':b.align==='right'?'0 0 0 auto':'0 auto 0 0'}}>
-   <div className="document-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap}}>{b.items.map(i=><div key={i.id}><Photo item={i} resolveMedia={ctx.resolveMedia}/>{(i.sourceName||safeSourceLink(i.sourceUrl))&&<small className="document-attribution">{i.sourceUrl?'출처: ':''}{i.sourceName||'원문'}</small>}</div>)}</div>
+   <div className="document-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap}}>{b.items.map(i=><div key={i.id}><Photo item={i} resolveMedia={ctx.resolveMedia} localPhoto={ctx.localPhotos?.[i.src]} sandboxMode={ctx.sandboxMode}/>{(i.sourceName||safeSourceLink(i.sourceUrl))&&<small className="document-attribution">{i.sourceUrl?'출처: ':''}{i.sourceName||'원문'}</small>}</div>)}</div>
    {b.items.length>0&&<input className="document-caption" aria-label="한국어 미디어 캡션" placeholder="캡션 추가" value={b.koCaption} onChange={e=>patch({koCaption:e.target.value})} disabled={!editor.isEditable}/>}
   </div>
   <div className="document-media-actions"><span data-drag-handle="" title="드래그하여 미디어 이동" className="document-drag">⠿</span><button type="button" onClick={()=>setSettings(!settings)} aria-expanded={settings}>미디어 · 출처 설정</button></div>
