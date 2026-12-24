@@ -108,3 +108,57 @@ test('uploaded photo appears immediately from the selected file, persists only t
  await waitFor(()=>assert.equal(reopenedImage().getAttribute('src'),'/api/articles/media?image='+encodeURIComponent(src)));
  assert.equal(requests,1);
 });
+
+test('photos chosen inside an existing media block still attach when optional compression is unavailable',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='글';a.blocks[0].ko='한국어 문단';
+ const media=newBlock(randomUUID(),'media');a.blocks.push(media);
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ const src='assets/writing/shared/'+('b'.repeat(64))+'.jpg';
+ let requests=0;
+ globalThis.fetch=async(url,opts)=>({ok:true,json:async()=>{if(url==='/api/articles/media'){requests++;assert.equal(opts.method,'POST');return {src,reused:false}}return {articles:[],writable:true}}});
+ const savedBitmap=globalThis.createImageBitmap;delete globalThis.createImageBitmap;
+ const screen=render(<ArticleWriter/>);
+ try{
+  const input=await screen.findByLabelText('사진·영상 추가');
+  await waitFor(()=>assert.equal(input.disabled,false));
+  fireEvent.change(input,{target:{files:[new File([new Uint8Array(800000)],'photo.jpg',{type:'image/jpeg'})]}});
+  await waitFor(()=>{assert.equal(requests,1);assert.equal(JSON.parse(localStorage.getItem(key)).article.blocks.find(b=>b.id===media.id).items[0].src,src)});
+  await waitFor(()=>assert.match(screen.container.querySelector('.document-media .article-upload-status').textContent,/미디어 연결 완료/));
+  assert.ok(screen.container.querySelector('.document-media-grid img'));
+  assert.ok(screen.getByLabelText('주석 또는 출처'));
+ }finally{if(savedBitmap)globalThis.createImageBitmap=savedBitmap}
+});
+
+test('inside-block upload shows a local error then can retry without duplicating the photo or changing the video',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='글';a.blocks[0].ko='한국어 문단';
+ const video=newBlock(randomUUID(),'media');video.items=[{id:randomUUID(),src:'assets/video.mov',alt:'',poster:''}];
+ const photo=newBlock(randomUUID(),'media');a.blocks.push(video,photo);
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ const src='assets/writing/shared/'+('c'.repeat(64))+'.jpg';
+ let requests=0;
+ globalThis.fetch=async(url,opts)=>{
+  if(url==='/api/articles/media'&&opts?.method==='POST'){
+   requests++;
+   return {ok:requests>1,json:async()=>requests>1?{src,reused:true}:{error:'파일 형식을 확인하세요.'}};
+  }
+  return {ok:true,json:async()=>({articles:[],writable:true})};
+ };
+ const screen=render(<ArticleWriter/>);
+ await waitFor(()=>assert.ok(screen.container.querySelector('.document-media-grid video')));
+ const target=()=>screen.container.querySelectorAll('.document-media')[1];
+ const input=await screen.findByLabelText('사진·영상 추가');
+ await waitFor(()=>assert.equal(input.disabled,false));
+ const file=new File(['photo'],'photo.jpg',{type:'image/jpeg'});
+ fireEvent.change(input,{target:{files:[file]}});
+ await waitFor(()=>assert.match(target().querySelector('.article-upload-status.error').textContent,/파일 형식을 확인하세요/));
+ assert.equal(JSON.parse(localStorage.getItem(key)).article.blocks.find(b=>b.id===photo.id).items.length,0);
+ fireEvent.change(input,{target:{files:[file]}});
+ await waitFor(()=>assert.match(target().querySelector('.article-upload-status.success').textContent,/연결 완료/));
+ const saved=JSON.parse(localStorage.getItem(key)).article;
+ assert.equal(saved.blocks.find(b=>b.id===photo.id).items.length,1);
+ assert.equal(saved.blocks.find(b=>b.id===photo.id).items[0].src,src);
+ assert.equal(saved.blocks.find(b=>b.id===video.id).items[0].src,'assets/video.mov');
+ assert.equal(requests,2);
+});
