@@ -5,6 +5,6 @@ export function writingSandbox(env=process.env){
 export function previewPath(path){
  if(path==='/api/articles/translate')return 'translation';
  if(path==='/'||path==='/write')return 'redirect';
- if(path==='/writing-cms-preview'||path.startsWith('/_next/static/')||path==='/favicon.ico')return 'allow';
+ if(path==='/writing-cms-preview'||path==='/writing-cms-preview/legacy'||path.startsWith('/_next/static/')||path==='/favicon.ico')return 'allow';
  return 'block';
 }

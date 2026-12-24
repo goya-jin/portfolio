@@ -23,7 +23,7 @@ test('preview or sandbox cannot use production routes; production main unchanged
  assert.equal(writingSandbox({VERCEL_ENV:'production',VERCEL_GIT_COMMIT_REF:'writing-cms-v2'}),true);
  assert.equal(writingSandbox({WRITING_CMS_SANDBOX:'1'}),true);
  for(const p of ['/api/articles','/api/articles/media','/api/writing-video','/api/portfolio-video','/api/analytics/collect','/api/auth/session','/s/test','/8qkHf6vgNEpuyXuF','/portfolio-analytics.js','/profile'])assert.equal(previewPath(p),'block');
- assert.equal(previewPath('/api/articles/translate'),'translation');assert.equal(previewPath('/writing-cms-preview'),'allow');assert.equal(previewPath('/write'),'redirect');
+ assert.equal(previewPath('/api/articles/translate'),'translation');assert.equal(previewPath('/writing-cms-preview'),'allow');assert.equal(previewPath('/writing-cms-preview/legacy'),'allow');assert.equal(previewPath('/write'),'redirect');
 });
 test('isolated sample publish uses same validation, stable block IDs and projection, no network',()=>{
  const s=storage(),a=sample(),paths=new Set([a.blocks[1].items[0].src]);
