@@ -30,3 +30,6 @@ test('Enter splits into unique IDs; empty scaffolding stays in draft only',()=>{
   assert.equal(rows[1].ko,'');assert.equal(publicationDraft({blocks:rows}).blocks.length,1);
  }finally{e.destroy()}
 });
+
+
+test('pasted inline CSS cannot become a paragraph type; headings and saved source survive',()=>{const p={...newBlock(randomUUID()),ko:'**Original**',style:'color:red; font-weight:400'},e=editor([p]);try{assert.deepEqual(documentToBlocks(e.getJSON(),[p]),[{...p,style:'paragraph'}]);e.commands.setContent('<p style="color:red">Pasted</p><h2 style="color:blue">Heading</h2>');const rows=documentToBlocks(e.getJSON());assert.deepEqual(rows.map(b=>b.style),['paragraph','heading']);assert.deepEqual(rows.map(b=>b.ko),['Pasted','Heading']);}finally{e.destroy()}});

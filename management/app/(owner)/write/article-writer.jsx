@@ -1,7 +1,7 @@
 'use client';
 import {createContext,useContext,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {upload as uploadBlob} from '@vercel/blob/client';
-import {newArticle,newBlock,blankTranslation,approvalStatus,approveBlock,moveBlock,titleKey,canPublishBoth,mediaKind,normalizeMedia,MAX_GIT_MEDIA,safeSourceLink} from '../../../lib/article-model.mjs';
+import {newArticle,newBlock,blankTranslation,approvalStatus,approveBlock,moveBlock,titleKey,canPublishBoth,mediaKind,normalizeMedia,MAX_GIT_MEDIA,safeSourceLink,normalizeDraftStyles} from '../../../lib/article-model.mjs';
 import {BASE_TYPOGRAPHY,NEW_TYPOGRAPHY,FONT_SIZES,FONT_WEIGHTS,LINE_HEIGHTS,resolvedTypography,textType,typeVars} from '../../../lib/article-typography.mjs';
 import {articlePreviewHTML} from '../../../lib/article-preview.mjs';
 import ArticleDocumentEditor from './article-document-editor';
@@ -71,7 +71,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  const [profile,setProfile]=useState({style:DEFAULT_TRANSLATION_STYLE,examples:''}),[previewSecret,setPreviewSecret]=useState(''),[translating,setTranslating]=useState(false);
  const [selectedId,setSelectedId]=useState(null),[settingsFor,setSettingsFor]=useState(null),[focusId,setFocusId]=useState(null);
  function change(fn){if(!current.current)return;const next=fn(current.current);current.current=next;setDoc(next);}
- function adopt(next){setUploadStatus({});current.current=next;setDoc(next);setChoice(next.article.id);setSelectedId(null);setSettingsFor(null);setFocusId(null);}
+ function adopt(next){next={...next,article:normalizeDraftStyles(next.article)};setUploadStatus({});current.current=next;setDoc(next);setChoice(next.article.id);setSelectedId(null);setSettingsFor(null);setFocusId(null);}
  function refreshDrafts(){try{setLocalDrafts(Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&k!==prefix+'translation-profile').map(k=>JSON.parse(localStorage.getItem(k)).article).filter(Boolean).map(x=>({id:x.id,title:x.title||"제목 없는 초안"})));}catch{}}
  function persist(next=current.current){if(!next)return true;try{localStorage.setItem(draftKey(next.article.id),JSON.stringify(next));localStorage.setItem(activeKey,next.article.id);refreshDrafts();return true}catch{setMessage('브라우저 초안 공간이 부족합니다. JSON 백업을 내려받아 주세요.');return false;}}
  async function list(){try{const d=await request('/api/articles');setArticles(d.articles);setWritable(d.writable);}catch(e){setMessage(e.message);}}
@@ -168,7 +168,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
   const local=localStorage.getItem(draftKey(id));if(local){adopt(JSON.parse(local));setMessage('이 브라우저의 초안을 열었습니다.');}
   else{adopt(await request('/api/articles?id='+encodeURIComponent(id)));setMessage('게시된 글을 열었습니다.');}
  }catch(e){setMessage(e.message)}finally{setBusy(false)}}
- async function latest(){if(busy||!doc.sha||!confirm('현재 초안을 JSON으로 백업하고 최신 게시본을 불러올까요?'))return;backup();setBusy(true);try{adopt(await request('/api/articles?id='+encodeURIComponent(a.id)));setMessage('최신 게시본을 불러왔습니다.');}catch(e){setMessage(e.message)}finally{setBusy(false)}}
+ async function latest(){if(busy||!confirm('현재 초안을 JSON으로 백업하고 최신 게시본을 불러올까요?'))return;backup();setBusy(true);try{adopt(await request('/api/articles?id='+encodeURIComponent(a.id)));setMessage('최신 게시본을 불러왔습니다.');}catch(e){setMessage(e.message)}finally{setBusy(false)}}
  function start(){if(busy||!persist())return;adopt(fresh());setMessage('새 글의 한국어 원본을 작성하세요.');}
  function backup(){const url=URL.createObjectURL(new Blob([JSON.stringify(current.current,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='writing-'+a.slug+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  async function publish(mode){if(busy||translating||lock.current||!writable||!persist())return;
@@ -222,7 +222,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  function shortcut(e,b){if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&view!=='en'){e.preventDefault();add('text',b.id)}}
  const typography=resolvedTypography(a.typography);
  return <TypographyContext.Provider value={typography}><section className="article-cms" style={typeVars(typography)}>
-  <div className="article-controls article-top"><select aria-label="신규 CMS 게시글" value={choice} onChange={e=>setChoice(e.target.value)} disabled={busy}><option value="">게시된 글 선택</option>{articles.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}{localDrafts.filter(x=>!articles.some(y=>y.id===x.id)).map(x=><option key={x.id} value={x.id}>초안: {x.title}</option>)}</select><button onClick={()=>open(choice)} disabled={busy||translating||!choice}>불러오기</button><button onClick={start} disabled={busy||translating}>새 글</button><button onClick={()=>{if(persist())setMessage('이 브라우저에 초안을 보관했습니다.')}}>초안 저장</button><button onClick={backup}>JSON 백업</button>{doc.sha&&<button disabled={busy||translating} onClick={latest}>최신 게시본</button>}</div>
+  <div className="article-controls article-top"><select aria-label="신규 CMS 게시글" value={choice} onChange={e=>setChoice(e.target.value)} disabled={busy}><option value="">게시된 글 선택</option>{articles.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}{localDrafts.filter(x=>!articles.some(y=>y.id===x.id)).map(x=><option key={x.id} value={x.id}>초안: {x.title}</option>)}</select><button onClick={()=>open(choice)} disabled={busy||translating||!choice}>불러오기</button><button onClick={start} disabled={busy||translating}>새 글</button><button onClick={()=>{if(persist())setMessage('이 브라우저에 초안을 보관했습니다.')}}>초안 저장</button><button onClick={backup}>JSON 백업</button>{(doc.sha||articles.some(x=>x.id===a.id))&&<button disabled={busy||translating} onClick={latest}>최신 게시본</button>}</div>
   {!writable&&<p className="notice">읽기 전용 환경입니다. 공개 저장소 발행 및 업로드는 차단됩니다.</p>}
   {message&&<p role="status" className="article-message">{message}</p>}
   <details className="article-meta"><summary>게시글 정보 · {a.date}</summary><div className="article-controls"><label>날짜 <input type="date" value={a.date} onChange={e=>field('date',e.target.value)} disabled={busy}/></label><small>{sandboxMode?'테스트 주소 예시 (실제로 발행하지 않음)':'고정 주소'}: /writing/{a.slug}/index.html</small></div></details>
@@ -288,3 +288,4 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
   {doc.sha&&!sandboxMode&&<a href={'https://goya-jin.github.io/portfolio/writing/'+a.slug+'/index.html'} target="_blank" rel="noreferrer">공개 글 보기 ↗</a>}
  </section></TypographyContext.Provider>
 }
+

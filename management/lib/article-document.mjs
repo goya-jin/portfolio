@@ -1,7 +1,7 @@
 import {Node,Extension} from '@tiptap/core';
 import {Plugin} from '@tiptap/pm/state';
 import {validFontSize,validWeight} from './article-typography.mjs';
-import {ID,newBlock,safeLink} from './article-model.mjs';
+import {ID,newBlock,safeLink,normalizeParagraphStyle,normalizeDraftStyles} from './article-model.mjs';
 const makeId=()=>globalThis.crypto.randomUUID();
 const markPattern=/\[([^\]\n]+)\]\(([^\s)]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|\x60([^\x60\n]+)\x60/g;
 function textNodes(s,marks=[]){
@@ -31,26 +31,26 @@ function inlineString(nodes,style){
  }).join('');
 }
 export function blocksToDocument(blocks,uid=makeId){
- return {type:'doc',content:(blocks?.length?blocks:[newBlock(uid())]).map(b=>b.type==='media'?{type:'articleMedia',attrs:{id:b.id,data:b}}:{type:'paragraph',attrs:{id:b.id,style:b.style,align:b.align,spaceAfter:b.spaceAfter,fontSize:b.fontSize??null,fontWeight:b.fontWeight??null},content:inlineNodes(b.ko,b.style)})};
+ return {type:'doc',content:(blocks?.length?blocks:[newBlock(uid())]).map(b=>b.type==='media'?{type:'articleMedia',attrs:{id:b.id,data:b}}:{type:'paragraph',attrs:{id:b.id,style:normalizeParagraphStyle(b.style),align:b.align,spaceAfter:b.spaceAfter,fontSize:b.fontSize??null,fontWeight:b.fontWeight??null},content:inlineNodes(b.ko,normalizeParagraphStyle(b.style))})};
 }
 export function documentToBlocks(doc,previous=[],uid=makeId){
  const old=new Map(previous.map(b=>[b.id,b])),used=new Set();
  return (doc.content||[]).map(n=>{
   let id=n.attrs?.id;if(!ID.test(id||'')||used.has(id))id=uid();used.add(id);
   if(n.type==='articleMedia')return {...newBlock(id,'media'),...n.attrs.data,id,type:'media'};
-  const style=n.attrs?.style||'paragraph',last=old.get(id),actual=inlineString(n.content,style);
+  const style=normalizeParagraphStyle(n.attrs?.style),last=old.get(id),actual=inlineString(n.content,style);
   // Keep exact source bytes and approvals when the editor's normalized representation is unchanged.
-  const was=last?.type==='text'?inlineString(inlineNodes(last.ko,last.style),last.style):null;
+  const was=last?.type==='text'?inlineString(inlineNodes(last.ko,normalizeParagraphStyle(last.style)),normalizeParagraphStyle(last.style)):null;
   const {fontSize:_size,fontWeight:_weight,...rest}=last||{};
-  return {...newBlock(id),...rest,...(validFontSize(n.attrs?.fontSize)?{fontSize:n.attrs.fontSize}:{}),...(validWeight(n.attrs?.fontWeight)?{fontWeight:n.attrs.fontWeight}:{}),id,type:'text',style,align:n.attrs?.align||'left',spaceAfter:n.attrs?.spaceAfter??1.2,ko:last?.style===style&&actual===was?last.ko:actual};
+  return {...newBlock(id),...rest,...(validFontSize(n.attrs?.fontSize)?{fontSize:n.attrs.fontSize}:{}),...(validWeight(n.attrs?.fontWeight)?{fontWeight:n.attrs.fontWeight}:{}),id,type:'text',style,align:n.attrs?.align||'left',spaceAfter:n.attrs?.spaceAfter??1.2,ko:last?.type==='text'&&normalizeParagraphStyle(last.style)===style&&actual===was?last.ko:actual};
  });
 }
-export function publicationDraft(a){return {...a,blocks:a.blocks.filter(b=>b.type==='text'?b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim():b.type!=='media'||b.items.length)}}
+export function publicationDraft(a){return {...a,blocks:normalizeDraftStyles(a).blocks.filter(b=>b.type==='text'?b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim():b.type!=='media'||b.items.length)}}
 export const ArticleParagraph=Node.create({
  name:'paragraph',priority:1000,group:'block',content:'inline*',
- addAttributes(){return {id:{default:null,rendered:false},style:{default:'paragraph',rendered:false},align:{default:'left',rendered:false},spaceAfter:{default:1.2,rendered:false},fontSize:{default:null,rendered:false},fontWeight:{default:null,rendered:false}}},
+ addAttributes(){return {id:{default:null,rendered:false},style:{default:'paragraph',rendered:false,parseHTML:element=>element.hasAttribute('data-article-style')?normalizeParagraphStyle(element.getAttribute('data-article-style')):/^H[1-6]$/.test(element.tagName)?'heading':'paragraph'},align:{default:'left',rendered:false},spaceAfter:{default:1.2,rendered:false},fontSize:{default:null,rendered:false},fontWeight:{default:null,rendered:false}}},
  parseHTML(){return [{tag:'p'},{tag:'h1',getAttrs:()=>({style:'heading'})},{tag:'h2',getAttrs:()=>({style:'heading'})},{tag:'h3',getAttrs:()=>({style:'heading'})}]},
- renderHTML({node}){return ['p',{'data-article-paragraph':node.attrs.id||'',class:'document-style-'+node.attrs.style,style:'text-align:'+node.attrs.align+';margin-bottom:'+node.attrs.spaceAfter+'em'+(validFontSize(node.attrs.fontSize)?';font-size:'+node.attrs.fontSize+'px':'')+(validWeight(node.attrs.fontWeight)?';font-weight:'+node.attrs.fontWeight:'')},0]}
+ renderHTML({node}){return ['p',{'data-article-paragraph':node.attrs.id||'','data-article-style':normalizeParagraphStyle(node.attrs.style),class:'document-style-'+normalizeParagraphStyle(node.attrs.style),style:'text-align:'+node.attrs.align+';margin-bottom:'+node.attrs.spaceAfter+'em'+(validFontSize(node.attrs.fontSize)?';font-size:'+node.attrs.fontSize+'px':'')+(validWeight(node.attrs.fontWeight)?';font-weight:'+node.attrs.fontWeight:'')},0]}
 });
 export const ArticleMedia=Node.create({
  name:'articleMedia',group:'block',atom:true,selectable:true,draggable:true,
@@ -95,3 +95,4 @@ export function insertMediaAtCursor(editor,{uid=makeId}={}){
  view.dispatch(tr);
  return {id,position};
 }
+

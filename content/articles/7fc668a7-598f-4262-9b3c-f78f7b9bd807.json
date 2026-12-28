@@ -1,0 +1,1635 @@
+{
+  "version": 1,
+  "id": "7fc668a7-598f-4262-9b3c-f78f7b9bd807",
+  "slug": "2026-12-24-7fc668a7598f",
+  "date": "2026-12-15",
+  "title": "진정성의 문법 Chat GPT(2) : Genuine Personal Touch(2)",
+  "blocks": [
+    {
+      "id": "ae0cef41-b2a4-48b7-87a5-98a740240aa6",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "진정성의 문법을 발견해보기로 하고, Chat GPT : Genuine Personal Touch 에 대해 구상한 지도 한 달 가까이 지나갔다. 그 사이에 뉴욕을 다녀왔고, Aliexpress에서 70$ 가량 하는 펜 플로터를 주문해 조립했다. 우선 펜 플로터를 가지고 무언가를 써보면서 구체화 시키고 싶었다.",
+      "align": "left",
+      "spaceAfter": 1.2,
+      "fontSize": 13,
+      "fontWeight": 600
+    },
+    {
+      "id": "0a4777e5-aedc-436e-afe1-2036571436c5",
+      "type": "media",
+      "items": [
+        {
+          "id": "ba82bff4-cd76-4d6d-900c-ae55d2cecc92",
+          "src": "assets/writing/shared/5aaf1e5c3e5ea63464b4122e87292148973e8d101644f2bc5a66ab918f87ef5f.mov",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "db36a0df-c9a0-4d20-9e79-aa05e87ed61a",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "X(twitter), 그리고 인스타그램, 스레드에선 거의 하루에 한번 꼴로 바이럴 된 쪽지들을 마주쳤다.",
+      "align": "left",
+      "spaceAfter": 1.2,
+      "fontSize": 13,
+      "fontWeight": 600
+    },
+    {
+      "id": "dcff0c67-3c39-49c5-8c3b-842258cbd580",
+      "type": "media",
+      "items": [
+        {
+          "id": "60ac3409-9ea1-4ce7-97a2-43d9c11ea5ee",
+          "src": "assets/writing/shared/d4cf235f9ce2c23ce75ddd21189990a60c4f8f4748abad4617bda14e7947bf9d.jpg",
+          "alt": "",
+          "poster": "",
+          "sourceName": "Source : X"
+        }
+      ],
+      "koCaption": "\"I'm sorry. Today was my first day at work.\" Note",
+      "align": "left",
+      "width": 50,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "6ef265bb-3862-44f5-bc2d-a8957dbc3e3c",
+      "type": "media",
+      "items": [
+        {
+          "id": "071d735f-6076-4855-a248-d91340bd3f99",
+          "src": "assets/writing/shared/afd2ca3b147d432ed73a47603972dff417ed6d88fca0ae0b65bdeb106d030243.jpg",
+          "alt": "\"I'm so sorry the delivery driver got your order wrong. You must be really hungry by now. Thank you for being so kind and understanding. ♡  I hope your days are always filled with happiness. ♡\" Note",
+          "poster": "",
+          "sourceName": "Source : X"
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "a44ce923-57fc-4092-a6c6-2b2e12da7cdc",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "특히 첫번째 사진인 \"죄송합니다 제가 오늘 첫 출근이었어요\" 쪽지는 많은 사람들이 자신 또한 첫 근무의 미숙함과 떨림을 알고 있다며 바이럴 되었고, 누구든 아르바이트를 해 본 사람이라면 저 쪽지를 보고 화내지 못할 것이라는 플로우가 돌기도 했다. 우리는 서로의 미숙함을 이해해야 한다는 여론으로까지 이어졌다. 즉, 알바생의 진심이 통해 사람들의 마음을 움직인 순간이었다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "e814b567-5cf0-4af0-a4b5-7729524de123",
+      "type": "media",
+      "items": [
+        {
+          "id": "c2c08923-ce54-440b-a09e-a992f6adfd18",
+          "src": "assets/writing/shared/edf84ccbedb2855976787a5d5c7fa738b13f973b388145794d0d6d16411c1045.png",
+          "alt": "",
+          "poster": "",
+          "sourceUrl": "https://www.toorder.co.kr/store",
+          "sourceName": "Toorder"
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "aae73d26-da41-48e3-b089-b4d5f14746a6",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "기존 사과문의 문법을 습득한 AI들은 보통 이렇게 대꾸한다. 이 문법을 학습해 AI 리뷰에 답글을 달아주는 시스템도 존재하고 있었고, AI Customer Service에 질린 사람들은 그걸 가지고 조롱하며 놀기도 했다. ",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "0fce1f78-f4c2-405e-9b7f-643933f7f62e",
+      "type": "media",
+      "items": [
+        {
+          "id": "2f7b8696-94c9-4d4a-bec5-f368db47336d",
+          "src": "assets/writing/shared/7706228dcc348d660341354e4ad1a2a883713b943d7a96201bc5467d31db4983.jpg",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 50,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "1b337c48-a193-469a-bf44-0167e6909a35",
+      "type": "media",
+      "items": [
+        {
+          "id": "d5b5de10-4c29-46d9-8c2a-81ca7acc6aa0",
+          "src": "assets/writing/shared/2222893a7d046e66aa625633ce9b22609e18a2b226aa4f08adf59f07c049d85f.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "2b5b55fc-de06-4a65-b659-1837593a2317",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "사람들은 단순한 상호작용을 원하는 게 아니다. 그들은 AI 무언가 (AI something)에 완전히 질려버렸고, \n인공'지능'을 넘어선 무언가는 확실히 필요해질 것이라고 느꼈다. ",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "d716d297-191c-4b72-97a8-8503799afeee",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "나는 우선 ChatGPT에게 바이럴 된 사과문이나 쪽지를 여러 개 전송했고, 그 안에서의 새로운 문법을 찾아내도록 했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "f5296c72-4a43-4980-9ef2-effd01205377",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "- 오늘이 첫 출근이었다는 직원\n- 혼자 근무하고 있다는 직원\n- 계란 요리에 실패한 직원\n- 터진 김밥을 자신이 먹었다는 직원\n- 사장님 몰래 서비스를 넣어준 직원\n- 생일에 관한 이야기를 하는 직원",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "d63e0934-1790-45ce-a70d-4442d69d89e1",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "이 쪽지들에는 서비스와 직접적으로 관계없는 개인적인 이야기들이 등장한다. 우리는 음식을 주문했을 뿐인데, 누군가의 첫 출근과 마지막 근무일을 알게 되고, 그 사람이 저지른 실수와 개인의 사정까지 알게 된다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "944af35a-2cb8-4cf1-b541-1f25a741ca57",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "ChatGPT는 이러한 쪽지들에서 다음과 같은 문법을 도출했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "e9ea994a-5044-4944-b5bc-0418c763dcaf",
+      "type": "text",
+      "style": "code",
+      "ko": "1. 구체적인 행동이 상상되고, 유머도 있어서 억지 감동처럼 느껴지지 않도록 할 것.\n2. 개인화할 것.\n3. 사람의 흔적을 남길 것.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "b617e0aa-c4b0-46f7-9e5e-19d19898910f",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "이걸 '자동화'하기 위해 우선 PenGPT라는 오픈소스를 통해 나의 손글씨를 학습시키고, 내가 직접 쓰지 않은 문장에서도 나의 필체를 재현할 수 있었다. 동시에 Graves Handwriting MLX를 이용해 여러 종류의 손글씨를 생성해 보았다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "2914253e-9c43-4a05-aa20-288ad2c88f37",
+      "type": "media",
+      "items": [
+        {
+          "id": "0623a4a7-427b-474d-9e0a-b2278374e32d",
+          "src": "assets/writing/shared/c34fa0e942b361242f5d37669a580e0aa64daed4b0c274246832beefb069384a.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "4270b13c-456f-4e03-9295-b96c9fd7cc33",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "앞서 수집한 쪽지들과 그 안에서 발견한 문법을 바탕으로 Chat GPT(Genuine Personal Touch)가 만들어낸 문구 중 하나는 다음과 같았다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "605bf82c-2058-454d-a643-12514eb2fee5",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "\"I messed up the first burrito, so I ate it. Yours is the pretty one!\"\n첫 번째 부리또는 망쳐서 제가 먹었어요. 손님 것은 예쁜 거예요!",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "20cbcaef-d638-4d92-94ec-62b141602dff",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "이 문구를 손글씨를 만들어보기로 했다. Graves Handwriting MLX에서 제공하는 13가지 스타일을 비교하고, 그중 몇 가지를 선택해 여러 변형을 생성했다. 지나치게 정갈한 글씨도, 어린아이처럼 보이는 글씨도 제외했다. 단어마다 높낮이와 기울기를 조금씩 다르게 조정했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "4d253d4c-716e-4abb-ba6b-d8dab1b993aa",
+      "type": "media",
+      "items": [
+        {
+          "id": "7336031f-9867-4295-87b9-418d0c9bff9f",
+          "src": "assets/writing/shared/82e9730884ced5983dc302ea00c72f42f2d216b31059acfb59e7e79cb96fcaee.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "89d20780-18ff-4182-a104-d0657b77775b",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "이 쪽지는 그럼 어디에 적혀야 할까? 이상적으로는 가게에 있을 법한 가게명이 프린팅 된 유산지, 혹은 가게에 있을 법한 포스트잇에 적혀 있어야 한다고 생각했다.\n유산지는 당장에 만들 수가 없었기에, 우선 포스트잇에 실험해보기로 했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "4a257a6f-0933-41c8-acea-bb80f069589c",
+      "type": "media",
+      "items": [
+        {
+          "id": "7052fec2-10f1-4b25-a33d-ae4f523561e9",
+          "src": "assets/writing/shared/22c42b85f7b5897b8b4ffd201777283fd5780dde0aea0de03975bba2842b40d9.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "169fd9c1-95f3-447a-8964-04ff731ea689",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "중앙 정렬, 그리고 너무 정렬이 똑바르지 않도록 살짝은 어긋나게 주문했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "1c136021-b215-403b-9a68-a30edc86792c",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "`- 줄별 중심축 편차: 좌우 1~5mm`\n`- 행간 편차: 0.5~1.5mm`\n`- 글자 자체의 인위적인 회전이나 왜곡 없음`\n`- 전체적으로는 70mm 포스트잇을 거의 가득 채움`",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "97243278-bd47-4544-9afc-b3913d5a0cd4",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "집에 70mm x 70mm 포스트잇이 하늘색 밖에 없었고, 끊어 읽기에 더 알맞게 바꾸기 위해 문장 줄바꾸기를 수정했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "a65563d6-78ad-4acc-ae02-afe5aa74264e",
+      "type": "media",
+      "items": [
+        {
+          "id": "adf36d83-a048-4639-b3f6-9f285e5605d8",
+          "src": "assets/writing/shared/15ae17c3be90019753cde3d995e62418041422bcfe3cb384ef26400f7f3b53f4.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "b3aa9b58-6afc-4a98-b346-a5d70e78a678",
+      "type": "media",
+      "items": [
+        {
+          "id": "8db9cbcf-bc75-4e97-bbea-496cabfa7e51",
+          "src": "assets/writing/shared/4e2445fa9d6f741402d9eb2dad94ba60ab361af5d42bdae86c8c7d9caf57b3c6.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "c3f7bc25-903e-4be6-8c81-159430592699",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "글씨체와 문구, 그리고 배치까지 확정하고 나서, 이 쪽지를 보고 있으니 이 가상 인물의 인격과 상황에 대해 떠올려보게 되었다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "7cde4072-3db2-41e8-9f4c-eb8a583c6ab6",
+      "type": "text",
+      "style": "quote",
+      "ko": "**<가상의 작성자 001 — The Burrito Employee>**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "7c9e1769-a764-4aa9-8eb8-588b2c63893e",
+      "type": "text",
+      "style": "quote",
+      "ko": "나이: 20세\n성격: 장난꾸러기, 능청 맞음.\n근무 상황: 오후 아르바이트 중, 포장을 마치고 15초 정도 시간을 내어 작성.\n필기 습관: 반듯하게 쓰려고 하지만 뒤로 갈수록 빨라짐.\n펜: 카운터에 굴러다니는 검은색 볼펜.\n종이: 가게에 비치된 작은 메모지.\n",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "07bd272a-e149-490d-a8ba-fa56933b1d08",
+      "type": "text",
+      "style": "quote",
+      "ko": "마지막 문장에 느낌표를 추가해 좀 더 인물의 성격이 드러나게 하기로 했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "08258954-ecd5-4cac-8f96-4566644916f0",
+      "type": "media",
+      "items": [
+        {
+          "id": "5f1d4d5f-1d33-440e-bf3b-5e29c57156be",
+          "src": "assets/writing/shared/c6e1fe9128e5a37bb7c26ad3e6d624f3167f6aaedad8c4aa776c8c159022bbba.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "d0cf486f-28c2-4f61-b598-7a55cc87f669",
+      "type": "media",
+      "items": [
+        {
+          "id": "6fc94be4-54d7-46fe-b38e-3ab1fc9bf768",
+          "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/97982d54-a921-48ca-aa5a-512e501589a3-vHSZB4cnhec1gCsBEf9nM15TfQQiyB.mov",
+          "alt": "",
+          "poster": "assets/writing/shared/da7236eb2b985bbc85cfe84ecc93b5aad774d41a7350ebac7483ca1ec62887e9.jpg"
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "0851c763-926a-4a19-9134-a9af1039588e",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "4가지 펜 타입을 통해 작성하였다. 아래는 그 결과물이다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "f7e0e756-49b2-4963-a314-d7edb709f2e4",
+      "type": "media",
+      "items": [
+        {
+          "id": "74a40ea0-ead2-4bd0-8983-4105b659679f",
+          "src": "assets/writing/shared/1e06605c9f82931fbcd1370eaa24197ce3e38c4db93a6d1fecc85610fbcbe39e.jpg",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "d91977b5-ab3c-4222-87f6-27c88772b79e",
+      "type": "text",
+      "style": "paragraph",
+      "ko": " '상황상' 두꺼운 사인펜으로 쓴 것이 가장 어울린다는 판단을 했다. 다만 여전히 정신없는 식당 환경에서 썼다기엔 너무 '정갈하다'는 생각이 들었고, 지금까지 생성한 것들을 기반으로 4가지 시안을 추가 생성했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "16360b8b-efa7-4b3d-9b2a-afd7ef7a8d75",
+      "type": "media",
+      "items": [
+        {
+          "id": "1c380292-7abd-487f-8c5b-1dd35f38b3b7",
+          "src": "assets/writing/shared/747f487aaeb7848c44800a4ec1c1398f70ff5963bd1f1a7eac1d411044d3cc83.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "429dc218-dd90-4939-923f-28390f2d6263",
+      "type": "media",
+      "items": [
+        {
+          "id": "db19829b-a9ea-4f62-861c-59eac9af3251",
+          "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/d4c90a59-afee-47bb-9fcc-cfe21388d635-yQiDvHmEh7Jmh4pcSaHowq17T3ddpO.mov",
+          "alt": "",
+          "poster": "assets/writing/shared/73b72fee7feba3473eb08ed7f6b93d0948a2909ea6b682758f89062e24326893.jpg"
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "3bd66773-74b4-411c-8c4c-e3312233d5e1",
+      "type": "media",
+      "items": [
+        {
+          "id": "bc40a0fa-658a-4af8-8fe0-59fe2a3244b1",
+          "src": "assets/writing/shared/ab314cd802feac3c682606083c06c7d4e95bac2a600a111088774a4cf62a2954.jpg",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "b464b21f-81d1-477c-9d75-a1e1b48c3cf1",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "펜 플로터가 열심히 글씨를 쓰는 것을 보고 있으니, 이걸 쓰고 있는 가상의 인물은 어떻게 생겼을까 궁금해졌고 지금까지의 대화 내용과 생성한 것들을 바탕으로 해당 손글씨에 어울리는 직원의 모습을 상상해보았다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "aa462af3-1230-44ca-9a9a-1c24f798f039",
+      "type": "media",
+      "items": [
+        {
+          "id": "459c299c-395b-46e3-a8a4-fd6bb4a810b6",
+          "src": "assets/writing/shared/16fe85081af355533c1746ad228c7bd5d10f7bdfaea0fe85f18daf0cc3e3cd73.png",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 40,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "a83b62f6-4223-4600-a1b5-1075d948d400",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "보통은 사람이 글씨를 쓰지만, 이번에는 그 순서가 반대였다. 문장이 먼저 존재했고, 그 문장에 어울리는 손글씨가 만들어졌으며, 그 글씨를 썼을 법한 사람이 생겨났다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "96879757-5677-47b2-beca-74f3a06973dd",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "그 과정에는 AI가 학습한 사회적·문화적 연관성뿐 아니라 내가 가지고 있는 편견과 상상도 개입했다. 존재하지 않는 사람의 글씨를 두고 우리는 그것이 너무 어리다거나, 지나치게 정갈하다거나, 그 사람에게 어울리지 않는다고 판단하고 있었다. 생각해 보니 나는 이 사람이 근무하는 식당의 환경과 카운터에 굴러다닐 법한 펜, 그가 쪽지를 작성하는 데 들였을 시간까지 상상했다. 그중 어느 것도 실제로 존재하지 않았지만, 그것들은 손글씨의 형태를 결정하는 근거가 되었다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "364cae06-177b-4aa4-907d-b678a347dab6",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "애초에 내가 자동화하려던 것은 진정성을 표현하는 행위였다. 그런데 그 과정에서 오히려 내가 누군가의 진정성을 어떻게 상상하는지를 들여다보게 되었다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "4f5eaf55-73ab-4f17-af99-91fdf9d244cf",
+      "type": "media",
+      "items": [
+        {
+          "id": "56518b73-d30e-4ca1-9ad6-49459f24c752",
+          "src": "assets/writing/shared/b3cd23d77ad857d070790a792e2f6c6e077a3dee59cdd63dbab9704fee32f321.mov",
+          "alt": "",
+          "poster": "assets/writing/shared/a172a64aec6fce0c54518f2cbf0dda9034e7654750df20165fbabc93c94c8eec.jpg"
+        }
+      ],
+      "koCaption": "\"I'm sorry. Today was my first day at work.\" Note를 g-code와 펜 플로터를 통해 재현했다.",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    }
+  ],
+  "typography": {
+    "fontSize": 13,
+    "fontWeight": 600,
+    "lineHeight": 1.6
+  },
+  "titleEn": "진정성의 문법 Chat GPT(2) : Genuine Personal Touch(2)",
+  "titleApproval": "\"진정성의 문법 Chat GPT(2) : Genuine Personal Touch(2)\"",
+  "translations": {
+    "ae0cef41-b2a4-48b7-87a5-98a740240aa6": {
+      "text": "Nearly a month had passed since I first began thinking about *Chat GPT : Genuine Personal Touch*, having set out to discover the grammar of sincerity. In the meantime, I went to New York and ordered and assembled a pen plotter for about $70 from AliExpress. I wanted to start by writing something with the pen plotter, and see what it became.",
+      "approvedSource": "[\"text\",\"진정성의 문법을 발견해보기로 하고, Chat GPT : Genuine Personal Touch 에 대해 구상한 지도 한 달 가까이 지나갔다. 그 사이에 뉴욕을 다녀왔고, Aliexpress에서 70$ 가량 하는 펜 플로터를 주문해 조립했다. 우선 펜 플로터를 가지고 무언가를 써보면서 구체화 시키고 싶었다.\"]"
+    },
+    "0a4777e5-aedc-436e-afe1-2036571436c5": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"ba82bff4-cd76-4d6d-900c-ae55d2cecc92\",\"\"]]]"
+    },
+    "db36a0df-c9a0-4d20-9e79-aa05e87ed61a": {
+      "text": "On X (Twitter), Instagram, and Threads, I came across viral notes almost once a day.",
+      "approvedSource": "[\"text\",\"X(twitter), 그리고 인스타그램, 스레드에선 거의 하루에 한번 꼴로 바이럴 된 쪽지들을 마주쳤다.\"]"
+    },
+    "dcff0c67-3c39-49c5-8c3b-842258cbd580": {
+      "caption": "\"I'm sorry. Today was my first day at work.\" note",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\\\"I'm sorry. Today was my first day at work.\\\" Note\",[[\"60ac3409-9ea1-4ce7-97a2-43d9c11ea5ee\",\"\"]]]"
+    },
+    "6ef265bb-3862-44f5-bc2d-a8957dbc3e3c": {
+      "caption": "",
+      "alts": {
+        "071d735f-6076-4855-a248-d91340bd3f99": "\"I'm so sorry the delivery driver got your order wrong. You must be really hungry by now. Thank you for being so kind and understanding. ♡  I hope your days are always filled with happiness. ♡\" note"
+      },
+      "approvedSource": "[\"media\",\"\",[[\"071d735f-6076-4855-a248-d91340bd3f99\",\"\\\"I'm so sorry the delivery driver got your order wrong. You must be really hungry by now. Thank you for being so kind and understanding. ♡  I hope your days are always filled with happiness. ♡\\\" Note\"]]]"
+    },
+    "a44ce923-57fc-4092-a6c6-2b2e12da7cdc": {
+      "text": "In particular, the first photo, the note saying, \"I'm sorry, it was my first day at work today,\" went viral as many people said they too knew the awkwardness and nerves of their first shift, and there was even a flow of thought that anyone who had ever done part-time work could not possibly be angry after seeing that note. It even led to public opinion that we should understand each other's awkwardness. In other words, it was a moment when the part-timer's sincerity came through and moved people.",
+      "approvedSource": "[\"text\",\"특히 첫번째 사진인 \\\"죄송합니다 제가 오늘 첫 출근이었어요\\\" 쪽지는 많은 사람들이 자신 또한 첫 근무의 미숙함과 떨림을 알고 있다며 바이럴 되었고, 누구든 아르바이트를 해 본 사람이라면 저 쪽지를 보고 화내지 못할 것이라는 플로우가 돌기도 했다. 우리는 서로의 미숙함을 이해해야 한다는 여론으로까지 이어졌다. 즉, 알바생의 진심이 통해 사람들의 마음을 움직인 순간이었다.\"]"
+    },
+    "e814b567-5cf0-4af0-a4b5-7729524de123": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"c2c08923-ce54-440b-a09e-a992f6adfd18\",\"\"]]]"
+    },
+    "aae73d26-da41-48e3-b089-b4d5f14746a6": {
+      "text": "AI systems that have learned the conventional grammar of apologies tend to respond like this. There were also systems that used this grammar to automatically respond to customer reviews. People fed up with AI customer service would mock these systems and mess with them for amusement.",
+      "approvedSource": "[\"text\",\"기존 사과문의 문법을 습득한 AI들은 보통 이렇게 대꾸한다. 이 문법을 학습해 AI 리뷰에 답글을 달아주는 시스템도 존재하고 있었고, AI Customer Service에 질린 사람들은 그걸 가지고 조롱하며 놀기도 했다. \"]"
+    },
+    "0fce1f78-f4c2-405e-9b7f-643933f7f62e": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"2f7b8696-94c9-4d4a-bec5-f368db47336d\",\"\"]]]"
+    },
+    "1b337c48-a193-469a-bf44-0167e6909a35": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"d5b5de10-4c29-46d9-8c2a-81ca7acc6aa0\",\"\"]]]"
+    },
+    "2b5b55fc-de06-4a65-b659-1837593a2317": {
+      "text": "People do not want simple interaction. They were completely sick of AI something, and felt that something beyond artificial 'intelligence' would definitely be needed.",
+      "approvedSource": "[\"text\",\"사람들은 단순한 상호작용을 원하는 게 아니다. 그들은 AI 무언가 (AI something)에 완전히 질려버렸고, \\n인공'지능'을 넘어선 무언가는 확실히 필요해질 것이라고 느꼈다. \"]"
+    },
+    "d716d297-191c-4b72-97a8-8503799afeee": {
+      "text": "I first sent ChatGPT several viral apologies notes, and had it identify the new grammar within them.",
+      "approvedSource": "[\"text\",\"나는 우선 ChatGPT에게 바이럴 된 사과문이나 쪽지를 여러 개 전송했고, 그 안에서의 새로운 문법을 찾아내도록 했다.\"]"
+    },
+    "f5296c72-4a43-4980-9ef2-effd01205377": {
+      "text": "- An employee whose first day was today\n- An employee working alone\n- An employee who failed at cooking eggs\n- An employee who ate a burst kimbap themselves\n- An employee who slipped in a service item without the boss knowing\n- An employee talking about their birthday",
+      "approvedSource": "[\"text\",\"- 오늘이 첫 출근이었다는 직원\\n- 혼자 근무하고 있다는 직원\\n- 계란 요리에 실패한 직원\\n- 터진 김밥을 자신이 먹었다는 직원\\n- 사장님 몰래 서비스를 넣어준 직원\\n- 생일에 관한 이야기를 하는 직원\"]"
+    },
+    "d63e0934-1790-45ce-a70d-4442d69d89e1": {
+      "text": "In these notes, personal stories unrelated to the service appear. We only ordered food, but we learn about someone’s first day at work and their last shift, as well as the mistakes they made and their personal circumstances.",
+      "approvedSource": "[\"text\",\"이 쪽지들에는 서비스와 직접적으로 관계없는 개인적인 이야기들이 등장한다. 우리는 음식을 주문했을 뿐인데, 누군가의 첫 출근과 마지막 근무일을 알게 되고, 그 사람이 저지른 실수와 개인의 사정까지 알게 된다.\"]"
+    },
+    "944af35a-2cb8-4cf1-b541-1f25a741ca57": {
+      "text": "ChatGPT derived the following grammar from these notes.",
+      "approvedSource": "[\"text\",\"ChatGPT는 이러한 쪽지들에서 다음과 같은 문법을 도출했다.\"]"
+    },
+    "e9ea994a-5044-4944-b5bc-0418c763dcaf": {
+      "text": "1. Let specific actions be imaginable, and include humour so it does not feel like forced sentiment.\n2. Make it personal.\n3. Leave traces of a person.",
+      "approvedSource": "[\"text\",\"1. 구체적인 행동이 상상되고, 유머도 있어서 억지 감동처럼 느껴지지 않도록 할 것.\\n2. 개인화할 것.\\n3. 사람의 흔적을 남길 것.\"]"
+    },
+    "b617e0aa-c4b0-46f7-9e5e-19d19898910f": {
+      "text": "To 'automate' this, I first trained my own handwriting through the open-source project PenGPT, and was able to reproduce my handwriting even in sentences I had not written myself. At the same time, I used Graves Handwriting MLX to generate various kinds of handwriting.",
+      "approvedSource": "[\"text\",\"이걸 '자동화'하기 위해 우선 PenGPT라는 오픈소스를 통해 나의 손글씨를 학습시키고, 내가 직접 쓰지 않은 문장에서도 나의 필체를 재현할 수 있었다. 동시에 Graves Handwriting MLX를 이용해 여러 종류의 손글씨를 생성해 보았다.\"]"
+    },
+    "2914253e-9c43-4a05-aa20-288ad2c88f37": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"0623a4a7-427b-474d-9e0a-b2278374e32d\",\"\"]]]"
+    },
+    "4270b13c-456f-4e03-9295-b96c9fd7cc33": {
+      "text": "One of the phrases made by Chat GPT (Genuine Personal Touch), based on the notes collected above and the grammar found in them, was as follows.",
+      "approvedSource": "[\"text\",\"앞서 수집한 쪽지들과 그 안에서 발견한 문법을 바탕으로 Chat GPT(Genuine Personal Touch)가 만들어낸 문구 중 하나는 다음과 같았다.\"]"
+    },
+    "605bf82c-2058-454d-a643-12514eb2fee5": {
+      "text": "\"I messed up the first burrito, so I ate it. Yours is the pretty one!\"",
+      "approvedSource": "[\"text\",\"\\\"I messed up the first burrito, so I ate it. Yours is the pretty one!\\\"\\n첫 번째 부리또는 망쳐서 제가 먹었어요. 손님 것은 예쁜 거예요!\"]"
+    },
+    "20cbcaef-d638-4d92-94ec-62b141602dff": {
+      "text": "I decided to make this phrase in handwriting. I compared the 13 styles provided by Graves Handwriting MLX, selected a few of them, and generated several variations. I ruled out handwriting that was too neat, or that looked like a child’s. I adjusted the height and slant of each word slightly differently.",
+      "approvedSource": "[\"text\",\"이 문구를 손글씨를 만들어보기로 했다. Graves Handwriting MLX에서 제공하는 13가지 스타일을 비교하고, 그중 몇 가지를 선택해 여러 변형을 생성했다. 지나치게 정갈한 글씨도, 어린아이처럼 보이는 글씨도 제외했다. 단어마다 높낮이와 기울기를 조금씩 다르게 조정했다.\"]"
+    },
+    "4d253d4c-716e-4abb-ba6b-d8dab1b993aa": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"7336031f-9867-4295-87b9-418d0c9bff9f\",\"\"]]]"
+    },
+    "89d20780-18ff-4182-a104-d0657b77775b": {
+      "text": "So where should this note be written? Ideally, I thought it should be written on greaseproof paper printed with the kind of shop name you might find in a store, or on a Post-it you might find there.\nI could not make greaseproof paper right away, so I decided to test it on a Post-it first.",
+      "approvedSource": "[\"text\",\"이 쪽지는 그럼 어디에 적혀야 할까? 이상적으로는 가게에 있을 법한 가게명이 프린팅 된 유산지, 혹은 가게에 있을 법한 포스트잇에 적혀 있어야 한다고 생각했다.\\n유산지는 당장에 만들 수가 없었기에, 우선 포스트잇에 실험해보기로 했다.\"]"
+    },
+    "4a257a6f-0933-41c8-acea-bb80f069589c": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"7052fec2-10f1-4b25-a33d-ae4f523561e9\",\"\"]]]"
+    },
+    "169fd9c1-95f3-447a-8964-04ff731ea689": {
+      "text": "I ordered it to be centre-aligned, but slightly off so that it would not be too perfectly aligned.",
+      "approvedSource": "[\"text\",\"중앙 정렬, 그리고 너무 정렬이 똑바르지 않도록 살짝은 어긋나게 주문했다.\"]"
+    },
+    "1c136021-b215-403b-9a68-a30edc86792c": {
+      "text": "`- Baseline deviation by line: 1–5 mm left/right`\n`- Line-spacing deviation: 0.5–1.5 mm`\n`- No artificial rotation or distortion of the letters themselves`\n`- Overall, it fills almost the entire 70 mm Post-it`",
+      "approvedSource": "[\"text\",\"`- 줄별 중심축 편차: 좌우 1~5mm`\\n`- 행간 편차: 0.5~1.5mm`\\n`- 글자 자체의 인위적인 회전이나 왜곡 없음`\\n`- 전체적으로는 70mm 포스트잇을 거의 가득 채움`\"]"
+    },
+    "97243278-bd47-4544-9afc-b3913d5a0cd4": {
+      "text": "The only 70 mm x 70 mm Post-its I had at home were light blue, and I changed the line breaks to make it better suited to being read in chunks.",
+      "approvedSource": "[\"text\",\"집에 70mm x 70mm 포스트잇이 하늘색 밖에 없었고, 끊어 읽기에 더 알맞게 바꾸기 위해 문장 줄바꾸기를 수정했다.\"]"
+    },
+    "a65563d6-78ad-4acc-ae02-afe5aa74264e": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"adf36d83-a048-4639-b3f6-9f285e5605d8\",\"\"]]]"
+    },
+    "b3aa9b58-6afc-4a98-b346-a5d70e78a678": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"8db9cbcf-bc75-4e97-bbea-496cabfa7e51\",\"\"]]]"
+    },
+    "c3f7bc25-903e-4be6-8c81-159430592699": {
+      "text": "Once the handwriting, phrase, and layout were all finalised, looking at the note made me start thinking about this fictional figure’s character and circumstances.",
+      "approvedSource": "[\"text\",\"글씨체와 문구, 그리고 배치까지 확정하고 나서, 이 쪽지를 보고 있으니 이 가상 인물의 인격과 상황에 대해 떠올려보게 되었다.\"]"
+    },
+    "7cde4072-3db2-41e8-9f4c-eb8a583c6ab6": {
+      "text": "**<Fictional Writer 001 — The Burrito Employee>**",
+      "approvedSource": "[\"text\",\"**<가상의 작성자 001 — The Burrito Employee>**\"]"
+    },
+    "7c9e1769-a764-4aa9-8eb8-588b2c63893e": {
+      "text": "Age: 20\nPersonality: playful, cheeky.\nWork situation: part-time shift in the afternoon, written after finishing the packing, with about 15 seconds to spare.\nWriting habit: tries to write neatly, but speeds up towards the end.\nPen: black ballpoint pen rolling around on the counter.\nPaper: a small memo pad kept in the shop.\n",
+      "approvedSource": "[\"text\",\"나이: 20세\\n성격: 장난꾸러기, 능청 맞음.\\n근무 상황: 오후 아르바이트 중, 포장을 마치고 15초 정도 시간을 내어 작성.\\n필기 습관: 반듯하게 쓰려고 하지만 뒤로 갈수록 빨라짐.\\n펜: 카운터에 굴러다니는 검은색 볼펜.\\n종이: 가게에 비치된 작은 메모지.\\n\"]"
+    },
+    "07bd272a-e149-490d-a8ba-fa56933b1d08": {
+      "text": "I decided to add an exclamation mark to the last sentence so that the character would come through a little more.",
+      "approvedSource": "[\"text\",\"마지막 문장에 느낌표를 추가해 좀 더 인물의 성격이 드러나게 하기로 했다.\"]"
+    },
+    "08258954-ecd5-4cac-8f96-4566644916f0": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"5f1d4d5f-1d33-440e-bf3b-5e29c57156be\",\"\"]]]"
+    },
+    "d0cf486f-28c2-4f61-b598-7a55cc87f669": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"6fc94be4-54d7-46fe-b38e-3ab1fc9bf768\",\"\"]]]"
+    },
+    "0851c763-926a-4a19-9134-a9af1039588e": {
+      "text": "It was written using four pen types. Below is the result.",
+      "approvedSource": "[\"text\",\"4가지 펜 타입을 통해 작성하였다. 아래는 그 결과물이다.\"]"
+    },
+    "f7e0e756-49b2-4963-a314-d7edb709f2e4": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"74a40ea0-ead2-4bd0-8983-4105b659679f\",\"\"]]]"
+    },
+    "d91977b5-ab3c-4222-87f6-27c88772b79e": {
+      "text": "'In the situation,' I judged that it suited being written with a thick marker pen. Even so, it still felt too 'neat' for something written in a hectic restaurant environment, so I generated four more mock-ups based on what I had made so far.",
+      "approvedSource": "[\"text\",\" '상황상' 두꺼운 사인펜으로 쓴 것이 가장 어울린다는 판단을 했다. 다만 여전히 정신없는 식당 환경에서 썼다기엔 너무 '정갈하다'는 생각이 들었고, 지금까지 생성한 것들을 기반으로 4가지 시안을 추가 생성했다.\"]"
+    },
+    "16360b8b-efa7-4b3d-9b2a-afd7ef7a8d75": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"1c380292-7abd-487f-8c5b-1dd35f38b3b7\",\"\"]]]"
+    },
+    "429dc218-dd90-4939-923f-28390f2d6263": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"db19829b-a9ea-4f62-861c-59eac9af3251\",\"\"]]]"
+    },
+    "3bd66773-74b4-411c-8c4c-e3312233d5e1": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"bc40a0fa-658a-4af8-8fe0-59fe2a3244b1\",\"\"]]]"
+    },
+    "b464b21f-81d1-477c-9d75-a1e1b48c3cf1": {
+      "text": "Watching the pen plotter work so hard at writing made me wonder what the fictional person writing this would look like, and based on the conversations so far and what I had generated, I imagined the appearance of the employee who would suit that handwriting.",
+      "approvedSource": "[\"text\",\"펜 플로터가 열심히 글씨를 쓰는 것을 보고 있으니, 이걸 쓰고 있는 가상의 인물은 어떻게 생겼을까 궁금해졌고 지금까지의 대화 내용과 생성한 것들을 바탕으로 해당 손글씨에 어울리는 직원의 모습을 상상해보았다.\"]"
+    },
+    "aa462af3-1230-44ca-9a9a-1c24f798f039": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\",[[\"459c299c-395b-46e3-a8a4-fd6bb4a810b6\",\"\"]]]"
+    },
+    "a83b62f6-4223-4600-a1b5-1075d948d400": {
+      "text": "Usually, a person writes the words, but this time the order was reversed. The sentence existed first, then the handwriting suited to that sentence was made, and then a person who might have written it came into being.",
+      "approvedSource": "[\"text\",\"보통은 사람이 글씨를 쓰지만, 이번에는 그 순서가 반대였다. 문장이 먼저 존재했고, 그 문장에 어울리는 손글씨가 만들어졌으며, 그 글씨를 썼을 법한 사람이 생겨났다.\"]"
+    },
+    "96879757-5677-47b2-beca-74f3a06973dd": {
+      "text": "In that process, not only the social and cultural associations learned by AI, but also my own biases and imagination, were involved. Looking at the handwriting of a person who did not exist, we were deciding that it was too young, too neat, or not right for them. Thinking about it, I had imagined the environment of the restaurant where this person works, the pen likely rolling around on the counter, and even the time they would have spent writing the note. None of these actually existed, but they became the grounds for deciding the form of the handwriting.",
+      "approvedSource": "[\"text\",\"그 과정에는 AI가 학습한 사회적·문화적 연관성뿐 아니라 내가 가지고 있는 편견과 상상도 개입했다. 존재하지 않는 사람의 글씨를 두고 우리는 그것이 너무 어리다거나, 지나치게 정갈하다거나, 그 사람에게 어울리지 않는다고 판단하고 있었다. 생각해 보니 나는 이 사람이 근무하는 식당의 환경과 카운터에 굴러다닐 법한 펜, 그가 쪽지를 작성하는 데 들였을 시간까지 상상했다. 그중 어느 것도 실제로 존재하지 않았지만, 그것들은 손글씨의 형태를 결정하는 근거가 되었다.\"]"
+    },
+    "364cae06-177b-4aa4-907d-b678a347dab6": {
+      "text": "What I had originally set out to automate was an act of expressing sincerity. And yet, in that process, I ended up looking instead at how I imagine someone else’s sincerity.",
+      "approvedSource": "[\"text\",\"애초에 내가 자동화하려던 것은 진정성을 표현하는 행위였다. 그런데 그 과정에서 오히려 내가 누군가의 진정성을 어떻게 상상하는지를 들여다보게 되었다.\"]"
+    },
+    "4f5eaf55-73ab-4f17-af99-91fdf9d244cf": {
+      "caption": "\"I'm sorry. Today was my first day at work.\" note reproduced through g-code and a pen plotter.",
+      "alts": {},
+      "approvedSource": "[\"media\",\"\\\"I'm sorry. Today was my first day at work.\\\" Note를 g-code와 펜 플로터를 통해 재현했다.\",[[\"56518b73-d30e-4ca1-9ad6-49459f24c752\",\"\"]]]"
+    }
+  },
+  "publishedEnglish": {
+    "title": "진정성의 문법 Chat GPT(2) : Genuine Personal Touch(2)",
+    "sourceTitle": "진정성의 문법 Chat GPT(2) : Genuine Personal Touch(2)",
+    "blocks": [
+      {
+        "id": "ae0cef41-b2a4-48b7-87a5-98a740240aa6",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "진정성의 문법을 발견해보기로 하고, Chat GPT : Genuine Personal Touch 에 대해 구상한 지도 한 달 가까이 지나갔다. 그 사이에 뉴욕을 다녀왔고, Aliexpress에서 70$ 가량 하는 펜 플로터를 주문해 조립했다. 우선 펜 플로터를 가지고 무언가를 써보면서 구체화 시키고 싶었다.",
+        "align": "left",
+        "spaceAfter": 1.2,
+        "fontSize": 13,
+        "fontWeight": 600
+      },
+      {
+        "id": "0a4777e5-aedc-436e-afe1-2036571436c5",
+        "type": "media",
+        "items": [
+          {
+            "id": "ba82bff4-cd76-4d6d-900c-ae55d2cecc92",
+            "src": "assets/writing/shared/5aaf1e5c3e5ea63464b4122e87292148973e8d101644f2bc5a66ab918f87ef5f.mov",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "db36a0df-c9a0-4d20-9e79-aa05e87ed61a",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "X(twitter), 그리고 인스타그램, 스레드에선 거의 하루에 한번 꼴로 바이럴 된 쪽지들을 마주쳤다.",
+        "align": "left",
+        "spaceAfter": 1.2,
+        "fontSize": 13,
+        "fontWeight": 600
+      },
+      {
+        "id": "dcff0c67-3c39-49c5-8c3b-842258cbd580",
+        "type": "media",
+        "items": [
+          {
+            "id": "60ac3409-9ea1-4ce7-97a2-43d9c11ea5ee",
+            "src": "assets/writing/shared/d4cf235f9ce2c23ce75ddd21189990a60c4f8f4748abad4617bda14e7947bf9d.jpg",
+            "alt": "",
+            "poster": "",
+            "sourceName": "Source : X"
+          }
+        ],
+        "koCaption": "\"I'm sorry. Today was my first day at work.\" Note",
+        "align": "left",
+        "width": 50,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "6ef265bb-3862-44f5-bc2d-a8957dbc3e3c",
+        "type": "media",
+        "items": [
+          {
+            "id": "071d735f-6076-4855-a248-d91340bd3f99",
+            "src": "assets/writing/shared/afd2ca3b147d432ed73a47603972dff417ed6d88fca0ae0b65bdeb106d030243.jpg",
+            "alt": "\"I'm so sorry the delivery driver got your order wrong. You must be really hungry by now. Thank you for being so kind and understanding. ♡  I hope your days are always filled with happiness. ♡\" Note",
+            "poster": "",
+            "sourceName": "Source : X"
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "a44ce923-57fc-4092-a6c6-2b2e12da7cdc",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "특히 첫번째 사진인 \"죄송합니다 제가 오늘 첫 출근이었어요\" 쪽지는 많은 사람들이 자신 또한 첫 근무의 미숙함과 떨림을 알고 있다며 바이럴 되었고, 누구든 아르바이트를 해 본 사람이라면 저 쪽지를 보고 화내지 못할 것이라는 플로우가 돌기도 했다. 우리는 서로의 미숙함을 이해해야 한다는 여론으로까지 이어졌다. 즉, 알바생의 진심이 통해 사람들의 마음을 움직인 순간이었다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "e814b567-5cf0-4af0-a4b5-7729524de123",
+        "type": "media",
+        "items": [
+          {
+            "id": "c2c08923-ce54-440b-a09e-a992f6adfd18",
+            "src": "assets/writing/shared/edf84ccbedb2855976787a5d5c7fa738b13f973b388145794d0d6d16411c1045.png",
+            "alt": "",
+            "poster": "",
+            "sourceUrl": "https://www.toorder.co.kr/store",
+            "sourceName": "Toorder"
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "aae73d26-da41-48e3-b089-b4d5f14746a6",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "기존 사과문의 문법을 습득한 AI들은 보통 이렇게 대꾸한다. 이 문법을 학습해 AI 리뷰에 답글을 달아주는 시스템도 존재하고 있었고, AI Customer Service에 질린 사람들은 그걸 가지고 조롱하며 놀기도 했다. ",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "0fce1f78-f4c2-405e-9b7f-643933f7f62e",
+        "type": "media",
+        "items": [
+          {
+            "id": "2f7b8696-94c9-4d4a-bec5-f368db47336d",
+            "src": "assets/writing/shared/7706228dcc348d660341354e4ad1a2a883713b943d7a96201bc5467d31db4983.jpg",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 50,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "1b337c48-a193-469a-bf44-0167e6909a35",
+        "type": "media",
+        "items": [
+          {
+            "id": "d5b5de10-4c29-46d9-8c2a-81ca7acc6aa0",
+            "src": "assets/writing/shared/2222893a7d046e66aa625633ce9b22609e18a2b226aa4f08adf59f07c049d85f.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "2b5b55fc-de06-4a65-b659-1837593a2317",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "사람들은 단순한 상호작용을 원하는 게 아니다. 그들은 AI 무언가 (AI something)에 완전히 질려버렸고, \n인공'지능'을 넘어선 무언가는 확실히 필요해질 것이라고 느꼈다. ",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "d716d297-191c-4b72-97a8-8503799afeee",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "나는 우선 ChatGPT에게 바이럴 된 사과문이나 쪽지를 여러 개 전송했고, 그 안에서의 새로운 문법을 찾아내도록 했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "f5296c72-4a43-4980-9ef2-effd01205377",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "- 오늘이 첫 출근이었다는 직원\n- 혼자 근무하고 있다는 직원\n- 계란 요리에 실패한 직원\n- 터진 김밥을 자신이 먹었다는 직원\n- 사장님 몰래 서비스를 넣어준 직원\n- 생일에 관한 이야기를 하는 직원",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "d63e0934-1790-45ce-a70d-4442d69d89e1",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "이 쪽지들에는 서비스와 직접적으로 관계없는 개인적인 이야기들이 등장한다. 우리는 음식을 주문했을 뿐인데, 누군가의 첫 출근과 마지막 근무일을 알게 되고, 그 사람이 저지른 실수와 개인의 사정까지 알게 된다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "944af35a-2cb8-4cf1-b541-1f25a741ca57",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "ChatGPT는 이러한 쪽지들에서 다음과 같은 문법을 도출했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "e9ea994a-5044-4944-b5bc-0418c763dcaf",
+        "type": "text",
+        "style": "code",
+        "ko": "1. 구체적인 행동이 상상되고, 유머도 있어서 억지 감동처럼 느껴지지 않도록 할 것.\n2. 개인화할 것.\n3. 사람의 흔적을 남길 것.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "b617e0aa-c4b0-46f7-9e5e-19d19898910f",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "이걸 '자동화'하기 위해 우선 PenGPT라는 오픈소스를 통해 나의 손글씨를 학습시키고, 내가 직접 쓰지 않은 문장에서도 나의 필체를 재현할 수 있었다. 동시에 Graves Handwriting MLX를 이용해 여러 종류의 손글씨를 생성해 보았다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "2914253e-9c43-4a05-aa20-288ad2c88f37",
+        "type": "media",
+        "items": [
+          {
+            "id": "0623a4a7-427b-474d-9e0a-b2278374e32d",
+            "src": "assets/writing/shared/c34fa0e942b361242f5d37669a580e0aa64daed4b0c274246832beefb069384a.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "4270b13c-456f-4e03-9295-b96c9fd7cc33",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "앞서 수집한 쪽지들과 그 안에서 발견한 문법을 바탕으로 Chat GPT(Genuine Personal Touch)가 만들어낸 문구 중 하나는 다음과 같았다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "605bf82c-2058-454d-a643-12514eb2fee5",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "\"I messed up the first burrito, so I ate it. Yours is the pretty one!\"\n첫 번째 부리또는 망쳐서 제가 먹었어요. 손님 것은 예쁜 거예요!",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "20cbcaef-d638-4d92-94ec-62b141602dff",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "이 문구를 손글씨를 만들어보기로 했다. Graves Handwriting MLX에서 제공하는 13가지 스타일을 비교하고, 그중 몇 가지를 선택해 여러 변형을 생성했다. 지나치게 정갈한 글씨도, 어린아이처럼 보이는 글씨도 제외했다. 단어마다 높낮이와 기울기를 조금씩 다르게 조정했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "4d253d4c-716e-4abb-ba6b-d8dab1b993aa",
+        "type": "media",
+        "items": [
+          {
+            "id": "7336031f-9867-4295-87b9-418d0c9bff9f",
+            "src": "assets/writing/shared/82e9730884ced5983dc302ea00c72f42f2d216b31059acfb59e7e79cb96fcaee.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "89d20780-18ff-4182-a104-d0657b77775b",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "이 쪽지는 그럼 어디에 적혀야 할까? 이상적으로는 가게에 있을 법한 가게명이 프린팅 된 유산지, 혹은 가게에 있을 법한 포스트잇에 적혀 있어야 한다고 생각했다.\n유산지는 당장에 만들 수가 없었기에, 우선 포스트잇에 실험해보기로 했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "4a257a6f-0933-41c8-acea-bb80f069589c",
+        "type": "media",
+        "items": [
+          {
+            "id": "7052fec2-10f1-4b25-a33d-ae4f523561e9",
+            "src": "assets/writing/shared/22c42b85f7b5897b8b4ffd201777283fd5780dde0aea0de03975bba2842b40d9.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "169fd9c1-95f3-447a-8964-04ff731ea689",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "중앙 정렬, 그리고 너무 정렬이 똑바르지 않도록 살짝은 어긋나게 주문했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "1c136021-b215-403b-9a68-a30edc86792c",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "`- 줄별 중심축 편차: 좌우 1~5mm`\n`- 행간 편차: 0.5~1.5mm`\n`- 글자 자체의 인위적인 회전이나 왜곡 없음`\n`- 전체적으로는 70mm 포스트잇을 거의 가득 채움`",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "97243278-bd47-4544-9afc-b3913d5a0cd4",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "집에 70mm x 70mm 포스트잇이 하늘색 밖에 없었고, 끊어 읽기에 더 알맞게 바꾸기 위해 문장 줄바꾸기를 수정했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "a65563d6-78ad-4acc-ae02-afe5aa74264e",
+        "type": "media",
+        "items": [
+          {
+            "id": "adf36d83-a048-4639-b3f6-9f285e5605d8",
+            "src": "assets/writing/shared/15ae17c3be90019753cde3d995e62418041422bcfe3cb384ef26400f7f3b53f4.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "b3aa9b58-6afc-4a98-b346-a5d70e78a678",
+        "type": "media",
+        "items": [
+          {
+            "id": "8db9cbcf-bc75-4e97-bbea-496cabfa7e51",
+            "src": "assets/writing/shared/4e2445fa9d6f741402d9eb2dad94ba60ab361af5d42bdae86c8c7d9caf57b3c6.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "c3f7bc25-903e-4be6-8c81-159430592699",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "글씨체와 문구, 그리고 배치까지 확정하고 나서, 이 쪽지를 보고 있으니 이 가상 인물의 인격과 상황에 대해 떠올려보게 되었다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "7cde4072-3db2-41e8-9f4c-eb8a583c6ab6",
+        "type": "text",
+        "style": "quote",
+        "ko": "**<가상의 작성자 001 — The Burrito Employee>**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "7c9e1769-a764-4aa9-8eb8-588b2c63893e",
+        "type": "text",
+        "style": "quote",
+        "ko": "나이: 20세\n성격: 장난꾸러기, 능청 맞음.\n근무 상황: 오후 아르바이트 중, 포장을 마치고 15초 정도 시간을 내어 작성.\n필기 습관: 반듯하게 쓰려고 하지만 뒤로 갈수록 빨라짐.\n펜: 카운터에 굴러다니는 검은색 볼펜.\n종이: 가게에 비치된 작은 메모지.\n",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "07bd272a-e149-490d-a8ba-fa56933b1d08",
+        "type": "text",
+        "style": "quote",
+        "ko": "마지막 문장에 느낌표를 추가해 좀 더 인물의 성격이 드러나게 하기로 했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "08258954-ecd5-4cac-8f96-4566644916f0",
+        "type": "media",
+        "items": [
+          {
+            "id": "5f1d4d5f-1d33-440e-bf3b-5e29c57156be",
+            "src": "assets/writing/shared/c6e1fe9128e5a37bb7c26ad3e6d624f3167f6aaedad8c4aa776c8c159022bbba.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "d0cf486f-28c2-4f61-b598-7a55cc87f669",
+        "type": "media",
+        "items": [
+          {
+            "id": "6fc94be4-54d7-46fe-b38e-3ab1fc9bf768",
+            "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/97982d54-a921-48ca-aa5a-512e501589a3-vHSZB4cnhec1gCsBEf9nM15TfQQiyB.mov",
+            "alt": "",
+            "poster": "assets/writing/shared/da7236eb2b985bbc85cfe84ecc93b5aad774d41a7350ebac7483ca1ec62887e9.jpg"
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "0851c763-926a-4a19-9134-a9af1039588e",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "4가지 펜 타입을 통해 작성하였다. 아래는 그 결과물이다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "f7e0e756-49b2-4963-a314-d7edb709f2e4",
+        "type": "media",
+        "items": [
+          {
+            "id": "74a40ea0-ead2-4bd0-8983-4105b659679f",
+            "src": "assets/writing/shared/1e06605c9f82931fbcd1370eaa24197ce3e38c4db93a6d1fecc85610fbcbe39e.jpg",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "d91977b5-ab3c-4222-87f6-27c88772b79e",
+        "type": "text",
+        "style": "paragraph",
+        "ko": " '상황상' 두꺼운 사인펜으로 쓴 것이 가장 어울린다는 판단을 했다. 다만 여전히 정신없는 식당 환경에서 썼다기엔 너무 '정갈하다'는 생각이 들었고, 지금까지 생성한 것들을 기반으로 4가지 시안을 추가 생성했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "16360b8b-efa7-4b3d-9b2a-afd7ef7a8d75",
+        "type": "media",
+        "items": [
+          {
+            "id": "1c380292-7abd-487f-8c5b-1dd35f38b3b7",
+            "src": "assets/writing/shared/747f487aaeb7848c44800a4ec1c1398f70ff5963bd1f1a7eac1d411044d3cc83.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "429dc218-dd90-4939-923f-28390f2d6263",
+        "type": "media",
+        "items": [
+          {
+            "id": "db19829b-a9ea-4f62-861c-59eac9af3251",
+            "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/d4c90a59-afee-47bb-9fcc-cfe21388d635-yQiDvHmEh7Jmh4pcSaHowq17T3ddpO.mov",
+            "alt": "",
+            "poster": "assets/writing/shared/73b72fee7feba3473eb08ed7f6b93d0948a2909ea6b682758f89062e24326893.jpg"
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "3bd66773-74b4-411c-8c4c-e3312233d5e1",
+        "type": "media",
+        "items": [
+          {
+            "id": "bc40a0fa-658a-4af8-8fe0-59fe2a3244b1",
+            "src": "assets/writing/shared/ab314cd802feac3c682606083c06c7d4e95bac2a600a111088774a4cf62a2954.jpg",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "b464b21f-81d1-477c-9d75-a1e1b48c3cf1",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "펜 플로터가 열심히 글씨를 쓰는 것을 보고 있으니, 이걸 쓰고 있는 가상의 인물은 어떻게 생겼을까 궁금해졌고 지금까지의 대화 내용과 생성한 것들을 바탕으로 해당 손글씨에 어울리는 직원의 모습을 상상해보았다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "aa462af3-1230-44ca-9a9a-1c24f798f039",
+        "type": "media",
+        "items": [
+          {
+            "id": "459c299c-395b-46e3-a8a4-fd6bb4a810b6",
+            "src": "assets/writing/shared/16fe85081af355533c1746ad228c7bd5d10f7bdfaea0fe85f18daf0cc3e3cd73.png",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 40,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "a83b62f6-4223-4600-a1b5-1075d948d400",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "보통은 사람이 글씨를 쓰지만, 이번에는 그 순서가 반대였다. 문장이 먼저 존재했고, 그 문장에 어울리는 손글씨가 만들어졌으며, 그 글씨를 썼을 법한 사람이 생겨났다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "96879757-5677-47b2-beca-74f3a06973dd",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "그 과정에는 AI가 학습한 사회적·문화적 연관성뿐 아니라 내가 가지고 있는 편견과 상상도 개입했다. 존재하지 않는 사람의 글씨를 두고 우리는 그것이 너무 어리다거나, 지나치게 정갈하다거나, 그 사람에게 어울리지 않는다고 판단하고 있었다. 생각해 보니 나는 이 사람이 근무하는 식당의 환경과 카운터에 굴러다닐 법한 펜, 그가 쪽지를 작성하는 데 들였을 시간까지 상상했다. 그중 어느 것도 실제로 존재하지 않았지만, 그것들은 손글씨의 형태를 결정하는 근거가 되었다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "364cae06-177b-4aa4-907d-b678a347dab6",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "애초에 내가 자동화하려던 것은 진정성을 표현하는 행위였다. 그런데 그 과정에서 오히려 내가 누군가의 진정성을 어떻게 상상하는지를 들여다보게 되었다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "4f5eaf55-73ab-4f17-af99-91fdf9d244cf",
+        "type": "media",
+        "items": [
+          {
+            "id": "56518b73-d30e-4ca1-9ad6-49459f24c752",
+            "src": "assets/writing/shared/b3cd23d77ad857d070790a792e2f6c6e077a3dee59cdd63dbab9704fee32f321.mov",
+            "alt": "",
+            "poster": "assets/writing/shared/a172a64aec6fce0c54518f2cbf0dda9034e7654750df20165fbabc93c94c8eec.jpg"
+          }
+        ],
+        "koCaption": "\"I'm sorry. Today was my first day at work.\" Note를 g-code와 펜 플로터를 통해 재현했다.",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      }
+    ],
+    "translations": {
+      "ae0cef41-b2a4-48b7-87a5-98a740240aa6": {
+        "text": "Nearly a month had passed since I first began thinking about *Chat GPT : Genuine Personal Touch*, having set out to discover the grammar of sincerity. In the meantime, I went to New York and ordered and assembled a pen plotter for about $70 from AliExpress. I wanted to start by writing something with the pen plotter, and see what it became.",
+        "approvedSource": "[\"text\",\"진정성의 문법을 발견해보기로 하고, Chat GPT : Genuine Personal Touch 에 대해 구상한 지도 한 달 가까이 지나갔다. 그 사이에 뉴욕을 다녀왔고, Aliexpress에서 70$ 가량 하는 펜 플로터를 주문해 조립했다. 우선 펜 플로터를 가지고 무언가를 써보면서 구체화 시키고 싶었다.\"]"
+      },
+      "0a4777e5-aedc-436e-afe1-2036571436c5": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"ba82bff4-cd76-4d6d-900c-ae55d2cecc92\",\"\"]]]"
+      },
+      "db36a0df-c9a0-4d20-9e79-aa05e87ed61a": {
+        "text": "On X (Twitter), Instagram, and Threads, I came across viral notes almost once a day.",
+        "approvedSource": "[\"text\",\"X(twitter), 그리고 인스타그램, 스레드에선 거의 하루에 한번 꼴로 바이럴 된 쪽지들을 마주쳤다.\"]"
+      },
+      "dcff0c67-3c39-49c5-8c3b-842258cbd580": {
+        "caption": "\"I'm sorry. Today was my first day at work.\" note",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\\\"I'm sorry. Today was my first day at work.\\\" Note\",[[\"60ac3409-9ea1-4ce7-97a2-43d9c11ea5ee\",\"\"]]]"
+      },
+      "6ef265bb-3862-44f5-bc2d-a8957dbc3e3c": {
+        "caption": "",
+        "alts": {
+          "071d735f-6076-4855-a248-d91340bd3f99": "\"I'm so sorry the delivery driver got your order wrong. You must be really hungry by now. Thank you for being so kind and understanding. ♡  I hope your days are always filled with happiness. ♡\" note"
+        },
+        "approvedSource": "[\"media\",\"\",[[\"071d735f-6076-4855-a248-d91340bd3f99\",\"\\\"I'm so sorry the delivery driver got your order wrong. You must be really hungry by now. Thank you for being so kind and understanding. ♡  I hope your days are always filled with happiness. ♡\\\" Note\"]]]"
+      },
+      "a44ce923-57fc-4092-a6c6-2b2e12da7cdc": {
+        "text": "In particular, the first photo, the note saying, \"I'm sorry, it was my first day at work today,\" went viral as many people said they too knew the awkwardness and nerves of their first shift, and there was even a flow of thought that anyone who had ever done part-time work could not possibly be angry after seeing that note. It even led to public opinion that we should understand each other's awkwardness. In other words, it was a moment when the part-timer's sincerity came through and moved people.",
+        "approvedSource": "[\"text\",\"특히 첫번째 사진인 \\\"죄송합니다 제가 오늘 첫 출근이었어요\\\" 쪽지는 많은 사람들이 자신 또한 첫 근무의 미숙함과 떨림을 알고 있다며 바이럴 되었고, 누구든 아르바이트를 해 본 사람이라면 저 쪽지를 보고 화내지 못할 것이라는 플로우가 돌기도 했다. 우리는 서로의 미숙함을 이해해야 한다는 여론으로까지 이어졌다. 즉, 알바생의 진심이 통해 사람들의 마음을 움직인 순간이었다.\"]"
+      },
+      "e814b567-5cf0-4af0-a4b5-7729524de123": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"c2c08923-ce54-440b-a09e-a992f6adfd18\",\"\"]]]"
+      },
+      "aae73d26-da41-48e3-b089-b4d5f14746a6": {
+        "text": "AI systems that have learned the conventional grammar of apologies tend to respond like this. There were also systems that used this grammar to automatically respond to customer reviews. People fed up with AI customer service would mock these systems and mess with them for amusement.",
+        "approvedSource": "[\"text\",\"기존 사과문의 문법을 습득한 AI들은 보통 이렇게 대꾸한다. 이 문법을 학습해 AI 리뷰에 답글을 달아주는 시스템도 존재하고 있었고, AI Customer Service에 질린 사람들은 그걸 가지고 조롱하며 놀기도 했다. \"]"
+      },
+      "0fce1f78-f4c2-405e-9b7f-643933f7f62e": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"2f7b8696-94c9-4d4a-bec5-f368db47336d\",\"\"]]]"
+      },
+      "1b337c48-a193-469a-bf44-0167e6909a35": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"d5b5de10-4c29-46d9-8c2a-81ca7acc6aa0\",\"\"]]]"
+      },
+      "2b5b55fc-de06-4a65-b659-1837593a2317": {
+        "text": "People do not want simple interaction. They were completely sick of AI something, and felt that something beyond artificial 'intelligence' would definitely be needed.",
+        "approvedSource": "[\"text\",\"사람들은 단순한 상호작용을 원하는 게 아니다. 그들은 AI 무언가 (AI something)에 완전히 질려버렸고, \\n인공'지능'을 넘어선 무언가는 확실히 필요해질 것이라고 느꼈다. \"]"
+      },
+      "d716d297-191c-4b72-97a8-8503799afeee": {
+        "text": "I first sent ChatGPT several viral apologies notes, and had it identify the new grammar within them.",
+        "approvedSource": "[\"text\",\"나는 우선 ChatGPT에게 바이럴 된 사과문이나 쪽지를 여러 개 전송했고, 그 안에서의 새로운 문법을 찾아내도록 했다.\"]"
+      },
+      "f5296c72-4a43-4980-9ef2-effd01205377": {
+        "text": "- An employee whose first day was today\n- An employee working alone\n- An employee who failed at cooking eggs\n- An employee who ate a burst kimbap themselves\n- An employee who slipped in a service item without the boss knowing\n- An employee talking about their birthday",
+        "approvedSource": "[\"text\",\"- 오늘이 첫 출근이었다는 직원\\n- 혼자 근무하고 있다는 직원\\n- 계란 요리에 실패한 직원\\n- 터진 김밥을 자신이 먹었다는 직원\\n- 사장님 몰래 서비스를 넣어준 직원\\n- 생일에 관한 이야기를 하는 직원\"]"
+      },
+      "d63e0934-1790-45ce-a70d-4442d69d89e1": {
+        "text": "In these notes, personal stories unrelated to the service appear. We only ordered food, but we learn about someone’s first day at work and their last shift, as well as the mistakes they made and their personal circumstances.",
+        "approvedSource": "[\"text\",\"이 쪽지들에는 서비스와 직접적으로 관계없는 개인적인 이야기들이 등장한다. 우리는 음식을 주문했을 뿐인데, 누군가의 첫 출근과 마지막 근무일을 알게 되고, 그 사람이 저지른 실수와 개인의 사정까지 알게 된다.\"]"
+      },
+      "944af35a-2cb8-4cf1-b541-1f25a741ca57": {
+        "text": "ChatGPT derived the following grammar from these notes.",
+        "approvedSource": "[\"text\",\"ChatGPT는 이러한 쪽지들에서 다음과 같은 문법을 도출했다.\"]"
+      },
+      "e9ea994a-5044-4944-b5bc-0418c763dcaf": {
+        "text": "1. Let specific actions be imaginable, and include humour so it does not feel like forced sentiment.\n2. Make it personal.\n3. Leave traces of a person.",
+        "approvedSource": "[\"text\",\"1. 구체적인 행동이 상상되고, 유머도 있어서 억지 감동처럼 느껴지지 않도록 할 것.\\n2. 개인화할 것.\\n3. 사람의 흔적을 남길 것.\"]"
+      },
+      "b617e0aa-c4b0-46f7-9e5e-19d19898910f": {
+        "text": "To 'automate' this, I first trained my own handwriting through the open-source project PenGPT, and was able to reproduce my handwriting even in sentences I had not written myself. At the same time, I used Graves Handwriting MLX to generate various kinds of handwriting.",
+        "approvedSource": "[\"text\",\"이걸 '자동화'하기 위해 우선 PenGPT라는 오픈소스를 통해 나의 손글씨를 학습시키고, 내가 직접 쓰지 않은 문장에서도 나의 필체를 재현할 수 있었다. 동시에 Graves Handwriting MLX를 이용해 여러 종류의 손글씨를 생성해 보았다.\"]"
+      },
+      "2914253e-9c43-4a05-aa20-288ad2c88f37": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"0623a4a7-427b-474d-9e0a-b2278374e32d\",\"\"]]]"
+      },
+      "4270b13c-456f-4e03-9295-b96c9fd7cc33": {
+        "text": "One of the phrases made by Chat GPT (Genuine Personal Touch), based on the notes collected above and the grammar found in them, was as follows.",
+        "approvedSource": "[\"text\",\"앞서 수집한 쪽지들과 그 안에서 발견한 문법을 바탕으로 Chat GPT(Genuine Personal Touch)가 만들어낸 문구 중 하나는 다음과 같았다.\"]"
+      },
+      "605bf82c-2058-454d-a643-12514eb2fee5": {
+        "text": "\"I messed up the first burrito, so I ate it. Yours is the pretty one!\"",
+        "approvedSource": "[\"text\",\"\\\"I messed up the first burrito, so I ate it. Yours is the pretty one!\\\"\\n첫 번째 부리또는 망쳐서 제가 먹었어요. 손님 것은 예쁜 거예요!\"]"
+      },
+      "20cbcaef-d638-4d92-94ec-62b141602dff": {
+        "text": "I decided to make this phrase in handwriting. I compared the 13 styles provided by Graves Handwriting MLX, selected a few of them, and generated several variations. I ruled out handwriting that was too neat, or that looked like a child’s. I adjusted the height and slant of each word slightly differently.",
+        "approvedSource": "[\"text\",\"이 문구를 손글씨를 만들어보기로 했다. Graves Handwriting MLX에서 제공하는 13가지 스타일을 비교하고, 그중 몇 가지를 선택해 여러 변형을 생성했다. 지나치게 정갈한 글씨도, 어린아이처럼 보이는 글씨도 제외했다. 단어마다 높낮이와 기울기를 조금씩 다르게 조정했다.\"]"
+      },
+      "4d253d4c-716e-4abb-ba6b-d8dab1b993aa": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"7336031f-9867-4295-87b9-418d0c9bff9f\",\"\"]]]"
+      },
+      "89d20780-18ff-4182-a104-d0657b77775b": {
+        "text": "So where should this note be written? Ideally, I thought it should be written on greaseproof paper printed with the kind of shop name you might find in a store, or on a Post-it you might find there.\nI could not make greaseproof paper right away, so I decided to test it on a Post-it first.",
+        "approvedSource": "[\"text\",\"이 쪽지는 그럼 어디에 적혀야 할까? 이상적으로는 가게에 있을 법한 가게명이 프린팅 된 유산지, 혹은 가게에 있을 법한 포스트잇에 적혀 있어야 한다고 생각했다.\\n유산지는 당장에 만들 수가 없었기에, 우선 포스트잇에 실험해보기로 했다.\"]"
+      },
+      "4a257a6f-0933-41c8-acea-bb80f069589c": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"7052fec2-10f1-4b25-a33d-ae4f523561e9\",\"\"]]]"
+      },
+      "169fd9c1-95f3-447a-8964-04ff731ea689": {
+        "text": "I ordered it to be centre-aligned, but slightly off so that it would not be too perfectly aligned.",
+        "approvedSource": "[\"text\",\"중앙 정렬, 그리고 너무 정렬이 똑바르지 않도록 살짝은 어긋나게 주문했다.\"]"
+      },
+      "1c136021-b215-403b-9a68-a30edc86792c": {
+        "text": "`- Baseline deviation by line: 1–5 mm left/right`\n`- Line-spacing deviation: 0.5–1.5 mm`\n`- No artificial rotation or distortion of the letters themselves`\n`- Overall, it fills almost the entire 70 mm Post-it`",
+        "approvedSource": "[\"text\",\"`- 줄별 중심축 편차: 좌우 1~5mm`\\n`- 행간 편차: 0.5~1.5mm`\\n`- 글자 자체의 인위적인 회전이나 왜곡 없음`\\n`- 전체적으로는 70mm 포스트잇을 거의 가득 채움`\"]"
+      },
+      "97243278-bd47-4544-9afc-b3913d5a0cd4": {
+        "text": "The only 70 mm x 70 mm Post-its I had at home were light blue, and I changed the line breaks to make it better suited to being read in chunks.",
+        "approvedSource": "[\"text\",\"집에 70mm x 70mm 포스트잇이 하늘색 밖에 없었고, 끊어 읽기에 더 알맞게 바꾸기 위해 문장 줄바꾸기를 수정했다.\"]"
+      },
+      "a65563d6-78ad-4acc-ae02-afe5aa74264e": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"adf36d83-a048-4639-b3f6-9f285e5605d8\",\"\"]]]"
+      },
+      "b3aa9b58-6afc-4a98-b346-a5d70e78a678": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"8db9cbcf-bc75-4e97-bbea-496cabfa7e51\",\"\"]]]"
+      },
+      "c3f7bc25-903e-4be6-8c81-159430592699": {
+        "text": "Once the handwriting, phrase, and layout were all finalised, looking at the note made me start thinking about this fictional figure’s character and circumstances.",
+        "approvedSource": "[\"text\",\"글씨체와 문구, 그리고 배치까지 확정하고 나서, 이 쪽지를 보고 있으니 이 가상 인물의 인격과 상황에 대해 떠올려보게 되었다.\"]"
+      },
+      "7cde4072-3db2-41e8-9f4c-eb8a583c6ab6": {
+        "text": "**<Fictional Writer 001 — The Burrito Employee>**",
+        "approvedSource": "[\"text\",\"**<가상의 작성자 001 — The Burrito Employee>**\"]"
+      },
+      "7c9e1769-a764-4aa9-8eb8-588b2c63893e": {
+        "text": "Age: 20\nPersonality: playful, cheeky.\nWork situation: part-time shift in the afternoon, written after finishing the packing, with about 15 seconds to spare.\nWriting habit: tries to write neatly, but speeds up towards the end.\nPen: black ballpoint pen rolling around on the counter.\nPaper: a small memo pad kept in the shop.\n",
+        "approvedSource": "[\"text\",\"나이: 20세\\n성격: 장난꾸러기, 능청 맞음.\\n근무 상황: 오후 아르바이트 중, 포장을 마치고 15초 정도 시간을 내어 작성.\\n필기 습관: 반듯하게 쓰려고 하지만 뒤로 갈수록 빨라짐.\\n펜: 카운터에 굴러다니는 검은색 볼펜.\\n종이: 가게에 비치된 작은 메모지.\\n\"]"
+      },
+      "07bd272a-e149-490d-a8ba-fa56933b1d08": {
+        "text": "I decided to add an exclamation mark to the last sentence so that the character would come through a little more.",
+        "approvedSource": "[\"text\",\"마지막 문장에 느낌표를 추가해 좀 더 인물의 성격이 드러나게 하기로 했다.\"]"
+      },
+      "08258954-ecd5-4cac-8f96-4566644916f0": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"5f1d4d5f-1d33-440e-bf3b-5e29c57156be\",\"\"]]]"
+      },
+      "d0cf486f-28c2-4f61-b598-7a55cc87f669": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"6fc94be4-54d7-46fe-b38e-3ab1fc9bf768\",\"\"]]]"
+      },
+      "0851c763-926a-4a19-9134-a9af1039588e": {
+        "text": "It was written using four pen types. Below is the result.",
+        "approvedSource": "[\"text\",\"4가지 펜 타입을 통해 작성하였다. 아래는 그 결과물이다.\"]"
+      },
+      "f7e0e756-49b2-4963-a314-d7edb709f2e4": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"74a40ea0-ead2-4bd0-8983-4105b659679f\",\"\"]]]"
+      },
+      "d91977b5-ab3c-4222-87f6-27c88772b79e": {
+        "text": "'In the situation,' I judged that it suited being written with a thick marker pen. Even so, it still felt too 'neat' for something written in a hectic restaurant environment, so I generated four more mock-ups based on what I had made so far.",
+        "approvedSource": "[\"text\",\" '상황상' 두꺼운 사인펜으로 쓴 것이 가장 어울린다는 판단을 했다. 다만 여전히 정신없는 식당 환경에서 썼다기엔 너무 '정갈하다'는 생각이 들었고, 지금까지 생성한 것들을 기반으로 4가지 시안을 추가 생성했다.\"]"
+      },
+      "16360b8b-efa7-4b3d-9b2a-afd7ef7a8d75": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"1c380292-7abd-487f-8c5b-1dd35f38b3b7\",\"\"]]]"
+      },
+      "429dc218-dd90-4939-923f-28390f2d6263": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"db19829b-a9ea-4f62-861c-59eac9af3251\",\"\"]]]"
+      },
+      "3bd66773-74b4-411c-8c4c-e3312233d5e1": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"bc40a0fa-658a-4af8-8fe0-59fe2a3244b1\",\"\"]]]"
+      },
+      "b464b21f-81d1-477c-9d75-a1e1b48c3cf1": {
+        "text": "Watching the pen plotter work so hard at writing made me wonder what the fictional person writing this would look like, and based on the conversations so far and what I had generated, I imagined the appearance of the employee who would suit that handwriting.",
+        "approvedSource": "[\"text\",\"펜 플로터가 열심히 글씨를 쓰는 것을 보고 있으니, 이걸 쓰고 있는 가상의 인물은 어떻게 생겼을까 궁금해졌고 지금까지의 대화 내용과 생성한 것들을 바탕으로 해당 손글씨에 어울리는 직원의 모습을 상상해보았다.\"]"
+      },
+      "aa462af3-1230-44ca-9a9a-1c24f798f039": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\",[[\"459c299c-395b-46e3-a8a4-fd6bb4a810b6\",\"\"]]]"
+      },
+      "a83b62f6-4223-4600-a1b5-1075d948d400": {
+        "text": "Usually, a person writes the words, but this time the order was reversed. The sentence existed first, then the handwriting suited to that sentence was made, and then a person who might have written it came into being.",
+        "approvedSource": "[\"text\",\"보통은 사람이 글씨를 쓰지만, 이번에는 그 순서가 반대였다. 문장이 먼저 존재했고, 그 문장에 어울리는 손글씨가 만들어졌으며, 그 글씨를 썼을 법한 사람이 생겨났다.\"]"
+      },
+      "96879757-5677-47b2-beca-74f3a06973dd": {
+        "text": "In that process, not only the social and cultural associations learned by AI, but also my own biases and imagination, were involved. Looking at the handwriting of a person who did not exist, we were deciding that it was too young, too neat, or not right for them. Thinking about it, I had imagined the environment of the restaurant where this person works, the pen likely rolling around on the counter, and even the time they would have spent writing the note. None of these actually existed, but they became the grounds for deciding the form of the handwriting.",
+        "approvedSource": "[\"text\",\"그 과정에는 AI가 학습한 사회적·문화적 연관성뿐 아니라 내가 가지고 있는 편견과 상상도 개입했다. 존재하지 않는 사람의 글씨를 두고 우리는 그것이 너무 어리다거나, 지나치게 정갈하다거나, 그 사람에게 어울리지 않는다고 판단하고 있었다. 생각해 보니 나는 이 사람이 근무하는 식당의 환경과 카운터에 굴러다닐 법한 펜, 그가 쪽지를 작성하는 데 들였을 시간까지 상상했다. 그중 어느 것도 실제로 존재하지 않았지만, 그것들은 손글씨의 형태를 결정하는 근거가 되었다.\"]"
+      },
+      "364cae06-177b-4aa4-907d-b678a347dab6": {
+        "text": "What I had originally set out to automate was an act of expressing sincerity. And yet, in that process, I ended up looking instead at how I imagine someone else’s sincerity.",
+        "approvedSource": "[\"text\",\"애초에 내가 자동화하려던 것은 진정성을 표현하는 행위였다. 그런데 그 과정에서 오히려 내가 누군가의 진정성을 어떻게 상상하는지를 들여다보게 되었다.\"]"
+      },
+      "4f5eaf55-73ab-4f17-af99-91fdf9d244cf": {
+        "caption": "\"I'm sorry. Today was my first day at work.\" note reproduced through g-code and a pen plotter.",
+        "alts": {},
+        "approvedSource": "[\"media\",\"\\\"I'm sorry. Today was my first day at work.\\\" Note를 g-code와 펜 플로터를 통해 재현했다.\",[[\"56518b73-d30e-4ca1-9ad6-49459f24c752\",\"\"]]]"
+      }
+    },
+    "typography": {
+      "fontSize": 13,
+      "fontWeight": 600,
+      "lineHeight": 1.6
+    }
+  }
+}

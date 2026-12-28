@@ -9,6 +9,8 @@ const text=(v,max=30000)=>typeof v==='string'&&v.length<=max;
 const fail=m=>{throw Error(m)};
 const alignments=['left','center','right'];
 const styles=['paragraph','heading','quote','code','list'];
+export const normalizeParagraphStyle=value=>styles.includes(value)?value:'paragraph';
+export const normalizeDraftStyles=a=>({...a,blocks:a.blocks.map(b=>b.type==='text'&&b.style!==normalizeParagraphStyle(b.style)?{...b,style:normalizeParagraphStyle(b.style)}:b)});
 export const escapeHTML=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 export function safeLink(v){
  if(!v)return '';
@@ -94,7 +96,7 @@ export function canPublishBoth(a){return Boolean(a.titleEn?.trim()&&a.titleAppro
 // This function intentionally ignores every client-supplied published snapshot.
 // Only persisted EN from the previous revision can survive a Korean-only update.
 export function publication(a,previous,mode){
- a={...a,blocks:a.blocks.map(b=>b.type==='text'?{...b,style:styles.includes(b.style)?b.style:'paragraph'}:b).filter(b=>b.type!=='text'||typeof b.ko!=='string'||b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim()).filter(b=>b.type!=='media'||!Array.isArray(b.items)||b.items.length)};
+ a={...a,blocks:normalizeDraftStyles(a).blocks.filter(b=>b.type!=='text'||typeof b.ko!=='string'||b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim()).filter(b=>b.type!=='media'||!Array.isArray(b.items)||b.items.length)};
  validateArticle(a);
  if(!['both','ko'].includes(mode))fail('발행 대상 오류');
  if(previous&&(previous.id!==a.id||previous.slug!==a.slug))fail('기존 글의 ID/주소는 변경할 수 없습니다.');
@@ -122,8 +124,8 @@ export function renderBlocks(blocks,translations,lang,{preview=false,resolveMedi
   const t=translations[b.id]||blankTranslation(b),ko=lang==='ko';
   const base='text-align:'+b.align+';margin-bottom:'+b.spaceAfter+'em'+blockTypeCSS(b,typography);
   if(b.type==='text'){
-   const str=ko?b.ko:t.text||'',tag={paragraph:'p',heading:'h2',quote:'blockquote',code:'pre',list:'ul'}[b.style];
-   const body=b.style==='code'?'<code>'+escapeHTML(str)+'</code>':b.style==='list'?str.split('\n').filter(Boolean).map(x=>'<li>'+inline(x)+'</li>').join(''):inline(str);
+   const style=normalizeParagraphStyle(b.style),str=ko?b.ko:t.text||'',tag={paragraph:'p',heading:'h2',quote:'blockquote',code:'pre',list:'ul'}[style];
+   const body=style==='code'?'<code>'+escapeHTML(str)+'</code>':style==='list'?str.split('\n').filter(Boolean).map(x=>'<li>'+inline(x)+'</li>').join(''):inline(str);
    return '<'+tag+' data-writing-block="'+b.id+'" style="'+base+'">'+body+'</'+tag+'>';
   }
   const margin={left:'0 auto 0 0',center:'0 auto',right:'0 0 0 auto'}[b.align];
@@ -146,3 +148,4 @@ export function projectPost(a){
  const meta={articleId:a.id,title:a.title+' | '+en.title,date:a.date,draft:false,format:'html',canvas:true,css:'',splitView:true,firstGroupEnabled:true,secondGroup:{enabled:true,body:enBody,css:'',format:'html',canvas:true}};
  return JSON.stringify(meta)+'\n---\n'+koBody+'\n';
 }
+
