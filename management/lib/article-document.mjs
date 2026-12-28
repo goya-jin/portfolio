@@ -45,7 +45,7 @@ export function documentToBlocks(doc,previous=[],uid=makeId){
   return {...newBlock(id),...rest,...(validFontSize(n.attrs?.fontSize)?{fontSize:n.attrs.fontSize}:{}),...(validWeight(n.attrs?.fontWeight)?{fontWeight:n.attrs.fontWeight}:{}),id,type:'text',style,align:n.attrs?.align||'left',spaceAfter:n.attrs?.spaceAfter??1.2,ko:last?.style===style&&actual===was?last.ko:actual};
  });
 }
-export function publicationDraft(a){return {...a,blocks:a.blocks.filter(b=>b.type!=='text'||b.ko.trim())}}
+export function publicationDraft(a){return {...a,blocks:a.blocks.filter(b=>b.type==='text'?b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim():b.type!=='media'||b.items.length)}}
 export const ArticleParagraph=Node.create({
  name:'paragraph',priority:1000,group:'block',content:'inline*',
  addAttributes(){return {id:{default:null,rendered:false},style:{default:'paragraph',rendered:false},align:{default:'left',rendered:false},spaceAfter:{default:1.2,rendered:false},fontSize:{default:null,rendered:false},fontWeight:{default:null,rendered:false}}},

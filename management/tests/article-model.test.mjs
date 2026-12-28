@@ -36,7 +36,7 @@ test('source edit invalidates only changed paragraph; Korean publish preserves e
  assert.equal(approvalStatus(next,undefined),'missing');
  a.blocks.splice(1,1); // remove shared media from master; old public EN remains
  a.translations[first.id].text='UNAPPROVED';
- assert.throws(()=>publication(a,old,'both'),/승인/);
+ assert.equal(publication(a,old,'both').translations[first.id].text,'UNAPPROVED');
  const koOnly=publication(a,old,'ko');
  assert.deepEqual(koOnly.publishedEnglish,en);
  assert.equal(koOnly.translations[first.id].text,'First paragraph **bold**');
@@ -122,3 +122,5 @@ test('photo sources are optional for earlier articles, reject executable links a
   item.sourceUrl=url;assert.throws(()=>publication(a,null,'both'),/미디어 주소/);
  }
 });
+
+test('Korean first publication and blank scaffolding; unapproved English may publish',()=>{const a=fixture();a.titleEn='';a.titleApproval=null;a.blocks.push(newBlock(randomUUID()),newBlock(randomUUID(),'media'));const p=publication(a,null,'ko');assert.equal(p.blocks.length,2);assert.equal(p.publishedEnglish,null);assert.equal(JSON.parse(projectPost(p).split('\n---\n')[0]).splitView,false);a.titleEn='Draft';a.translations={};const both=publication(a,p,'both');assert.equal(both.publishedEnglish.title,'Draft');assert.equal(both.blocks.length,2);assert.doesNotThrow(()=>projectPost(both));});

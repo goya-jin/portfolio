@@ -94,18 +94,17 @@ export function canPublishBoth(a){return Boolean(a.titleEn?.trim()&&a.titleAppro
 // This function intentionally ignores every client-supplied published snapshot.
 // Only persisted EN from the previous revision can survive a Korean-only update.
 export function publication(a,previous,mode){
+ a={...a,blocks:a.blocks.filter(b=>b.type!=='text'||typeof b.ko!=='string'||b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim()).filter(b=>b.type!=='media'||!Array.isArray(b.items)||b.items.length)};
  validateArticle(a);
  if(!['both','ko'].includes(mode))fail('발행 대상 오류');
  if(previous&&(previous.id!==a.id||previous.slug!==a.slug))fail('기존 글의 ID/주소는 변경할 수 없습니다.');
- if(!previous&&mode!=='both')fail('첫 발행은 한영 모두 승인해 주세요.');
+
  const master={version:VERSION,id:a.id,slug:a.slug,date:a.date,title:a.title,blocks:structuredClone(a.blocks),...(a.typography?{typography:structuredClone(a.typography)}:{})};
  if(mode==='both'){
-  if(!canPublishBoth(a))fail('모든 영어 문단과 제목을 승인해 주세요.');
-  const translations=Object.fromEntries(a.blocks.map(b=>[b.id,structuredClone(a.translations[b.id])]));
+  const translations=Object.fromEntries(a.blocks.map(b=>[b.id,structuredClone(a.translations[b.id]||blankTranslation(b))]));
   return {...master,titleEn:a.titleEn,titleApproval:a.titleApproval,translations,publishedEnglish:{title:a.titleEn,sourceTitle:a.title,blocks:structuredClone(a.blocks),translations:structuredClone(translations),...(a.typography?{typography:structuredClone(a.typography)}:{})}};
  }
- if(!previous.publishedEnglish)fail('기존 영어 게시본을 확인할 수 없습니다.');
- return {...master,titleEn:previous.titleEn,titleApproval:previous.titleApproval,translations:structuredClone(previous.translations),publishedEnglish:structuredClone(previous.publishedEnglish)};
+ return {...master,titleEn:previous?.titleEn||'',titleApproval:previous?.titleApproval||null,translations:structuredClone(previous?.translations||{}),publishedEnglish:structuredClone(previous?.publishedEnglish||null)};
 }
 // Inline formatting is intentionally text-first and escaped. HTML is never accepted from clients.
 // Bold, italic, inline code and safe Markdown links are supported.
@@ -142,7 +141,7 @@ export function renderBlocks(blocks,translations,lang,{preview=false,resolveMedi
 }
 export function projectPost(a){
  const en=a.publishedEnglish;
- if(!en)fail('승인된 영어 버전이 없습니다.');
+ if(!en){const meta={articleId:a.id,title:a.title,date:a.date,draft:false,format:'html',canvas:true,css:'',splitView:false,firstGroupEnabled:true};return JSON.stringify(meta)+'\n---\n'+renderBlocks(a.blocks,a.translations,'ko',{typography:a.typography})+'\n';}
  const koBody=renderBlocks(a.blocks,a.translations,'ko',{typography:a.typography}),enBody=renderBlocks(en.blocks,en.translations,'en',{typography:en.typography});
  const meta={articleId:a.id,title:a.title+' | '+en.title,date:a.date,draft:false,format:'html',canvas:true,css:'',splitView:true,firstGroupEnabled:true,secondGroup:{enabled:true,body:enBody,css:'',format:'html',canvas:true}};
  return JSON.stringify(meta)+'\n---\n'+koBody+'\n';
