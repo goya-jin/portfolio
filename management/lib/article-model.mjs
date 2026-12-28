@@ -75,7 +75,7 @@ export function validateArticle(a){
   ids.add(b.id);
   if(b.type==='text'){
    if((b.fontSize!=null&&!validFontSize(b.fontSize))||(b.fontWeight!=null&&!validWeight(b.fontWeight)))fail('문단 글자 크기 또는 굵기를 확인해 주세요.');
-   if(!styles.includes(b.style)||!text(b.ko)||!b.ko.trim())fail('빈 한국어 문단 또는 알 수 없는 서식');
+   if(!styles.includes(b.style))fail('지원되지 않는 문단 서식: '+b.id);if(!text(b.ko,200000))fail('한국어 문단 형식 또는 길이 오류: '+b.id);
   }else if(b.type==='media'){
    if(!text(b.koCaption)||!text(b.href,2000)||(b.href&&!safeLink(b.href))||!Number.isInteger(b.width)||b.width<10||b.width>100||![1,2,3].includes(b.columns)||!Number.isInteger(b.gap)||b.gap<0||b.gap>48||!Array.isArray(b.items)||!b.items.length||b.items.length>12)fail('미디어 배치를 확인해 주세요.');
    const itemIds=new Set();
@@ -94,7 +94,7 @@ export function canPublishBoth(a){return Boolean(a.titleEn?.trim()&&a.titleAppro
 // This function intentionally ignores every client-supplied published snapshot.
 // Only persisted EN from the previous revision can survive a Korean-only update.
 export function publication(a,previous,mode){
- a={...a,blocks:a.blocks.filter(b=>b.type!=='text'||typeof b.ko!=='string'||b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim()).filter(b=>b.type!=='media'||!Array.isArray(b.items)||b.items.length)};
+ a={...a,blocks:a.blocks.map(b=>b.type==='text'?{...b,style:styles.includes(b.style)?b.style:'paragraph'}:b).filter(b=>b.type!=='text'||typeof b.ko!=='string'||b.ko.replace(/[\u200B-\u200D\uFEFF]/g,'').trim()).filter(b=>b.type!=='media'||!Array.isArray(b.items)||b.items.length)};
  validateArticle(a);
  if(!['both','ko'].includes(mode))fail('발행 대상 오류');
  if(previous&&(previous.id!==a.id||previous.slug!==a.slug))fail('기존 글의 ID/주소는 변경할 수 없습니다.');
