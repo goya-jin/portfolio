@@ -67,6 +67,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  const resolveMedia=sandboxMode?src=>localMedia.find(x=>x.src===src)?.url||'':rawMedia;
  async function refreshMedia(){if(sandboxMode)setLocalMedia(await sandboxMedia());}
  const [doc,setDoc]=useState(null),[articles,setArticles]=useState([]),[localDrafts,setLocalDrafts]=useState([]),[writable,setWritable]=useState(false),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[choice,setChoice]=useState(''),[view,setView]=useState('ko'),[preview,setPreview]=useState(false),[previewMode,setPreviewMode]=useState('both'),[catalog,setCatalog]=useState([]),[mediaSearch,setMediaSearch]=useState(''),[catalogFor,setCatalogFor]=useState(null);
+ const [legacyPosts,setLegacyPosts]=useState([]),[legacyChoice,setLegacyChoice]=useState('');
  const current=useRef(null),lock=useRef(false),scrollRef=useRef(null),scrollPositions=useRef({});
  const [profile,setProfile]=useState({style:DEFAULT_TRANSLATION_STYLE,examples:''}),[previewSecret,setPreviewSecret]=useState(''),[translating,setTranslating]=useState(false);
  const [selectedId,setSelectedId]=useState(null),[settingsFor,setSettingsFor]=useState(null),[focusId,setFocusId]=useState(null);
@@ -74,7 +75,12 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  function adopt(next){if(current.current?.article.id!==next.article.id){scrollPositions.current={};if(scrollRef.current)scrollRef.current.scrollTop=0;}next={...next,article:normalizeDraftStyles(next.article)};setUploadStatus({});current.current=next;setDoc(next);setChoice(next.article.id);setSelectedId(null);setSettingsFor(null);setFocusId(null);}
  function refreshDrafts(){try{setLocalDrafts(Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&k!==prefix+'translation-profile').map(k=>JSON.parse(localStorage.getItem(k)).article).filter(Boolean).map(x=>({id:x.id,title:x.title||"제목 없는 초안"})));}catch{}}
  function persist(next=current.current){if(!next)return true;try{localStorage.setItem(draftKey(next.article.id),JSON.stringify(next));localStorage.setItem(activeKey,next.article.id);refreshDrafts();return true}catch{setMessage('브라우저 초안 공간이 부족합니다. JSON 백업을 내려받아 주세요.');return false;}}
- async function list(){try{const d=await request('/api/articles');setArticles(d.articles);setWritable(d.writable);}catch(e){setMessage(e.message);}}
+ async function list(){try{const d=await request('/api/articles');setArticles(d.articles);setWritable(d.writable);if(!sandboxMode){const old=await json('/api/posts');setLegacyPosts(old.posts.filter(p=>!p.draft));}}catch(e){setMessage(e.message);}}
+ async function openLegacy(){if(!legacyChoice||busy||translating||!persist())return;setBusy(true);try{
+  const imported=await json('/api/articles?legacy='+encodeURIComponent(legacyChoice));
+  const local=localStorage.getItem(draftKey(imported.article.id));adopt(local?JSON.parse(local):imported);changeView('en');
+  setMessage('기존 글을 번역용 초안으로 열었습니다. 한국어 원본과 공개 URL은 그대로 유지됩니다. 명시적으로 발행할 때만 반영합니다.');
+ }catch(e){setMessage(e.message)}finally{setBusy(false)}}
  useEffect(()=>{try{const raw=localStorage.getItem(prefix+'translation-profile');if(raw){const p=JSON.parse(raw);setProfile({style:p.style||DEFAULT_TRANSLATION_STYLE,examples:p.examples||''})}}catch{}},[]);
  function saveProfile(p){setProfile(p);try{localStorage.setItem(prefix+'translation-profile',JSON.stringify(p))}catch{setMessage('번역 스타일을 저장하지 못했습니다.')}}
  useEffect(()=>{try{const id=localStorage.getItem(activeKey),stored=id&&localStorage.getItem(draftKey(id));if(stored)adopt(JSON.parse(stored));else adopt(fresh());}catch{adopt(fresh());setMessage('이전 초안을 자동으로 복원하지 못했습니다.');}list();refreshDrafts();refreshMedia().catch(e=>setMessage(e.message))},[]);
@@ -231,6 +237,8 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  const typography=resolvedTypography(a.typography);
  return <TypographyContext.Provider value={typography}><section className="article-cms" style={typeVars(typography)}>
   <div className="article-controls article-top"><select aria-label="신규 CMS 게시글" value={choice} onChange={e=>setChoice(e.target.value)} disabled={busy}><option value="">게시된 글 선택</option>{articles.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}{localDrafts.filter(x=>!articles.some(y=>y.id===x.id)).map(x=><option key={x.id} value={x.id}>초안: {x.title}</option>)}</select><button onClick={()=>open(choice)} disabled={busy||translating||!choice}>불러오기</button><button onClick={start} disabled={busy||translating}>새 글</button><button onClick={()=>{if(persist())setMessage('이 브라우저에 초안을 보관했습니다.')}}>초안 저장</button><button onClick={backup}>JSON 백업</button>{(doc.sha||articles.some(x=>x.id===a.id))&&<button disabled={busy||translating} onClick={latest}>최신 게시본</button>}</div>
+  {!sandboxMode&&<div className="article-controls"><select aria-label="이전 게시글 선택" value={legacyChoice} onChange={e=>setLegacyChoice(e.target.value)} disabled={busy}><option value="">기존 게시글을 한영 CMS로 가져오기</option>{legacyPosts.map(p=><option key={p.slug} value={p.slug}>{p.title}</option>)}</select><button type="button" onClick={openLegacy} disabled={!legacyChoice||busy||translating}>번역용 초안 열기</button></div>}
+  {a.legacy&&<p className="notice">기존 글 보존 모드: 한국어 원본 HTML, 날짜, URL을 유지합니다. 영어만 편집해 주세요. 복합 서식은 영어 편집 화면에서 단순화될 수 있습니다.</p>}
   {!writable&&<p className="notice">읽기 전용 환경입니다. 공개 저장소 발행 및 업로드는 차단됩니다.</p>}
 
   <details className="article-meta"><summary>게시글 정보 · {a.date}</summary><div className="article-controls"><label>날짜 <input type="date" value={a.date} onChange={e=>field('date',e.target.value)} disabled={busy}/></label><small>{sandboxMode?'테스트 주소 예시 (실제로 발행하지 않음)':'고정 주소'}: /writing/{a.slug}/index.html</small></div></details>

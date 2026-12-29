@@ -4,7 +4,7 @@ import {WRITING_PUBLIC_CSS} from './writing-public-css.mjs';
 // Layout and font rules mirror public Writing; no analytics or navigation links in the sandbox.
 export function articlePreviewHTML(article,{mode='both',resolveMedia,sandboxMode=false}={}){
  const published=article.publishedEnglish;
- const ko=renderBlocks(article.blocks,article.translations,'ko',{preview:true,resolveMedia,typography:article.typography});
+ const ko=article.legacy?article.legacy.body.replaceAll('../../assets/','https://raw.githubusercontent.com/goya-jin/portfolio/main/assets/'):renderBlocks(article.blocks,article.translations,'ko',{preview:true,resolveMedia,typography:article.typography});
  const en=renderBlocks(article.blocks,article.translations,'en',{preview:true,resolveMedia,typography:article.typography});
  const old=published?renderBlocks(published.blocks,published.translations,'en',{preview:true,resolveMedia,typography:published.typography}):'';
  const english=mode==='old'?old:en,engActive=mode==='en'||mode==='old';
