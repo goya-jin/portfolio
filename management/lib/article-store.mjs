@@ -34,6 +34,13 @@ export async function listArticles(api,s){
  })));
  return results.sort((a,b)=>b.date.localeCompare(a.date)||a.slug.localeCompare(b.slug));
 }
+export async function loadLegacyDraft(api,s,slug){
+ if(!SLUG.test(slug))throw err('글 주소 오류');
+ const post=file(s.tree,postPath(slug));if(!post)throw err('기존 글을 찾을 수 없습니다.',404);
+ const {importLegacyArticle}=await import('./article-legacy.mjs');
+ const article=importLegacyArticle(decode(await api('/git/blobs/'+post.sha)),slug,post.sha);
+ return {article,sha:null,postSha:post.sha};
+}
 export async function publishArticle(api,input,branch='main'){
  const a=input?.article;
  if(!a||!ID.test(a.id)||!SLUG.test(a.slug))throw err('Article ID 또는 주소 오류');
@@ -45,8 +52,18 @@ export async function publishArticle(api,input,branch='main'){
   // Refuse an out-of-band edit of the projected HTML even if a caller refreshes its SHA.
   const actual=decode(await api('/git/blobs/'+loaded.postSha));
   if(actual!==projectPost(previous))throw err('발행본이 외부에서 변경되었습니다. 원본을 확인해 주세요.',409);
+ }else if(post&&!input.sha&&input.postSha===post.sha){
+  const imported=await loadLegacyDraft(api,s,a.slug);
+  if(imported.article.id!==a.id)throw err('기존 글의 전환 ID가 변경되었습니다.',409);
+  previous=imported.article;
  }else if(input.sha||input.postSha||post)throw err('이미 사용 중인 글 주소입니다.',409);
- const published=publication(a,previous,input.mode);
+ const {legacy:_untrustedLegacy,...candidate}=a;
+ const published=publication(candidate,previous,input.mode);
+ if(previous?.legacy){
+  const {legacyFingerprint}=await import('./article-legacy.mjs');
+  if(legacyFingerprint(published)!==previous.legacy.baseline)throw err('기존 한국어 글을 보존하려면 원문, 날짜, 서식을 변경하지 않고 영어만 편집해 주세요.',409);
+  published.legacy=previous.legacy;
+ }
  for(const b of published.blocks.filter(b=>b.type==='media'))for(const i of b.items)for(const src of [i.src,i.poster].filter(Boolean)){
   if(src.startsWith('assets/')&&!file(s.tree,src))throw err('저장소에서 미디어를 찾을 수 없습니다: '+src);
  }

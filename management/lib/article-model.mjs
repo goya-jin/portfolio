@@ -143,6 +143,12 @@ export function renderBlocks(blocks,translations,lang,{preview=false,resolveMedi
 }
 export function projectPost(a){
  const en=a.publishedEnglish;
+ if(a.legacy){
+  const {meta,body}=a.legacy;
+  const next={...meta,articleId:a.id};
+  if(en){next.title=!en.title||a.title.includes(en.title)?a.title:a.title+' | '+en.title;next.splitView=true;next.firstGroupEnabled=true;next.secondGroup={enabled:true,body:renderBlocks(en.blocks,en.translations,'en',{typography:en.typography}),css:'',format:'html',canvas:true};}
+  return JSON.stringify(next)+'\n---\n'+body;
+ }
  if(!en){const meta={articleId:a.id,title:a.title,date:a.date,draft:false,format:'html',canvas:true,css:'',splitView:false,firstGroupEnabled:true};return JSON.stringify(meta)+'\n---\n'+renderBlocks(a.blocks,a.translations,'ko',{typography:a.typography})+'\n';}
  const koBody=renderBlocks(a.blocks,a.translations,'ko',{typography:a.typography}),enBody=renderBlocks(en.blocks,en.translations,'en',{typography:en.typography});
  const meta={articleId:a.id,title:a.title+' | '+en.title,date:a.date,draft:false,format:'html',canvas:true,css:'',splitView:true,firstGroupEnabled:true,secondGroup:{enabled:true,body:enBody,css:'',format:'html',canvas:true}};

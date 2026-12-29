@@ -1,11 +1,11 @@
 import {requireOwner} from '../../../lib/owner';
 import {github} from '../../../lib/github';
-import {articleWritesAllowed,snapshot,listArticles,loadArticle,publishArticle} from '../../../lib/article-store.mjs';
+import {articleWritesAllowed,snapshot,listArticles,loadArticle,loadLegacyDraft,publishArticle} from '../../../lib/article-store.mjs';
 const noStore={'Cache-Control':'no-store'};
 export async function GET(request){
  const owner=await requireOwner(request);if(owner.error)return owner.error;
- try{const api=(...args)=>github(owner.token,...args),s=await snapshot(api),id=new URL(request.url).searchParams.get('id');
- return Response.json(id?await loadArticle(api,s,id):{articles:await listArticles(api,s),writable:articleWritesAllowed()},{headers:noStore});
+ try{const api=(...args)=>github(owner.token,...args),s=await snapshot(api),params=new URL(request.url).searchParams,id=params.get('id'),legacy=params.get('legacy');
+ return Response.json(legacy?await loadLegacyDraft(api,s,legacy):id?await loadArticle(api,s,id):{articles:await listArticles(api,s),writable:articleWritesAllowed()},{headers:noStore});
  }catch(e){return Response.json({error:e.message},{status:e.status||400,headers:noStore});}
 }
 export async function POST(request){
