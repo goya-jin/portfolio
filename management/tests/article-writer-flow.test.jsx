@@ -195,7 +195,7 @@ test('new video gets a first-frame poster, and a custom image replaces only its 
  fireEvent.click(screen.getByRole('button',{name:'첫 프레임으로 지정'}));
  await waitFor(()=>assert.equal(getItem().poster,posterSrc));
  assert.equal(getItem().src,videoSrc);
- assert.match(captureInput,/raw\.githubusercontent\.com/);
+ assert.match(captureInput,/^\/api\/articles\/media\?video=/);
 });
 test('video remains attached when first-frame capture fails',async()=>{
  const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='영상';
@@ -234,4 +234,28 @@ test('an existing photo can be selected as a video poster without reupload; fail
  fireEvent.click(screen.getByRole('button',{name:'첫 프레임으로 지정'}));
  await waitFor(()=>assert.match(screen.container.querySelector('.article-upload-status.error').textContent,/기존 영상·포스터는 유지/));
  assert.equal(item().poster,'assets/library.jpg');assert.equal(item().src,'assets/video.mov');assert.equal(uploads,0);
+});
+
+test('body is a dedicated scrolling region with stable independent language view positions and inline media insertion',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='긴 글';a.blocks[0].ko='첫 문단';
+ for(let i=0;i<15;i++){const b=newBlock(randomUUID());b.ko='문단 '+i;a.blocks.push(b)}
+ const key='goya-writing-article-v1:'+a.id;
+ localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ globalThis.fetch=async()=>({ok:true,json:async()=>({articles:[],writable:true})});
+ const screen=render(<ArticleWriter/>);const pane=await screen.findByRole('region',{name:'글 본문 편집 영역'});
+ await waitFor(()=>assert.ok(pane.querySelector('.document-toolbar')));
+ assert.ok(!pane.contains(screen.getByRole('button',{name:'초안 저장'})));
+ assert.ok(!pane.contains(screen.container.querySelector('.article-status-bar')));
+ pane.scrollTop=180;
+ fireEvent.click(screen.getByRole('button',{name:'한영 검토'}));
+ assert.equal(pane.scrollTop,0);
+ pane.scrollTop=90;
+ fireEvent.click(screen.getByRole('button',{name:'English'}));
+ assert.equal(pane.scrollTop,0);
+ fireEvent.click(screen.getByRole('button',{name:'한국어 작성'}));
+ assert.equal(pane.scrollTop,180);
+ fireEvent.click(screen.getByRole('button',{name:'한영 검토'}));
+ assert.equal(pane.scrollTop,90);
+ fireEvent.click(screen.getByRole('button',{name:'블록 2 뒤에 미디어 추가'}));
+ await waitFor(()=>{const blocks=JSON.parse(localStorage.getItem(key)).article.blocks;assert.equal(blocks[2].type,'media');assert.equal(blocks[3].id,a.blocks[2].id)});
 });

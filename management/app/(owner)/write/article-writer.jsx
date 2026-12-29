@@ -8,7 +8,7 @@ import ArticleDocumentEditor from './article-document-editor';
 import ArticleImage from './article-image';
 import VideoPosterSettings from './video-poster-settings';
 import {captureVideoPoster} from '../../../lib/article-video-poster.mjs';
-import {photoFallback} from '../../../lib/article-photo-source.mjs';
+import {photoFallback,videoFallback} from '../../../lib/article-photo-source.mjs';
 import {isImageFile,prepareArticleImage,selectArticleMedia} from '../../../lib/article-image-upload.mjs';
 import {publicationDraft} from '../../../lib/article-document.mjs';
 import {DEFAULT_TRANSLATION_STYLE,targetsForArticle,translationInput,applySuggestion,validateTranslationInput,checkTranslationOutput} from '../../../lib/article-translation.mjs';
@@ -67,11 +67,11 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  const resolveMedia=sandboxMode?src=>localMedia.find(x=>x.src===src)?.url||'':rawMedia;
  async function refreshMedia(){if(sandboxMode)setLocalMedia(await sandboxMedia());}
  const [doc,setDoc]=useState(null),[articles,setArticles]=useState([]),[localDrafts,setLocalDrafts]=useState([]),[writable,setWritable]=useState(false),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[choice,setChoice]=useState(''),[view,setView]=useState('ko'),[preview,setPreview]=useState(false),[previewMode,setPreviewMode]=useState('both'),[catalog,setCatalog]=useState([]),[mediaSearch,setMediaSearch]=useState(''),[catalogFor,setCatalogFor]=useState(null);
- const current=useRef(null),lock=useRef(false);
+ const current=useRef(null),lock=useRef(false),scrollRef=useRef(null),scrollPositions=useRef({});
  const [profile,setProfile]=useState({style:DEFAULT_TRANSLATION_STYLE,examples:''}),[previewSecret,setPreviewSecret]=useState(''),[translating,setTranslating]=useState(false);
  const [selectedId,setSelectedId]=useState(null),[settingsFor,setSettingsFor]=useState(null),[focusId,setFocusId]=useState(null);
  function change(fn){if(!current.current)return;const next=fn(current.current);current.current=next;setDoc(next);}
- function adopt(next){next={...next,article:normalizeDraftStyles(next.article)};setUploadStatus({});current.current=next;setDoc(next);setChoice(next.article.id);setSelectedId(null);setSettingsFor(null);setFocusId(null);}
+ function adopt(next){if(current.current?.article.id!==next.article.id){scrollPositions.current={};if(scrollRef.current)scrollRef.current.scrollTop=0;}next={...next,article:normalizeDraftStyles(next.article)};setUploadStatus({});current.current=next;setDoc(next);setChoice(next.article.id);setSelectedId(null);setSettingsFor(null);setFocusId(null);}
  function refreshDrafts(){try{setLocalDrafts(Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&k!==prefix+'translation-profile').map(k=>JSON.parse(localStorage.getItem(k)).article).filter(Boolean).map(x=>({id:x.id,title:x.title||"제목 없는 초안"})));}catch{}}
  function persist(next=current.current){if(!next)return true;try{localStorage.setItem(draftKey(next.article.id),JSON.stringify(next));localStorage.setItem(activeKey,next.article.id);refreshDrafts();return true}catch{setMessage('브라우저 초안 공간이 부족합니다. JSON 백업을 내려받아 주세요.');return false;}}
  async function list(){try{const d=await request('/api/articles');setArticles(d.articles);setWritable(d.writable);}catch(e){setMessage(e.message);}}
@@ -81,6 +81,8 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  useEffect(()=>{if(doc)persist(doc)},[doc]);
  useEffect(()=>{const handler=()=>persist();window.addEventListener('beforeunload',handler);return()=>window.removeEventListener('beforeunload',handler)},[]);
  const a=doc?.article;
+ function changeView(next){if(scrollRef.current)scrollPositions.current[view]=scrollRef.current.scrollTop;setView(next);setFocusId(null);setSettingsFor(null);}
+ useLayoutEffect(()=>{if(scrollRef.current)scrollRef.current.scrollTop=scrollPositions.current[view]||0},[view]);
  function edit(fn){change(d=>({...d,article:fn(d.article)}));}
  function field(key,value){edit(x=>({...x,[key]:value}));}
  function block(id,fn){edit(x=>({...x,blocks:x.blocks.map(b=>b.id===id?fn(b):b)}));}
@@ -88,7 +90,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  function updateTranslation(b,patch){translation(b,t=>({...t,...patch,approvedSource:null}));}
  function approve(b){try{const t=approveBlock(b,a.translations[b.id]);translation(b,()=>t);setMessage('문단 번역을 승인했습니다.');}catch(e){setMessage(e.message)}}
  function approveAll(){edit(x=>{const translations={...x.translations};for(const b of publicationDraft(x).blocks){try{translations[b.id]=approveBlock(b,translations[b.id])}catch{}}return {...x,translations,titleApproval:x.titleEn.trim()&&x.title.trim()?titleKey(x):x.titleApproval}});setMessage('입력된 영어 번역을 일괄 승인했습니다. 미작성 번역은 그대로 유지됩니다.');}
- function add(type,after){const b=newBlock(uid(),type);edit(x=>{const blocks=x.blocks.slice(),at=after?blocks.findIndex(b=>b.id===after)+1:blocks.length;blocks.splice(at,0,b);return {...x,blocks};});setSelectedId(b.id);if(type==='media'){setSettingsFor(b.id);setFocusId(null)}else{setSettingsFor(null);setFocusId(b.id)}}
+ function add(type,after){const b=newBlock(uid(),type);edit(x=>{const blocks=x.blocks.slice(),at=after?blocks.findIndex(b=>b.id===after)+1:blocks.length;blocks.splice(at,0,b);return {...x,blocks};});setSelectedId(b.id);if(type==='media'){setSettingsFor(b.id);setFocusId(null);requestAnimationFrame(()=>{const pane=scrollRef.current,node=pane?.querySelector('[data-block-id="'+b.id+'"]');if(!node)return;const r=node.getBoundingClientRect(),p=pane.getBoundingClientRect();if(r.top<p.top||r.top>p.bottom-70)pane.scrollTop+=r.top-p.top-16;})}else{setSettingsFor(null);setFocusId(b.id)}}
  function remove(b){if(!confirm('이 블록을 삭제할까요? 기존 공개 영어는 발행 승인 전까지 유지되며 미디어 파일은 삭제하지 않습니다.'))return;edit(x=>({...x,blocks:x.blocks.filter(i=>i.id!==b.id)}))}
  function appendMedia(id,src){
   const clean=normalizeMedia(src),target=current.current?.article.blocks.find(b=>b.id===id&&b.type==='media');
@@ -120,8 +122,14 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
   const item=current.current?.article.blocks.find(b=>b.type==='media'&&b.id===id)?.items.find(i=>i.id===itemId);
   if(!item||mediaKind(item.src)!=='video')return;
   lock.current=true;setBusy(true);reportUpload(id,'pending','영상 첫 프레임을 추출하는 중…');
-  try{await saveFirstFrame(id,itemId,source||resolveMedia(item.src));reportUpload(id,'success','영상 첫 프레임을 썸네일로 지정했습니다.')}
-  catch(e){reportUpload(id,'error','첫 프레임 자동 추출에 실패했습니다. 기존 영상·포스터는 유지됩니다. 포스터 이미지를 직접 선택할 수 있습니다.')}
+  try{
+   let input=source||resolveMedia(item.src);
+   // Read only the immutable, bounded GitHub video through the authenticated same-origin route.
+   // The original video URL and previously saved poster never change on failure.
+   if(!source&&!sandboxMode)input=videoFallback(item.src)||input;
+   await saveFirstFrame(id,itemId,input);reportUpload(id,'success','영상 첫 프레임을 썸네일로 지정했습니다.')
+  }
+  catch(e){reportUpload(id,'error','첫 프레임 자동 추출에 실패했습니다. 기존 영상·포스터는 유지됩니다. '+(e?.message||'')+' 원본 영상 또는 포스터 이미지를 직접 선택할 수 있습니다.')}
   finally{lock.current=false;setBusy(false)}
  }
  function appendExisting(id,src){
@@ -198,7 +206,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
    else result=await json('/api/articles/translate',{method:'POST',headers:{'Content-Type':'application/json',...(sandboxMode?{'x-writing-preview-secret':previewSecret}:{})},body:JSON.stringify(payload)});
    const validated=checkTranslationOutput(result,targets),rows=Object.fromEntries(validated.map(r=>[r.id,{...targets.find(t=>t.id===r.id),text:r.text,simulation:simulate}]));
    change(d=>d.article.id===original.id?{...d,suggestions:{...d.suggestions,...rows}}:d);
-   setView('both');setMessage(simulate?'예시 초안 생성 (API 호출 없음). 실제 번역이 아닙니다.':result.model+' 번역 초안 '+validated.length+'개 생성 · 기존 영어는 그대로입니다.'+(result.usage?' · 토큰 '+(result.usage.input+result.usage.output):''));
+   changeView('both');setMessage(simulate?'예시 초안 생성 (API 호출 없음). 실제 번역이 아닙니다.':result.model+' 번역 초안 '+validated.length+'개 생성 · 기존 영어는 그대로입니다.'+(result.usage?' · 토큰 '+(result.usage.input+result.usage.output):''));
   }catch(e){setMessage(e.message+' (기존 번역 유지)')}finally{setTranslating(false)}
  }
  function acceptSuggestion(id){
@@ -224,10 +232,10 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
  return <TypographyContext.Provider value={typography}><section className="article-cms" style={typeVars(typography)}>
   <div className="article-controls article-top"><select aria-label="신규 CMS 게시글" value={choice} onChange={e=>setChoice(e.target.value)} disabled={busy}><option value="">게시된 글 선택</option>{articles.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}{localDrafts.filter(x=>!articles.some(y=>y.id===x.id)).map(x=><option key={x.id} value={x.id}>초안: {x.title}</option>)}</select><button onClick={()=>open(choice)} disabled={busy||translating||!choice}>불러오기</button><button onClick={start} disabled={busy||translating}>새 글</button><button onClick={()=>{if(persist())setMessage('이 브라우저에 초안을 보관했습니다.')}}>초안 저장</button><button onClick={backup}>JSON 백업</button>{(doc.sha||articles.some(x=>x.id===a.id))&&<button disabled={busy||translating} onClick={latest}>최신 게시본</button>}</div>
   {!writable&&<p className="notice">읽기 전용 환경입니다. 공개 저장소 발행 및 업로드는 차단됩니다.</p>}
-  {message&&<p role="status" className="article-message">{message}</p>}
+
   <details className="article-meta"><summary>게시글 정보 · {a.date}</summary><div className="article-controls"><label>날짜 <input type="date" value={a.date} onChange={e=>field('date',e.target.value)} disabled={busy}/></label><small>{sandboxMode?'테스트 주소 예시 (실제로 발행하지 않음)':'고정 주소'}: /writing/{a.slug}/index.html</small></div></details>
   <div className="article-sticky">
-   <div className="article-controls article-view">{[['ko','한국어 작성'],['both','한영 검토'],['en','English']].map(([v,l])=><button key={v} aria-pressed={view===v} onClick={()=>{setView(v);setFocusId(null);setSettingsFor(null)}}>{l}</button>)}<button aria-pressed={preview} onClick={()=>setPreview(!preview)}>미리보기</button></div>
+   <div className="article-controls article-view">{[['ko','한국어 작성'],['both','한영 검토'],['en','English']].map(([v,l])=><button key={v} aria-pressed={view===v} onClick={()=>changeView(v)}>{l}</button>)}<button aria-pressed={preview} onClick={()=>setPreview(!preview)}>미리보기</button></div>
    <div className="article-controls article-typography-tools"><TypeControls value={typography} onChange={v=>field('typography',v)}/><button type="button" onClick={()=>field('typography',{...BASE_TYPOGRAPHY})}>기존 기본값</button></div>
    <div className="article-controls"><button type="button" disabled={busy||translating} onClick={()=>translate('pending')}>{translating?'번역 중…':'GPT 번역 · 신규/변경'}</button>{Object.keys(doc.suggestions||{}).length>0&&<button type="button" onClick={acceptMissing}>빈 번역칸에 초안 적용</button>}<details className="translation-profile"><summary>번역 설정</summary><div className="translation-profile-body"><label>나의 번역 지침<textarea value={profile.style} maxLength={4000} onChange={e=>saveProfile({...profile,style:e.target.value})}/></label><label>문체 참고 (한국어–영어 예시)<textarea value={profile.examples} maxLength={12000} placeholder="KOR: … / ENG: …" onChange={e=>saveProfile({...profile,examples:e.target.value})}/></label>{sandboxMode&&<><label>Preview 번역 비밀값<input type="password" value={previewSecret} autoComplete="off" onChange={e=>setPreviewSecret(e.target.value)} placeholder="Vercel에 등록한 테스트 비밀값"/></label><small>비밀값은 이 화면에만 보관하며 API 키는 입력하지 않습니다.</small><button type="button" disabled={busy||translating} onClick={()=>translate('pending',null,true)}>API 없이 예시 초안 테스트</button></>}</div></details></div>
    {view!=='ko'&&<div className="article-controls article-context" aria-label="선택한 블록 도구">
@@ -237,7 +245,9 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
     {view!=='ko'&&active&&<><span className={'article-status '+activeStatus}>{statuses[activeStatus]}</span><button disabled={busy||activeStatus==='approved'} onClick={()=>approve(active)}>영어 승인</button></>}
     {active&&<button type="button" disabled={busy||translating} onClick={()=>translate('selected',active.id)}>선택 문단 GPT 번역</button>}{active&&approvedBlockForExample(active,a.translations[active.id])&&<button type="button" onClick={()=>remember(active)}>문체 예시로 저장</button>}
    </div>}
+   <div className="article-status-bar" role="status" aria-live="polite">{message||'편집할 문단을 선택하거나 본문에서 사진·영상을 추가하세요.'}</div>
   </div>
+  <div className="article-editor-scroll" ref={scrollRef} tabIndex={0} role="region" aria-label="글 본문 편집 영역">
   <fieldset disabled={busy||translating} className={'article-fields article-document '+(view==='both'?'parallel':'focused')}>
    <div className={'article-pair article-title-row '+(view==='both'?'':'single')}>
     {view!=='en'&&<div><span className="article-language">KOR · Master</span><FlowText label="한국어 제목" placeholder="제목" kind="title" value={a.title} onChange={v=>field('title',v.slice(0,200))}/></div>}
@@ -248,7 +258,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
     const old=a.publishedEnglish?.translations?.[b.id],oldSource=a.publishedEnglish?.blocks?.find(x=>x.id===b.id);
     const settings=settingsFor===b.id||(b.type==='media'&&(!b.items.length&&view!=='en'||b.items.some(i=>doc.suggestions?.['alt:'+b.id+':'+i.id])));
     const select=()=>selectBlock(b.id);
-    return <section className={'article-block article-flow-block '+(selected?'selected ':'')+(b.type==='media'?'is-media':'is-text')} key={b.id} onFocusCapture={select} onClick={select} style={{marginBottom:b.spaceAfter+'em',fontSize:b.type==='text'?textType(b,typography).fontSize:typography.fontSize}}>
+    return <section className={'article-block article-flow-block '+(selected?'selected ':'')+(b.type==='media'?'is-media':'is-text')} key={b.id} data-block-id={b.id} onFocusCapture={select} onClick={select} style={{marginBottom:b.spaceAfter+'em',fontSize:b.type==='text'?textType(b,typography).fontSize:typography.fontSize}}>
      {b.type==='media'&&uploadStatus[b.id]&&<p className={'article-upload-status '+uploadStatus[b.id].state} role="status">{uploadStatus[b.id].message}</p>}
      {b.type==='text'?<div className={'article-pair '+(view==='both'?'':'single')}>
       {view!=='en'&&<FlowText label={'한국어 원본 문단 '+(index+1)} placeholder="문단을 작성하세요…" value={b.ko} kind={b.style} blockType={b} onChange={v=>block(b.id,x=>({...x,ko:v}))} onKeyDown={e=>shortcut(e,b)} focus={focusId===b.id}/>}
@@ -268,7 +278,7 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
       {b.type==='media'&&<>
        {b.items.map((i,j)=><div className="article-item-settings" key={i.id}>
         <div className="article-controls"><strong>미디어 {j+1}</strong>{view!=='en'&&<><button type="button" disabled={!j} onClick={()=>block(b.id,x=>({...x,items:moveBlock(x.items,i.id,-1)}))}>↑</button><button type="button" disabled={j===b.items.length-1} onClick={()=>block(b.id,x=>({...x,items:moveBlock(x.items,i.id,1)}))}>↓</button><button type="button" onClick={()=>{const src=normalizeMedia(prompt('교체할 미디어 URL',i.src));if(src&&(!sandboxMode||localMedia.some(x=>x.src===src)))itemField(b,i,{src});}}>URL 교체</button><button type="button" onClick={()=>block(b.id,x=>({...x,items:x.items.filter(y=>y.id!==i.id)}))}>참조 제거</button></>}</div>
-        {view!=='en'&&mediaKind(i.src)==='video'&&<VideoPosterSettings item={i} disabled={!writable||busy} generate={()=>generatePoster(b.id,i.id)} upload={f=>upload(b.id,f,i.id)} choose={src=>chooseVideoPoster(b.id,i.id,src)} catalog={async()=> (await request('/api/articles/media')).items} resolveMedia={resolveMedia} sandboxMode={sandboxMode}/>}
+        {view!=='en'&&mediaKind(i.src)==='video'&&<VideoPosterSettings item={i} disabled={!writable||busy} generate={source=>generatePoster(b.id,i.id,source)} upload={f=>upload(b.id,f,i.id)} choose={src=>chooseVideoPoster(b.id,i.id,src)} catalog={async()=> (await request('/api/articles/media')).items} resolveMedia={resolveMedia} sandboxMode={sandboxMode}/>}
         {view!=='en'&&<div className="article-pair"><label>주석 또는 출처<input value={i.sourceName||''} placeholder="예: Google Research" onChange={e=>itemField(b,i,{sourceName:e.target.value})}/></label><label>출처 링크 (선택)<input type="url" value={i.sourceUrl||''} placeholder="https://…" onChange={e=>itemField(b,i,{sourceUrl:e.target.value})}/>{i.sourceUrl&&!safeSourceLink(i.sourceUrl)&&<small>http:// 또는 https:// 주소를 입력하세요.</small>}</label></div>}
         <div className={'article-pair '+(view==='both'?'':'single')}>{view!=='en'&&<label>한국어 대체 텍스트<input value={i.alt} onChange={e=>itemField(b,i,{alt:e.target.value})}/></label>}{view!=='ko'&&<label>English alt<input value={t.alts?.[i.id]||''} onChange={e=>updateTranslation(b,{alts:{...t.alts,[i.id]:e.target.value}})}/>{renderSuggestion('alt:'+b.id+':'+i.id)}</label>}</div>
        </div>)}
@@ -279,10 +289,12 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
       {view!=='en'&&<div className="article-controls"><label>정렬 <select value={b.align} onChange={e=>block(b.id,x=>({...x,align:e.target.value}))}><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label>아래 여백 em <input type="number" step=".1" min={0} max={5} value={b.spaceAfter} onChange={e=>block(b.id,x=>({...x,spaceAfter:Number(e.target.value)}))}/></label></div>}
      </div>}
      {view!=='ko'&&selected&&old&&status!=='approved'&&<details className="article-compare"><summary>마지막 승인 번역 비교</summary><div className="article-pair"><div><small>이전 한국어</small><pre>{b.type==='text'?oldSource?.ko:oldSource?.koCaption}</pre></div><div><small>이전 영어</small><pre>{b.type==='text'?old.text:old.caption}</pre></div></div></details>}
+     {view==='both'&&<div className="article-inline-insert"><button type="button" onClick={e=>{e.stopPropagation();add('media',b.id)}} aria-label={'블록 '+(index+1)+' 뒤에 미디어 추가'}>＋ 사진·영상</button></div>}
     </section>
    })}
    {view==='both'&&<div className="article-controls article-document-end"><button onClick={()=>add('text')}>+ 문단</button><button onClick={()=>add('media')}>+ 미디어</button></div>}
   </fieldset>
+  </div>
   {preview&&<Preview article={a} mode={previewMode} setMode={setPreviewMode} resolveMedia={resolveMedia} sandboxMode={sandboxMode}/>}
   <div className="article-controls article-publish"><span>{validDraft.blocks.filter(b=>approvalStatus(b,a.translations[b.id])==='approved').length}/{validDraft.blocks.length} 블록 승인</span><button className="primary" disabled={busy||translating||!writable} onClick={()=>publish('both')}>{sandboxMode?'한영 테스트 발행':'한영 발행'}</button><button disabled={busy||translating||!writable} onClick={()=>publish('ko')}>{sandboxMode?'한국어만 테스트 발행':'한국어만 발행'}</button><button disabled={busy||translating} onClick={approveAll}>전체 영어 승인</button></div>
   {doc.sha&&!sandboxMode&&<a href={'https://goya-jin.github.io/portfolio/writing/'+a.slug+'/index.html'} target="_blank" rel="noreferrer">공개 글 보기 ↗</a>}

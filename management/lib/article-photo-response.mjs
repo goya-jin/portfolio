@@ -1,10 +1,10 @@
 import {createHash} from 'node:crypto';
 import {REPO} from './policy.mjs';
 import {MAX_GIT_MEDIA} from './article-model.mjs';
-import {sharedPhotoInfo} from './article-photo-source.mjs';
+import {sharedPhotoInfo,sharedVideoInfo} from './article-photo-source.mjs';
 const failure=(status)=>Response.json({error:'사진 원본을 불러오지 못했습니다.'},{status,headers:{'Cache-Control':'no-store'}});
-export async function articlePhotoResponse(src,token,fetcher=fetch){
- const info=sharedPhotoInfo(src);if(!info)return failure(400);
+async function mediaResponse(src,token,info,fetcher){
+ if(!info)return failure(400);
  try{
   const r=await fetcher('https://api.github.com/repos/'+REPO+'/contents/'+src+'?ref=main',{
    headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},
@@ -19,3 +19,6 @@ export async function articlePhotoResponse(src,token,fetcher=fetch){
   return new Response(bytes,{headers:{'Content-Type':info.type,'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=86400, immutable','Content-Length':String(size)}});
  }catch{return failure(502)}
 }
+
+export function articlePhotoResponse(src,token,fetcher=fetch){return mediaResponse(src,token,sharedPhotoInfo(src),fetcher)}
+export function articleVideoResponse(src,token,fetcher=fetch){return mediaResponse(src,token,sharedVideoInfo(src),fetcher)}

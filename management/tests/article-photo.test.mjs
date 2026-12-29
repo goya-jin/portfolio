@@ -26,3 +26,22 @@ test('rejects invalid paths, wrong bytes and oversized responses',async()=>{
  assert.equal((await articlePhotoResponse(src,'token',async()=>new Response('not the photo'))).status,502);
  assert.equal((await articlePhotoResponse(src,'token',async()=>new Response(bytes,{headers:{'Content-Length':'4000000'}}))).status,413);
 });
+
+test('authenticated video delivery accepts only exact shared video paths and verifies contents',async()=>{
+ const {articleVideoResponse}=await import('../lib/article-photo-response.mjs');
+ const {videoFallback,sharedVideoInfo}=await import('../lib/article-photo-source.mjs');
+ const videoSrc='assets/writing/shared/'+digest+'.mov';
+ assert.equal(sharedVideoInfo(videoSrc).type,'video/quicktime');
+ assert.match(videoFallback(videoSrc),/^\/api\/articles\/media\?video=/);
+ assert.equal(videoFallback('https://example.com/'+videoSrc),'');
+ assert.equal(videoFallback(src),'');
+ const response=await articleVideoResponse(videoSrc,'test-token',async(url,opts)=>{
+  assert.equal(url,'https://api.github.com/repos/goya-jin/portfolio/contents/'+videoSrc+'?ref=main');
+  assert.equal(opts.redirect,'error');return new Response(bytes);
+ });
+ assert.equal(response.status,200);
+ assert.equal(response.headers.get('content-type'),'video/quicktime');
+ assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);
+ assert.equal((await articleVideoResponse(src,'test-token',()=>assert.fail())).status,400);
+ assert.equal((await articleVideoResponse(videoSrc,'test-token',async()=>new Response('invalid'))).status,502);
+});

@@ -30,3 +30,14 @@ test('both language renderings use one stored poster reference and do not change
   assert.match(html,/poster="\.\.\/\.\.\/assets\/writing\/shared\/poster\.jpg"/);
  }
 });
+
+test('shared GitHub video is decoded as local bytes from same-origin source',async()=>{
+ const video=new Video();let blob;
+ const path='/api/articles/media?video=assets%2Fwriting%2Fshared%2Fexample.mov';
+ const poster=await captureVideoPoster(path,{
+  fetchVideo:async(url,opts)=>{assert.equal(url,path);assert.equal(opts.credentials,'same-origin');return new Response('mov',{headers:{'Content-Type':'video/quicktime'}})},
+  createVideo:()=>video,makeURL:b=>{blob=b;return 'blob:local'},revokeURL:()=>{},
+  createCanvas:()=>({getContext:()=>({drawImage(){}}),toBlob(cb,type){cb(new Blob(['jpg'],{type}))}})
+ });
+ assert.equal(blob.type,'video/quicktime');assert.equal(video.crossOrigin,undefined);assert.equal(poster.type,'image/jpeg');
+});
