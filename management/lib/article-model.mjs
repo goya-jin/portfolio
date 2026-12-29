@@ -146,7 +146,7 @@ export function projectPost(a){
  if(a.legacy){
   const {meta,body}=a.legacy;
   const next={...meta,articleId:a.id};
-  if(en){next.title=!en.title||a.title.includes(en.title)?a.title:a.title+' | '+en.title;next.splitView=true;next.firstGroupEnabled=true;next.secondGroup={enabled:true,body:renderBlocks(en.blocks,en.translations,'en',{typography:en.typography}),css:'',format:'html',canvas:true};}
+  if(en){next.title=!en.title||a.title.includes(en.title)?a.title:a.title+' | '+en.title;next.splitView=true;next.firstGroupEnabled=true;next.secondGroup={enabled:true,body:renderBlocks(en.blocks,en.translations,'en',{typography:en.typography}),css:a.legacy.englishCss||'',format:'html',canvas:true};}
   return JSON.stringify(next)+'\n---\n'+body;
  }
  if(!en){const meta={articleId:a.id,title:a.title,date:a.date,draft:false,format:'html',canvas:true,css:'',splitView:false,firstGroupEnabled:true};return JSON.stringify(meta)+'\n---\n'+renderBlocks(a.blocks,a.translations,'ko',{typography:a.typography})+'\n';}
