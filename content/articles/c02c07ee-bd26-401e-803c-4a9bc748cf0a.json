@@ -1,0 +1,1086 @@
+{
+  "version": 1,
+  "id": "c02c07ee-bd26-401e-803c-4a9bc748cf0a",
+  "slug": "2026-09-06-cc2f386cd193",
+  "date": "2026-09-06",
+  "title": "초파리도 사랑 편지를 쓸 수 있을까? “Can a fruit fly write a love letter?”",
+  "blocks": [
+    {
+      "id": "559edfe0-c6e3-4d9a-897c-c41bfddd7b7f",
+      "type": "text",
+      "style": "heading",
+      "ko": "**<When I say that something has learned, experienced, or expressed something, what evidence would actually allow me to say that?>**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "b1f30663-1126-4594-8c05-6d4591a9b3e9",
+      "type": "text",
+      "style": "heading",
+      "ko": "**초파리 커넥툼으로부터 출발해, 어떤 존재가 경험하고, 학습하고, 표현했다고 말할 수 있는 조건은 무엇이며, 그 과정에서 창작자는 어디까지 개입할 수 있는가?까지 온 탐구과정을 기록해보게 되었다.**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "6d298655-df3e-4a45-8679-f1cb8317c548",
+      "type": "text",
+      "style": "heading",
+      "ko": "**2026. 09.03**\n[https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/)\n구글에서 초파리의 뇌 신경망 지도를 공개했다.\n처음 소식을 접했을 땐 커넥툼의 개념을 명확히 파악하지 못한 상태라, 초파리의 뇌가 디지털에서 복원된 것이라고 생각했다.\n커넥툼은 지하철 시스템으로 비유하면 지하철 노선도 같은 개념이고, 노선도가 있다고 해서 우리가 교통 시스템을 이해할 수는 없는 것 처럼, 신경망의 모습을 복원한 것에 가까웠다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "3ed687ac-9f4b-48fd-8a46-e6f1e657f2dd",
+      "type": "media",
+      "items": [
+        {
+          "id": "247ea94c-35df-419b-8958-1349200deb52",
+          "src": "assets/writing/uploads/2f21911b493c49f8af8f62114914a101.png",
+          "alt": "Figure1. Male Fly Connectum.",
+          "poster": "",
+          "sourceName": "Google Research",
+          "sourceUrl": "https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/"
+        }
+      ],
+      "koCaption": "Figure1. Male Fly Connectum.",
+      "align": "left",
+      "width": 50,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "9abb581e-b3d1-42ed-86ae-18e897095b58",
+      "type": "text",
+      "style": "heading",
+      "ko": "**2026. 09. 06**\n사람들은 이것을 가지고 재미있는 실험들을 하기 시작했다.\nBeatsaber, Doom, Minecraft를 Male fly CNS와 연결하여 시뮬레이션을 돌린다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "1ca200fa-bcda-47a2-8bd6-aee3ca342b48",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "1. **Beatsaber**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "cde8a7de-7fb4-4fb8-86ea-0ceaee1935d6",
+      "type": "text",
+      "style": "quote",
+      "ko": "the fly brain can play beat saber https://t.co/AqKMqD6gzP\n— lyra (@_lyraaaa_) [September 9, 2026](https://x.com/_lyraaaa_/status/2097527368919470162?ref_src=twsrc%5Etfw)",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "d8cb0049-f5f6-41fa-82ad-fb355ba22a84",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "2. **Doom**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "b3b68605-09a9-468f-84d2-2cc229eae5e4",
+      "type": "media",
+      "items": [
+        {
+          "id": "94fa3979-5752-4b9e-86b9-b2be9e98fa11",
+          "src": "assets/writing/uploads/eb0942c863a541589eac6f302af5c633.webp",
+          "alt": "Figure 2. Fruit fly playing DOOM",
+          "poster": "",
+          "sourceName": "CNET",
+          "sourceUrl": "https://www.cnet.com/science/simulated-fruit-fly-brain-plays-doom/"
+        }
+      ],
+      "koCaption": "Figure 2. Fruit fly playing DOOM",
+      "align": "left",
+      "width": 50,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "f6a49d3d-48d6-46f5-86eb-cce1a8f19f2a",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "3. **Minecraft**\n[https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT](https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT)",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "3ba26aa1-848c-4001-8055-3f7fd20b012c",
+      "type": "media",
+      "items": [
+        {
+          "id": "eb6b42f4-651e-4025-8c16-f5fb2e282212",
+          "src": "https://www.youtube.com/embed/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT",
+          "alt": "YouTube video player",
+          "poster": "",
+          "sourceName": "",
+          "sourceUrl": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "72db1fd7-20ea-48c4-8e9c-89e79457001d",
+      "type": "text",
+      "style": "heading",
+      "ko": "이에 더해 재미있는 행동들이 추가되기 시작했다.\n초파리는 일종의 ai와 관련된 밈이 되어 세상을 떠돌기 시작했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "dd224b3f-e954-4965-8bb9-4c18b65ba765",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "4. **Bitcoin Trading**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "63319a31-fcba-47f2-8427-b316426344c9",
+      "type": "text",
+      "style": "quote",
+      "ko": "I gave the fly brain $100 to trade bitcoin.\nDopamine neurons are stimulated when the fly makes profit. Neuron activity controls buy/sell decisions and makes trades on coinbase.\nWill the fly get rich? [https://t.co/XVWSFattGu](https://t.co/XVWSFattGu)\n— Alex Wormuth (@wormuth) [September 10, 2026](https://x.com/wormuth/status/2098012107652391357?ref_src=twsrc%5Etfw)",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "70115255-99d8-4848-8b3a-d5ed36905889",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "5. **Dancing YMCA**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "42ad3d18-3127-4fd4-8b7b-f9c5ec52de02",
+      "type": "text",
+      "style": "quote",
+      "ko": "This fly can no longer experience love\nI fine-tuned a MaleCNS model to hold Y-M-C-A poses in response to 4 specific tones. \nLoVP92, the section that held reproductive ambitions seems most affected. \nOpen sourcing training code soon [https://t.co/2uxvXkAJQq](https://t.co/2uxvXkAJQq)\n— dhruv bhatia (@dhruvbhatia0) [September 7, 2026](https://x.com/dhruvbhatia0/status/2097047404239581265?ref_src=twsrc%5Etfw)",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "b814cd56-0671-4d61-80a6-338da705a29f",
+      "type": "text",
+      "style": "heading",
+      "ko": "초파리에게 번아웃이 올 것 같이 느껴질 지경이었다.\n이 현상을 바라보다 일종의 초파리 학대같이 느껴져 재미로 초파리 유언장을 만들었다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "42f26c84-3d0b-4bf6-88b8-3953d80f69d9",
+      "type": "text",
+      "style": "heading",
+      "ko": "*They Ruined Me*, 2026",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "ed2f2a1e-bfd0-430e-87ca-0baf4ec69390",
+      "type": "media",
+      "items": [
+        {
+          "id": "6eef9976-7ab1-4fb8-896c-30c62d9ac98f",
+          "src": "assets/writing/uploads/037610a334a24f81b557c00d06f57dbc.png",
+          "alt": "An Abused Fruit Fly's Dying Message.",
+          "poster": "",
+          "sourceName": "Source : Me",
+          "sourceUrl": ""
+        }
+      ],
+      "koCaption": "An Abused Fruit Fly's Dying Message.",
+      "align": "left",
+      "width": 75,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "90d855fb-2517-4581-89c4-bcd3fccbc7dd",
+      "type": "text",
+      "style": "heading",
+      "ko": "그 이후로 내가 처음 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까?였다.\n초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,\n디지털화된 그들의 뇌(공부하며 알아가보니 이건 비약이었지만)에 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까?같은 질문이었다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "ab3fb703-84f4-435b-8f78-3eb66d54fb78",
+      "type": "text",
+      "style": "heading",
+      "ko": "♫ **Sh-Boom (Life Could Be a Dream)**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "7f8b699a-f0fe-484e-8fd5-0465687989e7",
+      "type": "media",
+      "items": [
+        {
+          "id": "9d3810f9-4d31-42d4-81c5-eba4d079154c",
+          "src": "https://www.youtube.com/embed/9jt_q1jM89Y?si=08C9XXpFHudrxMlj",
+          "alt": "영상",
+          "poster": "",
+          "sourceName": "",
+          "sourceUrl": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "d05a0ea5-afc7-4284-85df-30d5ef11b1e2",
+      "type": "media",
+      "items": [
+        {
+          "id": "a2d8bc4b-aeb3-405f-8d36-9b803fc00ce2",
+          "src": "https://www.youtube.com/embed/iIfeceS0i4c?si=hy8FHOqX4_odSsEi",
+          "alt": "영상",
+          "poster": "",
+          "sourceName": "",
+          "sourceUrl": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
+      "id": "3f29056d-a1a5-44e5-88f7-818a09736ba1",
+      "type": "text",
+      "style": "heading",
+      "ko": "처음에는 단순히 초파리의 시점에서 본 세계가 궁금했다. 초파리가 끌리는 것, 피하는 것, 먹이를 찾는 움직임을 따라 카메라가 움직인다면 인간이 찍는 영상과는 전혀 다른 기록이 나오지 않을까 생각했다. 초파리도 기억을 가지고 있을까?\n한동안은 초파리의 기억이 짧다면 디지털 환경에서 추가적인 저장장치를 붙여 더 긴 기록을 만들 수 있지 않을까 하는 생각도 했다. 하지만 이 아이디어는 실제 실험으로 발전하지 않았다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "8a5da5a9-24a7-45ea-8020-522fad49823d",
+      "type": "text",
+      "style": "heading",
+      "ko": "그 이후로 내가 초반에 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까? 기억이 있다면, 과거라는 것도 존재하는가? 였다.\n초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,\n디지털화된 그들의 뇌에 추가적인 가상의 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까? 그러나 이것은 일종의 사이보그 초파리이지 초파리 그 자체는 아니라고 생각했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "7fa0d6d9-77f7-47fd-84b2-a8532eac5c07",
+      "type": "text",
+      "style": "paragraph",
+      "ko": "**0. 출발 - “커넥톰이 있으면 디지털 초파리 뇌를 가진 건가?”**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "532883d1-7313-45a8-88df-7e51d2556718",
+      "type": "text",
+      "style": "heading",
+      "ko": "처음에는 MaleCNS connectome 공개 소식을 접하고, 상당히 직관적으로 **초파리의 뇌가 컴퓨터 안에 복원된 것**에 가까운 상상을 했다. 그래서 초기에 나온 생각들은 위에 써 둔 것과 같이 비교적 자유로웠다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "7003d6be-23e8-4e81-8cca-fe8dfd24b9f1",
+      "type": "text",
+      "style": "list",
+      "ko": "초파리의 POV 영상\n\n기억을 늘려주면 vlog를 만들 수 있을까?\n\n초파리의 두뇌를 다른 형태의 '몸'에 넣으면 어떻게 될까?\n\n초파리에게 인간 언어를 학습시키면?\n\n사랑편지를 쓰게 하면?",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "058f7a21-c0a2-4e07-826b-070106b74aa9",
+      "type": "text",
+      "style": "heading",
+      "ko": "하지만 공부를 하다 보니 첫번째 균열이 생겼다. 커넥툼은 '디지털 뇌'가 아니라 연결 구조다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "afe4b335-1048-40b7-873b-084bc1cc900a",
+      "type": "text",
+      "style": "heading",
+      "ko": "**[초기 가정]**\nconnectome → brain → behavior",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "961f1394-26b1-42c4-898d-f59b504d9060",
+      "type": "text",
+      "style": "heading",
+      "ko": "**[발견한 모순]**\nconnectome → connectivity\n그런데 behavior가 나오려면 여전히 dynamics, sensory input, motor output이 필요하다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "a0948f97-dcb2-4816-8001-53c49aa34933",
+      "type": "text",
+      "style": "heading",
+      "ko": "**1. connectome_fly_world_**[v055.py](http://v055.py/)** - “그러면 실제로 움직이는 초파리를 만들어보자.”**",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "dd6ab415-1609-4241-8b12-93dc64eeabf1",
+      "type": "text",
+      "style": "heading",
+      "ko": "WORLD\n↓\nartificial sensory input\n↓\nMaleCNS-derived connectivity\n↓\ndescending neuron activity\n↓\nmotor readout\n↓\nmovement",
+      "align": "center",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "936bf9fa-d82f-4106-8668-bed7b320ee70",
+      "type": "text",
+      "style": "heading",
+      "ko": "이 초파리의 life model은 매우 간단하게 만들었다. 내가 생각하는 초파리는 돌아다니고, 먹이가 필요하고, 짝짓기를 하고, 알을 낳고, 죽는 단순한 사이클을 가지고 있었다. 그래서 hunger, food location, lifespan, movement 등을 직접 설정했다. MaleCNS-derived sensory/intermediate/DN matrices도 실제로 로드했고, 가상세계의 먹이 위치를 좌우 sensory signal로 변환했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "4fe17dae-2e5c-463b-873f-8ed09034c3e9",
+      "type": "text",
+      "style": "heading",
+      "ko": "하지만 두번째 모순을 발견했다.",
+      "align": "left",
+      "spaceAfter": 1.2
+    },
+    {
+      "id": "99b75b5c-fef5-4cee-8556-a27fe7063ddc",
+      "type": "text",
+      "style": "heading",
+      "ko": "Male CNS를 넣으면 초파리가 행동할 것 같지만, **MaleCNS를 사용하기는 하는데, “세계가 신경계에 어떻게 들어가는지”와 “신경 활동이 어떻게 몸의 움직임이 되는지”는 내가 만들고 설정해야 한다는 사실이다. 이 모순이 무언가를 만들고 구현하는 과정에서 계속해서 브레이크를 걸었다. 외부 시스템으로 내가 무언가를 설정하는 순간 이 초파리는 내가 조작한 것을 수행해내는 연기자에 가깝다.**",
+      "align": "left",
+      "spaceAfter": 1.2
+    }
+  ],
+  "titleEn": "Can a fruit fly write a love letter?",
+  "titleApproval": null,
+  "translations": {
+    "559edfe0-c6e3-4d9a-897c-c41bfddd7b7f": {
+      "text": "<When I say that something has learned, experienced, or expressed something, what evidence would actually allow me to say that?>",
+      "approvedSource": null
+    },
+    "b1f30663-1126-4594-8c05-6d4591a9b3e9": {
+      "text": "Starting from the fruit-fly connectome, I ended up recording the process of inquiry into what conditions allow us to say that some being has experienced, learned, and expressed something, and how far the maker can intervene in that process.",
+      "approvedSource": null
+    },
+    "6d298655-df3e-4a45-8679-f1cb8317c548": {
+      "text": "2026. 09.03\n[https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/)\n\nGoogle released a map of the fruit fly's brain network.\nWhen I first heard the news, I did not yet have a clear grasp of the idea of the connectome, so I thought the fruit fly's brain had been reconstructed digitally.\nIf the connectome is compared to a metro system, it is like a metro map; and just as having a map does not mean we understand the transport system, this was closer to restoring the shape of the neural network.",
+      "approvedSource": null
+    },
+    "3ed687ac-9f4b-48fd-8a46-e6f1e657f2dd": {
+      "caption": "Figure1. Male Fly Connectum.",
+      "alts": {},
+      "approvedSource": null
+    },
+    "9abb581e-b3d1-42ed-86ae-18e897095b58": {
+      "text": "2026. 09. 06\nPeople started doing amusing experiments with it.\nBeatsaber, Doom, and Minecraft were connected to the Male fly CNS and run in simulation.",
+      "approvedSource": null
+    },
+    "1ca200fa-bcda-47a2-8bd6-aee3ca342b48": {
+      "text": "1. Beatsaber",
+      "approvedSource": null
+    },
+    "cde8a7de-7fb4-4fb8-86ea-0ceaee1935d6": {
+      "text": "the fly brain can play beat saber https://t.co/AqKMqD6gzP\n— lyra (@_lyraaaa_) [September 9, 2026](https://x.com/_lyraaaa_/status/2097527368919470162?ref_src=twsrc%5Etfw)",
+      "approvedSource": null
+    },
+    "d8cb0049-f5f6-41fa-82ad-fb355ba22a84": {
+      "text": "2. Doom",
+      "approvedSource": null
+    },
+    "b3b68605-09a9-468f-84d2-2cc229eae5e4": {
+      "caption": "Figure 2. Fruit fly playing DOOM",
+      "alts": {},
+      "approvedSource": null
+    },
+    "f6a49d3d-48d6-46f5-86eb-cce1a8f19f2a": {
+      "text": "3. Minecraft\n[https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT](https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT)",
+      "approvedSource": null
+    },
+    "3ba26aa1-848c-4001-8055-3f7fd20b012c": {
+      "caption": "",
+      "alts": {
+        "eb6b42f4-651e-4025-8c16-f5fb2e282212": "Video"
+      },
+      "approvedSource": null
+    },
+    "72db1fd7-20ea-48c4-8e9c-89e79457001d": {
+      "text": "More amusing behaviours were then added.\nThe fruit fly began to drift around the world as a kind of meme linked to AI.",
+      "approvedSource": null
+    },
+    "dd224b3f-e954-4965-8bb9-4c18b65ba765": {
+      "text": "4. Bitcoin Trading",
+      "approvedSource": null
+    },
+    "63319a31-fcba-47f2-8427-b316426344c9": {
+      "text": "I gave the fly brain $100 to trade bitcoin.\nDopamine neurons are stimulated when the fly makes profit. Neuron activity controls buy/sell decisions and makes trades on coinbase.\nWill the fly get rich? [https://t.co/XVWSFattGu](https://t.co/XVWSFattGu)\n— Alex Wormuth (@wormuth) [September 10, 2026](https://x.com/wormuth/status/2098012107652391357?ref_src=twsrc%5Etfw)",
+      "approvedSource": null
+    },
+    "70115255-99d8-4848-8b3a-d5ed36905889": {
+      "text": "5. Dancing YMCA",
+      "approvedSource": null
+    },
+    "42ad3d18-3127-4fd4-8b7b-f9c5ec52de02": {
+      "text": "This fly can no longer experience love\nI fine-tuned a MaleCNS model to hold Y-M-C-A poses in response to 4 specific tones. \nLoVP92, the section that held reproductive ambitions seems most affected. \nOpen sourcing training code soon [https://t.co/2uxvXkAJQq](https://t.co/2uxvXkAJQq)\n— dhruv bhatia (@dhruvbhatia0) [September 7, 2026](https://x.com/dhruvbhatia0/status/2097047404239581265?ref_src=twsrc%5Etfw)",
+      "approvedSource": null
+    },
+    "b814cd56-0671-4d61-80a6-338da705a29f": {
+      "text": "I began to feel as if the fruit fly might be getting burnout.\nWatching this, it started to feel like a kind of fruit-fly abuse, so for fun I made a fruit fly's will.",
+      "approvedSource": null
+    },
+    "42f26c84-3d0b-4bf6-88b8-3953d80f69d9": {
+      "text": "They Ruined Me, 2026",
+      "approvedSource": null
+    },
+    "ed2f2a1e-bfd0-430e-87ca-0baf4ec69390": {
+      "caption": "An Abused Fruit Fly's Dying Message.",
+      "alts": {
+        "6eef9976-7ab1-4fb8-896c-30c62d9ac98f": "An Abused Fruit Fly's Dying Message."
+      },
+      "approvedSource": null
+    },
+    "90d855fb-2517-4581-89c4-bcd3fccbc7dd": {
+      "text": "This led me back to my original question: do fruit flies have memory, too?\n\nIf a fruit fly were to film a vlog, what kind of footage would it produce? Assuming that its memory span was limited by the small size of its brain, could simply adding more storage to its digitised brain do the trick? (I later learned that this assumption was quite a leap.) Could it then also create records based on its own memories?",
+      "approvedSource": null
+    },
+    "ab3fb703-84f4-435b-8f78-3eb66d54fb78": {
+      "text": "♫ Sh-Boom (Life Could Be a Dream)",
+      "approvedSource": null
+    },
+    "7f8b699a-f0fe-484e-8fd5-0465687989e7": {
+      "caption": "",
+      "alts": {
+        "9d3810f9-4d31-42d4-81c5-eba4d079154c": "Video"
+      },
+      "approvedSource": null
+    },
+    "d05a0ea5-afc7-4284-85df-30d5ef11b1e2": {
+      "caption": "",
+      "alts": {
+        "a2d8bc4b-aeb3-405f-8d36-9b803fc00ce2": "Video"
+      },
+      "approvedSource": null
+    },
+    "3f29056d-a1a5-44e5-88f7-818a09736ba1": {
+      "text": "At first, I was simply curious about the world seen from a fruit fly's point of view. I thought that if the camera moved along what the fruit fly is drawn to, avoids, and uses to search for food, the record would turn out completely unlike a video shot by humans. Do fruit flies have memory too?\nFor a while, I also thought that if their memory is short, perhaps we could attach extra storage in a digital environment and make a longer record. But this idea never developed into an actual experiment.",
+      "approvedSource": null
+    },
+    "8a5da5a9-24a7-45ea-8020-522fad49823d": {
+      "text": "After that, the question I had at the beginning was: then do fruit flies have memory too? If they do, does the past exist as well?\nIf a fruit fly were to film a vlog, what kind of visual result would it produce? If the fruit fly's brain is so much smaller than a human's that its memory span can only be short,\nwould adding an extra virtual storage device to their digitised brains do the trick? Could they then also make records based on memory? But I thought this would be a kind of cyborg fruit fly, not a fruit fly itself.",
+      "approvedSource": null
+    },
+    "7fa0d6d9-77f7-47fd-84b2-a8532eac5c07": {
+      "text": "0. Beginning - “If there is a connectome, do you have a digital fruit-fly brain?”",
+      "approvedSource": null
+    },
+    "532883d1-7313-45a8-88df-7e51d2556718": {
+      "text": "When I first heard about the release of the MaleCNS connectome, I instinctively imagined something like ‘a fruit fly’s brain being reconstructed inside a computer’. As a result, my early ideas, as described above, were relatively unconstrained.",
+      "approvedSource": null
+    },
+    "7003d6be-23e8-4e81-8cca-fe8dfd24b9f1": {
+      "text": "Fruit fly POV footage\n\nIf we extend its memory, could it make a vlog?\n\nWhat happens if the fruit fly's brain is put into another kind of 'body'?\n\nIf a fruit fly is taught human language?\n\nIf it is made to write a love letter?",
+      "approvedSource": null
+    },
+    "058f7a21-c0a2-4e07-826b-070106b74aa9": {
+      "text": "But as I studied, the first crack appeared. The connectome is not a 'digital brain' but a structure of connections.",
+      "approvedSource": null
+    },
+    "afe4b335-1048-40b7-873b-084bc1cc900a": {
+      "text": "[Initial assumption]\nconnectome → brain → behavior",
+      "approvedSource": null
+    },
+    "961f1394-26b1-42c4-898d-f59b504d9060": {
+      "text": "[Contradiction found]\nconnectome → connectivity\nBut for behaviour to emerge, dynamics, sensory input, and motor output are still needed.",
+      "approvedSource": null
+    },
+    "a0948f97-dcb2-4816-8001-53c49aa34933": {
+      "text": "1. connectome_fly_world_v055.py — “Then, let’s make a fruit fly that actually moves.”",
+      "approvedSource": null
+    },
+    "dd6ab415-1609-4241-8b12-93dc64eeabf1": {
+      "text": "WORLD\n↓\nartificial sensory input\n↓\nMaleCNS-derived connectivity\n↓\ndescending neuron activity\n↓\nmotor readout\n↓\nmovement",
+      "approvedSource": null
+    },
+    "936bf9fa-d82f-4106-8668-bed7b320ee70": {
+      "text": "I kept the fruit fly’s life model very simple. The fruit fly I had in mind followed a simple life cycle: wander around, get hungry, mate, lay eggs, and die. So I explicitly defined parameters such as hunger, food location, lifespan, and movement. I also loaded the actual sensory, intermediate, and descending neuron (DN) matrices derived from MaleCNS, and converted food locations in the virtual world into left and right sensory signals.",
+      "approvedSource": null
+    },
+    "4fe17dae-2e5c-463b-873f-8ed09034c3e9": {
+      "text": "But then I found a second contradiction.",
+      "approvedSource": null
+    },
+    "99b75b5c-fef5-4cee-8556-a27fe7063ddc": {
+      "text": "It feels as though simply incorporating MaleCNS should be enough to make the fruit fly behave. In reality, however, even with MaleCNS, I still have to define how ‘the world enters the nervous system’ and how ‘neural activity translates into bodily movement’. This contradiction kept putting the brakes on the process of building and implementing anything. The moment I define something externally, the fruit fly becomes less of an autonomous organism and more of a performer acting under my direction.",
+      "approvedSource": "[\"text\",\"Male CNS를 넣으면 초파리가 행동할 것 같지만, **MaleCNS를 사용하기는 하는데, “세계가 신경계에 어떻게 들어가는지”와 “신경 활동이 어떻게 몸의 움직임이 되는지”는 내가 만들고 설정해야 한다는 사실이다. 이 모순이 무언가를 만들고 구현하는 과정에서 계속해서 브레이크를 걸었다. 외부 시스템으로 내가 무언가를 설정하는 순간 이 초파리는 내가 조작한 것을 수행해내는 연기자에 가깝다.**\"]"
+    }
+  },
+  "publishedEnglish": {
+    "title": "Can a fruit fly write a love letter?",
+    "sourceTitle": "초파리도 사랑 편지를 쓸 수 있을까? “Can a fruit fly write a love letter?”",
+    "blocks": [
+      {
+        "id": "559edfe0-c6e3-4d9a-897c-c41bfddd7b7f",
+        "type": "text",
+        "style": "heading",
+        "ko": "**<When I say that something has learned, experienced, or expressed something, what evidence would actually allow me to say that?>**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "b1f30663-1126-4594-8c05-6d4591a9b3e9",
+        "type": "text",
+        "style": "heading",
+        "ko": "**초파리 커넥툼으로부터 출발해, 어떤 존재가 경험하고, 학습하고, 표현했다고 말할 수 있는 조건은 무엇이며, 그 과정에서 창작자는 어디까지 개입할 수 있는가?까지 온 탐구과정을 기록해보게 되었다.**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "6d298655-df3e-4a45-8679-f1cb8317c548",
+        "type": "text",
+        "style": "heading",
+        "ko": "**2026. 09.03**\n[https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/)\n구글에서 초파리의 뇌 신경망 지도를 공개했다.\n처음 소식을 접했을 땐 커넥툼의 개념을 명확히 파악하지 못한 상태라, 초파리의 뇌가 디지털에서 복원된 것이라고 생각했다.\n커넥툼은 지하철 시스템으로 비유하면 지하철 노선도 같은 개념이고, 노선도가 있다고 해서 우리가 교통 시스템을 이해할 수는 없는 것 처럼, 신경망의 모습을 복원한 것에 가까웠다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "3ed687ac-9f4b-48fd-8a46-e6f1e657f2dd",
+        "type": "media",
+        "items": [
+          {
+            "id": "247ea94c-35df-419b-8958-1349200deb52",
+            "src": "assets/writing/uploads/2f21911b493c49f8af8f62114914a101.png",
+            "alt": "Figure1. Male Fly Connectum.",
+            "poster": "",
+            "sourceName": "Google Research",
+            "sourceUrl": "https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/"
+          }
+        ],
+        "koCaption": "Figure1. Male Fly Connectum.",
+        "align": "left",
+        "width": 50,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "9abb581e-b3d1-42ed-86ae-18e897095b58",
+        "type": "text",
+        "style": "heading",
+        "ko": "**2026. 09. 06**\n사람들은 이것을 가지고 재미있는 실험들을 하기 시작했다.\nBeatsaber, Doom, Minecraft를 Male fly CNS와 연결하여 시뮬레이션을 돌린다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "1ca200fa-bcda-47a2-8bd6-aee3ca342b48",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "1. **Beatsaber**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "cde8a7de-7fb4-4fb8-86ea-0ceaee1935d6",
+        "type": "text",
+        "style": "quote",
+        "ko": "the fly brain can play beat saber https://t.co/AqKMqD6gzP\n— lyra (@_lyraaaa_) [September 9, 2026](https://x.com/_lyraaaa_/status/2097527368919470162?ref_src=twsrc%5Etfw)",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "d8cb0049-f5f6-41fa-82ad-fb355ba22a84",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "2. **Doom**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "b3b68605-09a9-468f-84d2-2cc229eae5e4",
+        "type": "media",
+        "items": [
+          {
+            "id": "94fa3979-5752-4b9e-86b9-b2be9e98fa11",
+            "src": "assets/writing/uploads/eb0942c863a541589eac6f302af5c633.webp",
+            "alt": "Figure 2. Fruit fly playing DOOM",
+            "poster": "",
+            "sourceName": "CNET",
+            "sourceUrl": "https://www.cnet.com/science/simulated-fruit-fly-brain-plays-doom/"
+          }
+        ],
+        "koCaption": "Figure 2. Fruit fly playing DOOM",
+        "align": "left",
+        "width": 50,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "f6a49d3d-48d6-46f5-86eb-cce1a8f19f2a",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "3. **Minecraft**\n[https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT](https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT)",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "3ba26aa1-848c-4001-8055-3f7fd20b012c",
+        "type": "media",
+        "items": [
+          {
+            "id": "eb6b42f4-651e-4025-8c16-f5fb2e282212",
+            "src": "https://www.youtube.com/embed/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT",
+            "alt": "YouTube video player",
+            "poster": "",
+            "sourceName": "",
+            "sourceUrl": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "72db1fd7-20ea-48c4-8e9c-89e79457001d",
+        "type": "text",
+        "style": "heading",
+        "ko": "이에 더해 재미있는 행동들이 추가되기 시작했다.\n초파리는 일종의 ai와 관련된 밈이 되어 세상을 떠돌기 시작했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "dd224b3f-e954-4965-8bb9-4c18b65ba765",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "4. **Bitcoin Trading**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "63319a31-fcba-47f2-8427-b316426344c9",
+        "type": "text",
+        "style": "quote",
+        "ko": "I gave the fly brain $100 to trade bitcoin.\nDopamine neurons are stimulated when the fly makes profit. Neuron activity controls buy/sell decisions and makes trades on coinbase.\nWill the fly get rich? [https://t.co/XVWSFattGu](https://t.co/XVWSFattGu)\n— Alex Wormuth (@wormuth) [September 10, 2026](https://x.com/wormuth/status/2098012107652391357?ref_src=twsrc%5Etfw)",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "70115255-99d8-4848-8b3a-d5ed36905889",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "5. **Dancing YMCA**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "42ad3d18-3127-4fd4-8b7b-f9c5ec52de02",
+        "type": "text",
+        "style": "quote",
+        "ko": "This fly can no longer experience love\nI fine-tuned a MaleCNS model to hold Y-M-C-A poses in response to 4 specific tones. \nLoVP92, the section that held reproductive ambitions seems most affected. \nOpen sourcing training code soon [https://t.co/2uxvXkAJQq](https://t.co/2uxvXkAJQq)\n— dhruv bhatia (@dhruvbhatia0) [September 7, 2026](https://x.com/dhruvbhatia0/status/2097047404239581265?ref_src=twsrc%5Etfw)",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "b814cd56-0671-4d61-80a6-338da705a29f",
+        "type": "text",
+        "style": "heading",
+        "ko": "초파리에게 번아웃이 올 것 같이 느껴질 지경이었다.\n이 현상을 바라보다 일종의 초파리 학대같이 느껴져 재미로 초파리 유언장을 만들었다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "42f26c84-3d0b-4bf6-88b8-3953d80f69d9",
+        "type": "text",
+        "style": "heading",
+        "ko": "*They Ruined Me*, 2026",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "ed2f2a1e-bfd0-430e-87ca-0baf4ec69390",
+        "type": "media",
+        "items": [
+          {
+            "id": "6eef9976-7ab1-4fb8-896c-30c62d9ac98f",
+            "src": "assets/writing/uploads/037610a334a24f81b557c00d06f57dbc.png",
+            "alt": "An Abused Fruit Fly's Dying Message.",
+            "poster": "",
+            "sourceName": "Source : Me",
+            "sourceUrl": ""
+          }
+        ],
+        "koCaption": "An Abused Fruit Fly's Dying Message.",
+        "align": "left",
+        "width": 75,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "90d855fb-2517-4581-89c4-bcd3fccbc7dd",
+        "type": "text",
+        "style": "heading",
+        "ko": "그 이후로 내가 처음 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까?였다.\n초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,\n디지털화된 그들의 뇌(공부하며 알아가보니 이건 비약이었지만)에 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까?같은 질문이었다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "ab3fb703-84f4-435b-8f78-3eb66d54fb78",
+        "type": "text",
+        "style": "heading",
+        "ko": "♫ **Sh-Boom (Life Could Be a Dream)**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "7f8b699a-f0fe-484e-8fd5-0465687989e7",
+        "type": "media",
+        "items": [
+          {
+            "id": "9d3810f9-4d31-42d4-81c5-eba4d079154c",
+            "src": "https://www.youtube.com/embed/9jt_q1jM89Y?si=08C9XXpFHudrxMlj",
+            "alt": "영상",
+            "poster": "",
+            "sourceName": "",
+            "sourceUrl": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "d05a0ea5-afc7-4284-85df-30d5ef11b1e2",
+        "type": "media",
+        "items": [
+          {
+            "id": "a2d8bc4b-aeb3-405f-8d36-9b803fc00ce2",
+            "src": "https://www.youtube.com/embed/iIfeceS0i4c?si=hy8FHOqX4_odSsEi",
+            "alt": "영상",
+            "poster": "",
+            "sourceName": "",
+            "sourceUrl": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
+        "id": "3f29056d-a1a5-44e5-88f7-818a09736ba1",
+        "type": "text",
+        "style": "heading",
+        "ko": "처음에는 단순히 초파리의 시점에서 본 세계가 궁금했다. 초파리가 끌리는 것, 피하는 것, 먹이를 찾는 움직임을 따라 카메라가 움직인다면 인간이 찍는 영상과는 전혀 다른 기록이 나오지 않을까 생각했다. 초파리도 기억을 가지고 있을까?\n한동안은 초파리의 기억이 짧다면 디지털 환경에서 추가적인 저장장치를 붙여 더 긴 기록을 만들 수 있지 않을까 하는 생각도 했다. 하지만 이 아이디어는 실제 실험으로 발전하지 않았다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "8a5da5a9-24a7-45ea-8020-522fad49823d",
+        "type": "text",
+        "style": "heading",
+        "ko": "그 이후로 내가 초반에 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까? 기억이 있다면, 과거라는 것도 존재하는가? 였다.\n초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,\n디지털화된 그들의 뇌에 추가적인 가상의 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까? 그러나 이것은 일종의 사이보그 초파리이지 초파리 그 자체는 아니라고 생각했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "7fa0d6d9-77f7-47fd-84b2-a8532eac5c07",
+        "type": "text",
+        "style": "paragraph",
+        "ko": "**0. 출발 - “커넥톰이 있으면 디지털 초파리 뇌를 가진 건가?”**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "532883d1-7313-45a8-88df-7e51d2556718",
+        "type": "text",
+        "style": "heading",
+        "ko": "처음에는 MaleCNS connectome 공개 소식을 접하고, 상당히 직관적으로 **초파리의 뇌가 컴퓨터 안에 복원된 것**에 가까운 상상을 했다. 그래서 초기에 나온 생각들은 위에 써 둔 것과 같이 비교적 자유로웠다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "7003d6be-23e8-4e81-8cca-fe8dfd24b9f1",
+        "type": "text",
+        "style": "list",
+        "ko": "초파리의 POV 영상\n\n기억을 늘려주면 vlog를 만들 수 있을까?\n\n초파리의 두뇌를 다른 형태의 '몸'에 넣으면 어떻게 될까?\n\n초파리에게 인간 언어를 학습시키면?\n\n사랑편지를 쓰게 하면?",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "058f7a21-c0a2-4e07-826b-070106b74aa9",
+        "type": "text",
+        "style": "heading",
+        "ko": "하지만 공부를 하다 보니 첫번째 균열이 생겼다. 커넥툼은 '디지털 뇌'가 아니라 연결 구조다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "afe4b335-1048-40b7-873b-084bc1cc900a",
+        "type": "text",
+        "style": "heading",
+        "ko": "**[초기 가정]**\nconnectome → brain → behavior",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "961f1394-26b1-42c4-898d-f59b504d9060",
+        "type": "text",
+        "style": "heading",
+        "ko": "**[발견한 모순]**\nconnectome → connectivity\n그런데 behavior가 나오려면 여전히 dynamics, sensory input, motor output이 필요하다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "a0948f97-dcb2-4816-8001-53c49aa34933",
+        "type": "text",
+        "style": "heading",
+        "ko": "**1. connectome_fly_world_**[v055.py](http://v055.py/)** - “그러면 실제로 움직이는 초파리를 만들어보자.”**",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "dd6ab415-1609-4241-8b12-93dc64eeabf1",
+        "type": "text",
+        "style": "heading",
+        "ko": "WORLD\n↓\nartificial sensory input\n↓\nMaleCNS-derived connectivity\n↓\ndescending neuron activity\n↓\nmotor readout\n↓\nmovement",
+        "align": "center",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "936bf9fa-d82f-4106-8668-bed7b320ee70",
+        "type": "text",
+        "style": "heading",
+        "ko": "이 초파리의 life model은 매우 간단하게 만들었다. 내가 생각하는 초파리는 돌아다니고, 먹이가 필요하고, 짝짓기를 하고, 알을 낳고, 죽는 단순한 사이클을 가지고 있었다. 그래서 hunger, food location, lifespan, movement 등을 직접 설정했다. MaleCNS-derived sensory/intermediate/DN matrices도 실제로 로드했고, 가상세계의 먹이 위치를 좌우 sensory signal로 변환했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "4fe17dae-2e5c-463b-873f-8ed09034c3e9",
+        "type": "text",
+        "style": "heading",
+        "ko": "하지만 두번째 모순을 발견했다.",
+        "align": "left",
+        "spaceAfter": 1.2
+      },
+      {
+        "id": "99b75b5c-fef5-4cee-8556-a27fe7063ddc",
+        "type": "text",
+        "style": "heading",
+        "ko": "Male CNS를 넣으면 초파리가 행동할 것 같지만, **MaleCNS를 사용하기는 하는데, “세계가 신경계에 어떻게 들어가는지”와 “신경 활동이 어떻게 몸의 움직임이 되는지”는 내가 만들고 설정해야 한다는 사실이다. 이 모순이 무언가를 만들고 구현하는 과정에서 계속해서 브레이크를 걸었다. 외부 시스템으로 내가 무언가를 설정하는 순간 이 초파리는 내가 조작한 것을 수행해내는 연기자에 가깝다.**",
+        "align": "left",
+        "spaceAfter": 1.2
+      }
+    ],
+    "translations": {
+      "559edfe0-c6e3-4d9a-897c-c41bfddd7b7f": {
+        "text": "<When I say that something has learned, experienced, or expressed something, what evidence would actually allow me to say that?>",
+        "approvedSource": null
+      },
+      "b1f30663-1126-4594-8c05-6d4591a9b3e9": {
+        "text": "Starting from the fruit-fly connectome, I ended up recording the process of inquiry into what conditions allow us to say that some being has experienced, learned, and expressed something, and how far the maker can intervene in that process.",
+        "approvedSource": null
+      },
+      "6d298655-df3e-4a45-8679-f1cb8317c548": {
+        "text": "2026. 09.03\n[https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/)\n\nGoogle released a map of the fruit fly's brain network.\nWhen I first heard the news, I did not yet have a clear grasp of the idea of the connectome, so I thought the fruit fly's brain had been reconstructed digitally.\nIf the connectome is compared to a metro system, it is like a metro map; and just as having a map does not mean we understand the transport system, this was closer to restoring the shape of the neural network.",
+        "approvedSource": null
+      },
+      "3ed687ac-9f4b-48fd-8a46-e6f1e657f2dd": {
+        "caption": "Figure1. Male Fly Connectum.",
+        "alts": {},
+        "approvedSource": null
+      },
+      "9abb581e-b3d1-42ed-86ae-18e897095b58": {
+        "text": "2026. 09. 06\nPeople started doing amusing experiments with it.\nBeatsaber, Doom, and Minecraft were connected to the Male fly CNS and run in simulation.",
+        "approvedSource": null
+      },
+      "1ca200fa-bcda-47a2-8bd6-aee3ca342b48": {
+        "text": "1. Beatsaber",
+        "approvedSource": null
+      },
+      "cde8a7de-7fb4-4fb8-86ea-0ceaee1935d6": {
+        "text": "the fly brain can play beat saber https://t.co/AqKMqD6gzP\n— lyra (@_lyraaaa_) [September 9, 2026](https://x.com/_lyraaaa_/status/2097527368919470162?ref_src=twsrc%5Etfw)",
+        "approvedSource": null
+      },
+      "d8cb0049-f5f6-41fa-82ad-fb355ba22a84": {
+        "text": "2. Doom",
+        "approvedSource": null
+      },
+      "b3b68605-09a9-468f-84d2-2cc229eae5e4": {
+        "caption": "Figure 2. Fruit fly playing DOOM",
+        "alts": {},
+        "approvedSource": null
+      },
+      "f6a49d3d-48d6-46f5-86eb-cce1a8f19f2a": {
+        "text": "3. Minecraft\n[https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT](https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT)",
+        "approvedSource": null
+      },
+      "3ba26aa1-848c-4001-8055-3f7fd20b012c": {
+        "caption": "",
+        "alts": {
+          "eb6b42f4-651e-4025-8c16-f5fb2e282212": "Video"
+        },
+        "approvedSource": null
+      },
+      "72db1fd7-20ea-48c4-8e9c-89e79457001d": {
+        "text": "More amusing behaviours were then added.\nThe fruit fly began to drift around the world as a kind of meme linked to AI.",
+        "approvedSource": null
+      },
+      "dd224b3f-e954-4965-8bb9-4c18b65ba765": {
+        "text": "4. Bitcoin Trading",
+        "approvedSource": null
+      },
+      "63319a31-fcba-47f2-8427-b316426344c9": {
+        "text": "I gave the fly brain $100 to trade bitcoin.\nDopamine neurons are stimulated when the fly makes profit. Neuron activity controls buy/sell decisions and makes trades on coinbase.\nWill the fly get rich? [https://t.co/XVWSFattGu](https://t.co/XVWSFattGu)\n— Alex Wormuth (@wormuth) [September 10, 2026](https://x.com/wormuth/status/2098012107652391357?ref_src=twsrc%5Etfw)",
+        "approvedSource": null
+      },
+      "70115255-99d8-4848-8b3a-d5ed36905889": {
+        "text": "5. Dancing YMCA",
+        "approvedSource": null
+      },
+      "42ad3d18-3127-4fd4-8b7b-f9c5ec52de02": {
+        "text": "This fly can no longer experience love\nI fine-tuned a MaleCNS model to hold Y-M-C-A poses in response to 4 specific tones. \nLoVP92, the section that held reproductive ambitions seems most affected. \nOpen sourcing training code soon [https://t.co/2uxvXkAJQq](https://t.co/2uxvXkAJQq)\n— dhruv bhatia (@dhruvbhatia0) [September 7, 2026](https://x.com/dhruvbhatia0/status/2097047404239581265?ref_src=twsrc%5Etfw)",
+        "approvedSource": null
+      },
+      "b814cd56-0671-4d61-80a6-338da705a29f": {
+        "text": "I began to feel as if the fruit fly might be getting burnout.\nWatching this, it started to feel like a kind of fruit-fly abuse, so for fun I made a fruit fly's will.",
+        "approvedSource": null
+      },
+      "42f26c84-3d0b-4bf6-88b8-3953d80f69d9": {
+        "text": "They Ruined Me, 2026",
+        "approvedSource": null
+      },
+      "ed2f2a1e-bfd0-430e-87ca-0baf4ec69390": {
+        "caption": "An Abused Fruit Fly's Dying Message.",
+        "alts": {
+          "6eef9976-7ab1-4fb8-896c-30c62d9ac98f": "An Abused Fruit Fly's Dying Message."
+        },
+        "approvedSource": null
+      },
+      "90d855fb-2517-4581-89c4-bcd3fccbc7dd": {
+        "text": "This led me back to my original question: do fruit flies have memory, too?\n\nIf a fruit fly were to film a vlog, what kind of footage would it produce? Assuming that its memory span was limited by the small size of its brain, could simply adding more storage to its digitised brain do the trick? (I later learned that this assumption was quite a leap.) Could it then also create records based on its own memories?",
+        "approvedSource": null
+      },
+      "ab3fb703-84f4-435b-8f78-3eb66d54fb78": {
+        "text": "♫ Sh-Boom (Life Could Be a Dream)",
+        "approvedSource": null
+      },
+      "7f8b699a-f0fe-484e-8fd5-0465687989e7": {
+        "caption": "",
+        "alts": {
+          "9d3810f9-4d31-42d4-81c5-eba4d079154c": "Video"
+        },
+        "approvedSource": null
+      },
+      "d05a0ea5-afc7-4284-85df-30d5ef11b1e2": {
+        "caption": "",
+        "alts": {
+          "a2d8bc4b-aeb3-405f-8d36-9b803fc00ce2": "Video"
+        },
+        "approvedSource": null
+      },
+      "3f29056d-a1a5-44e5-88f7-818a09736ba1": {
+        "text": "At first, I was simply curious about the world seen from a fruit fly's point of view. I thought that if the camera moved along what the fruit fly is drawn to, avoids, and uses to search for food, the record would turn out completely unlike a video shot by humans. Do fruit flies have memory too?\nFor a while, I also thought that if their memory is short, perhaps we could attach extra storage in a digital environment and make a longer record. But this idea never developed into an actual experiment.",
+        "approvedSource": null
+      },
+      "8a5da5a9-24a7-45ea-8020-522fad49823d": {
+        "text": "After that, the question I had at the beginning was: then do fruit flies have memory too? If they do, does the past exist as well?\nIf a fruit fly were to film a vlog, what kind of visual result would it produce? If the fruit fly's brain is so much smaller than a human's that its memory span can only be short,\nwould adding an extra virtual storage device to their digitised brains do the trick? Could they then also make records based on memory? But I thought this would be a kind of cyborg fruit fly, not a fruit fly itself.",
+        "approvedSource": null
+      },
+      "7fa0d6d9-77f7-47fd-84b2-a8532eac5c07": {
+        "text": "0. Beginning - “If there is a connectome, do you have a digital fruit-fly brain?”",
+        "approvedSource": null
+      },
+      "532883d1-7313-45a8-88df-7e51d2556718": {
+        "text": "When I first heard about the release of the MaleCNS connectome, I instinctively imagined something like ‘a fruit fly’s brain being reconstructed inside a computer’. As a result, my early ideas, as described above, were relatively unconstrained.",
+        "approvedSource": null
+      },
+      "7003d6be-23e8-4e81-8cca-fe8dfd24b9f1": {
+        "text": "Fruit fly POV footage\n\nIf we extend its memory, could it make a vlog?\n\nWhat happens if the fruit fly's brain is put into another kind of 'body'?\n\nIf a fruit fly is taught human language?\n\nIf it is made to write a love letter?",
+        "approvedSource": null
+      },
+      "058f7a21-c0a2-4e07-826b-070106b74aa9": {
+        "text": "But as I studied, the first crack appeared. The connectome is not a 'digital brain' but a structure of connections.",
+        "approvedSource": null
+      },
+      "afe4b335-1048-40b7-873b-084bc1cc900a": {
+        "text": "[Initial assumption]\nconnectome → brain → behavior",
+        "approvedSource": null
+      },
+      "961f1394-26b1-42c4-898d-f59b504d9060": {
+        "text": "[Contradiction found]\nconnectome → connectivity\nBut for behaviour to emerge, dynamics, sensory input, and motor output are still needed.",
+        "approvedSource": null
+      },
+      "a0948f97-dcb2-4816-8001-53c49aa34933": {
+        "text": "1. connectome_fly_world_v055.py — “Then, let’s make a fruit fly that actually moves.”",
+        "approvedSource": null
+      },
+      "dd6ab415-1609-4241-8b12-93dc64eeabf1": {
+        "text": "WORLD\n↓\nartificial sensory input\n↓\nMaleCNS-derived connectivity\n↓\ndescending neuron activity\n↓\nmotor readout\n↓\nmovement",
+        "approvedSource": null
+      },
+      "936bf9fa-d82f-4106-8668-bed7b320ee70": {
+        "text": "I kept the fruit fly’s life model very simple. The fruit fly I had in mind followed a simple life cycle: wander around, get hungry, mate, lay eggs, and die. So I explicitly defined parameters such as hunger, food location, lifespan, and movement. I also loaded the actual sensory, intermediate, and descending neuron (DN) matrices derived from MaleCNS, and converted food locations in the virtual world into left and right sensory signals.",
+        "approvedSource": null
+      },
+      "4fe17dae-2e5c-463b-873f-8ed09034c3e9": {
+        "text": "But then I found a second contradiction.",
+        "approvedSource": null
+      },
+      "99b75b5c-fef5-4cee-8556-a27fe7063ddc": {
+        "text": "It feels as though simply incorporating MaleCNS should be enough to make the fruit fly behave. In reality, however, even with MaleCNS, I still have to define how ‘the world enters the nervous system’ and how ‘neural activity translates into bodily movement’. This contradiction kept putting the brakes on the process of building and implementing anything. The moment I define something externally, the fruit fly becomes less of an autonomous organism and more of a performer acting under my direction.",
+        "approvedSource": "[\"text\",\"Male CNS를 넣으면 초파리가 행동할 것 같지만, **MaleCNS를 사용하기는 하는데, “세계가 신경계에 어떻게 들어가는지”와 “신경 활동이 어떻게 몸의 움직임이 되는지”는 내가 만들고 설정해야 한다는 사실이다. 이 모순이 무언가를 만들고 구현하는 과정에서 계속해서 브레이크를 걸었다. 외부 시스템으로 내가 무언가를 설정하는 순간 이 초파리는 내가 조작한 것을 수행해내는 연기자에 가깝다.**\"]"
+      }
+    },
+    "typography": {
+      "fontSize": 13,
+      "fontWeight": 600,
+      "lineHeight": 1.4
+    }
+  },
+  "legacy": {
+    "meta": {
+      "title": "초파리도 사랑 편지를 쓸 수 있을까? “Can a fruit fly write a love letter?”",
+      "date": "2026-09-06",
+      "draft": false,
+      "format": "html",
+      "canvas": true,
+      "css": ""
+    },
+    "body": "<h3><strong>&lt;When I say that something has learned, experienced, or expressed something, what evidence would actually allow me to say that?&gt;</strong></h3><h3><strong>초파리 커넥툼으로부터 출발해, 어떤 존재가 경험하고, 학습하고, 표현했다고 말할 수 있는 조건은 무엇이며, 그 과정에서 창작자는 어디까지 개입할 수 있는가?까지 온 탐구과정을 기록해보게 되었다.</strong></h3><h3><strong>2026. 09.03</strong><br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/\">https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/</a><br>구글에서 초파리의 뇌 신경망 지도를 공개했다.<br>처음 소식을 접했을 땐 커넥툼의 개념을 명확히 파악하지 못한 상태라, 초파리의 뇌가 디지털에서 복원된 것이라고 생각했다.<br>커넥툼은 지하철 시스템으로 비유하면 지하철 노선도 같은 개념이고, 노선도가 있다고 해서 우리가 교통 시스템을 이해할 수는 없는 것 처럼, 신경망의 모습을 복원한 것에 가까웠다.</h3><figure data-writing-image=\"true\" style=\"width: 50%;\"><img src=\"../../assets/writing/uploads/2f21911b493c49f8af8f62114914a101.png\" alt=\"Figure1. Male Fly Connectum.\"><figcaption>Figure1. Male Fly Connectum. <span data-photo-source=\"true\">출처: <a href=\"https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Research</a></span></figcaption></figure><h3><strong>2026. 09. 06</strong><br>사람들은 이것을 가지고 재미있는 실험들을 하기 시작했다.<br>Beatsaber, Doom, Minecraft를 Male fly CNS와 연결하여 시뮬레이션을 돌린다.</h3><ol><li><p><strong>Beatsaber</strong></p></li></ol><blockquote class=\"twitter-tweet\"><p>the fly brain can play beat saber https://t.co/AqKMqD6gzP</p>— lyra (@_lyraaaa_) <a href=\"https://x.com/_lyraaaa_/status/2097527368919470162?ref_src=twsrc%5Etfw\" rel=\"noopener noreferrer\">September 9, 2026</a></blockquote><ol start=\"2\"><li><p><strong>Doom</strong></p></li></ol><figure data-writing-image=\"true\" style=\"width: 50%;\"><img src=\"../../assets/writing/uploads/eb0942c863a541589eac6f302af5c633.webp\" alt=\"Figure 2. Fruit fly playing DOOM\"><figcaption>Figure 2. Fruit fly playing DOOM <span data-photo-source=\"true\">출처: <a href=\"https://www.cnet.com/science/simulated-fruit-fly-brain-plays-doom/\" target=\"_blank\" rel=\"noopener noreferrer\">CNET</a></span></figcaption></figure><ol start=\"3\"><li><p><strong>Minecraft</strong><br><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT\">https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT</a></p></li></ol><iframe src=\"https://www.youtube.com/embed/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT\" title=\"YouTube video player\" width=\"560\" height=\"315\" allowfullscreen=\"\" loading=\"lazy\"></iframe><h3>이에 더해 재미있는 행동들이 추가되기 시작했다.<br>초파리는 일종의 ai와 관련된 밈이 되어 세상을 떠돌기 시작했다.</h3><ol start=\"4\"><li><p><strong>Bitcoin Trading</strong></p></li></ol><blockquote class=\"twitter-tweet\"><p>I gave the fly brain $100 to trade bitcoin.</p><p>Dopamine neurons are stimulated when the fly makes profit. Neuron activity controls buy/sell decisions and makes trades on coinbase.</p><p>Will the fly get rich? <a href=\"https://t.co/XVWSFattGu\" rel=\"noopener noreferrer\">https://t.co/XVWSFattGu</a></p>— Alex Wormuth (@wormuth) <a href=\"https://x.com/wormuth/status/2098012107652391357?ref_src=twsrc%5Etfw\" rel=\"noopener noreferrer\">September 10, 2026</a></blockquote><ol start=\"5\"><li><p><strong>Dancing YMCA</strong></p></li></ol><blockquote class=\"twitter-tweet\"><p>This fly can no longer experience love\nI fine-tuned a MaleCNS model to hold Y-M-C-A poses in response to 4 specific tones. </p><p>LoVP92, the section that held reproductive ambitions seems most affected. </p><p>Open sourcing training code soon <a href=\"https://t.co/2uxvXkAJQq\" rel=\"noopener noreferrer\">https://t.co/2uxvXkAJQq</a></p>— dhruv bhatia (@dhruvbhatia0) <a href=\"https://x.com/dhruvbhatia0/status/2097047404239581265?ref_src=twsrc%5Etfw\" rel=\"noopener noreferrer\">September 7, 2026</a></blockquote><h3>초파리에게 번아웃이 올 것 같이 느껴질 지경이었다.<br>이 현상을 바라보다 일종의 초파리 학대같이 느껴져 재미로 초파리 유언장을 만들었다.</h3><h3><em>They Ruined Me</em>, 2026</h3><figure data-writing-image=\"true\" style=\"width: 75%;\"><img src=\"../../assets/writing/uploads/037610a334a24f81b557c00d06f57dbc.png\" alt=\"An Abused Fruit Fly's Dying Message.\"><figcaption>An Abused Fruit Fly's Dying Message. <span data-photo-source=\"true\">Source : Me</span></figcaption></figure><h3>그 이후로 내가 처음 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까?였다.<br>초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,<br>디지털화된 그들의 뇌(공부하며 알아가보니 이건 비약이었지만)에 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까?같은 질문이었다.</h3><h3>♫ <strong>Sh-Boom (Life Could Be a Dream)</strong></h3><iframe src=\"https://www.youtube.com/embed/9jt_q1jM89Y?si=08C9XXpFHudrxMlj\" title=\"영상\" width=\"560\" height=\"315\" allowfullscreen=\"\" loading=\"lazy\"></iframe><iframe src=\"https://www.youtube.com/embed/iIfeceS0i4c?si=hy8FHOqX4_odSsEi\" title=\"영상\" width=\"560\" height=\"315\" allowfullscreen=\"\" loading=\"lazy\"></iframe><h3>처음에는 단순히 초파리의 시점에서 본 세계가 궁금했다. 초파리가 끌리는 것, 피하는 것, 먹이를 찾는 움직임을 따라 카메라가 움직인다면 인간이 찍는 영상과는 전혀 다른 기록이 나오지 않을까 생각했다. 초파리도 기억을 가지고 있을까?<br>한동안은 초파리의 기억이 짧다면 디지털 환경에서 추가적인 저장장치를 붙여 더 긴 기록을 만들 수 있지 않을까 하는 생각도 했다. 하지만 이 아이디어는 실제 실험으로 발전하지 않았다.</h3><h3>그 이후로 내가 초반에 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까? 기억이 있다면, 과거라는 것도 존재하는가? 였다.<br>초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,<br>디지털화된 그들의 뇌에 추가적인 가상의 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까? 그러나 이것은 일종의 사이보그 초파리이지 초파리 그 자체는 아니라고 생각했다.</h3><div data-writing-bubble=\"true\" style=\"background-color: rgb(232, 243, 255); color: rgb(23, 54, 91); border-radius: 18px; padding: 1em 1.25em; margin: 1em 0px; max-width: 100%; box-sizing: border-box;\"><h3><strong>0. 출발 - “커넥톰이 있으면 디지털 초파리 뇌를 가진 건가?”</strong></h3><p></p></div><h3>처음에는 MaleCNS connectome 공개 소식을 접하고, 상당히 직관적으로 <strong>초파리의 뇌가 컴퓨터 안에 복원된 것</strong>에 가까운 상상을 했다. 그래서 초기에 나온 생각들은 위에 써 둔 것과 같이 비교적 자유로웠다.</h3><ul><li><p>초파리의 POV 영상</p></li><li><p>기억을 늘려주면 vlog를 만들 수 있을까?</p></li><li><p>초파리의 두뇌를 다른 형태의 '몸'에 넣으면 어떻게 될까?</p></li><li><p>초파리에게 인간 언어를 학습시키면?</p></li><li><p>사랑편지를 쓰게 하면?</p></li></ul><h3>하지만 공부를 하다 보니 첫번째 균열이 생겼다. 커넥툼은 '디지털 뇌'가 아니라 연결 구조다.</h3><h3><strong>[초기 가정]</strong><br>connectome → brain → behavior</h3><h3><strong>[발견한 모순]</strong><br>connectome → connectivity<br>그런데 behavior가 나오려면 여전히 dynamics, sensory input, motor output이 필요하다.</h3><h3><strong>1. connectome_fly_world_</strong><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://v055.py\"><strong>v055.py</strong></a><strong> - “그러면 실제로 움직이는 초파리를 만들어보자.”</strong></h3><h3 style=\"text-align: center;\">WORLD<br>↓<br>artificial sensory input<br>↓<br>MaleCNS-derived connectivity<br>↓<br>descending neuron activity<br>↓<br>motor readout<br>↓<br>movement</h3><h3></h3><h3>이 초파리의 life model은 매우 간단하게 만들었다. 내가 생각하는 초파리는 돌아다니고, 먹이가 필요하고, 짝짓기를 하고, 알을 낳고, 죽는 단순한 사이클을 가지고 있었다. 그래서 hunger, food location, lifespan, movement 등을 직접 설정했다. MaleCNS-derived sensory/intermediate/DN matrices도 실제로 로드했고, 가상세계의 먹이 위치를 좌우 sensory signal로 변환했다.</h3><h3>하지만 두번째 모순을 발견했다.</h3><h3>Male CNS를 넣으면 초파리가 행동할 것 같지만, <strong>MaleCNS를 사용하기는 하는데, “세계가 신경계에 어떻게 들어가는지”와 “신경 활동이 어떻게 몸의 움직임이 되는지”는 내가 만들고 설정해야 한다는 사실이다. 이 모순이 무언가를 만들고 구현하는 과정에서 계속해서 브레이크를 걸었다. 외부 시스템으로 내가 무언가를 설정하는 순간 이 초파리는 내가 조작한 것을 수행해내는 연기자에 가깝다.</strong></h3><h3></h3><p></p>\n",
+    "baseline": "{\"blocks\":[{\"align\":\"left\",\"id\":\"559edfe0-c6e3-4d9a-897c-c41bfddd7b7f\",\"ko\":\"**<When I say that something has learned, experienced, or expressed something, what evidence would actually allow me to say that?>**\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"b1f30663-1126-4594-8c05-6d4591a9b3e9\",\"ko\":\"**초파리 커넥툼으로부터 출발해, 어떤 존재가 경험하고, 학습하고, 표현했다고 말할 수 있는 조건은 무엇이며, 그 과정에서 창작자는 어디까지 개입할 수 있는가?까지 온 탐구과정을 기록해보게 되었다.**\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"6d298655-df3e-4a45-8679-f1cb8317c548\",\"ko\":\"**2026. 09.03**\\n[https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/)\\n구글에서 초파리의 뇌 신경망 지도를 공개했다.\\n처음 소식을 접했을 땐 커넥툼의 개념을 명확히 파악하지 못한 상태라, 초파리의 뇌가 디지털에서 복원된 것이라고 생각했다.\\n커넥툼은 지하철 시스템으로 비유하면 지하철 노선도 같은 개념이고, 노선도가 있다고 해서 우리가 교통 시스템을 이해할 수는 없는 것 처럼, 신경망의 모습을 복원한 것에 가까웠다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"columns\":1,\"gap\":8,\"href\":\"\",\"id\":\"3ed687ac-9f4b-48fd-8a46-e6f1e657f2dd\",\"items\":[{\"alt\":\"Figure1. Male Fly Connectum.\",\"id\":\"247ea94c-35df-419b-8958-1349200deb52\",\"poster\":\"\",\"sourceName\":\"Google Research\",\"sourceUrl\":\"https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/\",\"src\":\"assets/writing/uploads/2f21911b493c49f8af8f62114914a101.png\"}],\"koCaption\":\"Figure1. Male Fly Connectum.\",\"spaceAfter\":1.2,\"type\":\"media\",\"width\":50},{\"align\":\"left\",\"id\":\"9abb581e-b3d1-42ed-86ae-18e897095b58\",\"ko\":\"**2026. 09. 06**\\n사람들은 이것을 가지고 재미있는 실험들을 하기 시작했다.\\nBeatsaber, Doom, Minecraft를 Male fly CNS와 연결하여 시뮬레이션을 돌린다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"1ca200fa-bcda-47a2-8bd6-aee3ca342b48\",\"ko\":\"1. **Beatsaber**\",\"spaceAfter\":1.2,\"style\":\"paragraph\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"cde8a7de-7fb4-4fb8-86ea-0ceaee1935d6\",\"ko\":\"the fly brain can play beat saber https://t.co/AqKMqD6gzP\\n— lyra (@_lyraaaa_) [September 9, 2026](https://x.com/_lyraaaa_/status/2097527368919470162?ref_src=twsrc%5Etfw)\",\"spaceAfter\":1.2,\"style\":\"quote\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"d8cb0049-f5f6-41fa-82ad-fb355ba22a84\",\"ko\":\"2. **Doom**\",\"spaceAfter\":1.2,\"style\":\"paragraph\",\"type\":\"text\"},{\"align\":\"left\",\"columns\":1,\"gap\":8,\"href\":\"\",\"id\":\"b3b68605-09a9-468f-84d2-2cc229eae5e4\",\"items\":[{\"alt\":\"Figure 2. Fruit fly playing DOOM\",\"id\":\"94fa3979-5752-4b9e-86b9-b2be9e98fa11\",\"poster\":\"\",\"sourceName\":\"CNET\",\"sourceUrl\":\"https://www.cnet.com/science/simulated-fruit-fly-brain-plays-doom/\",\"src\":\"assets/writing/uploads/eb0942c863a541589eac6f302af5c633.webp\"}],\"koCaption\":\"Figure 2. Fruit fly playing DOOM\",\"spaceAfter\":1.2,\"type\":\"media\",\"width\":50},{\"align\":\"left\",\"id\":\"f6a49d3d-48d6-46f5-86eb-cce1a8f19f2a\",\"ko\":\"3. **Minecraft**\\n[https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT](https://youtu.be/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT)\",\"spaceAfter\":1.2,\"style\":\"paragraph\",\"type\":\"text\"},{\"align\":\"left\",\"columns\":1,\"gap\":8,\"href\":\"\",\"id\":\"3ba26aa1-848c-4001-8055-3f7fd20b012c\",\"items\":[{\"alt\":\"YouTube video player\",\"id\":\"eb6b42f4-651e-4025-8c16-f5fb2e282212\",\"poster\":\"\",\"sourceName\":\"\",\"sourceUrl\":\"\",\"src\":\"https://www.youtube.com/embed/BUkLWjcoBc0?si=KlRoUrNpvu6Mw6vT\"}],\"koCaption\":\"\",\"spaceAfter\":1.2,\"type\":\"media\",\"width\":100},{\"align\":\"left\",\"id\":\"72db1fd7-20ea-48c4-8e9c-89e79457001d\",\"ko\":\"이에 더해 재미있는 행동들이 추가되기 시작했다.\\n초파리는 일종의 ai와 관련된 밈이 되어 세상을 떠돌기 시작했다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"dd224b3f-e954-4965-8bb9-4c18b65ba765\",\"ko\":\"4. **Bitcoin Trading**\",\"spaceAfter\":1.2,\"style\":\"paragraph\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"63319a31-fcba-47f2-8427-b316426344c9\",\"ko\":\"I gave the fly brain $100 to trade bitcoin.\\nDopamine neurons are stimulated when the fly makes profit. Neuron activity controls buy/sell decisions and makes trades on coinbase.\\nWill the fly get rich? [https://t.co/XVWSFattGu](https://t.co/XVWSFattGu)\\n— Alex Wormuth (@wormuth) [September 10, 2026](https://x.com/wormuth/status/2098012107652391357?ref_src=twsrc%5Etfw)\",\"spaceAfter\":1.2,\"style\":\"quote\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"70115255-99d8-4848-8b3a-d5ed36905889\",\"ko\":\"5. **Dancing YMCA**\",\"spaceAfter\":1.2,\"style\":\"paragraph\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"42ad3d18-3127-4fd4-8b7b-f9c5ec52de02\",\"ko\":\"This fly can no longer experience love\\nI fine-tuned a MaleCNS model to hold Y-M-C-A poses in response to 4 specific tones. \\nLoVP92, the section that held reproductive ambitions seems most affected. \\nOpen sourcing training code soon [https://t.co/2uxvXkAJQq](https://t.co/2uxvXkAJQq)\\n— dhruv bhatia (@dhruvbhatia0) [September 7, 2026](https://x.com/dhruvbhatia0/status/2097047404239581265?ref_src=twsrc%5Etfw)\",\"spaceAfter\":1.2,\"style\":\"quote\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"b814cd56-0671-4d61-80a6-338da705a29f\",\"ko\":\"초파리에게 번아웃이 올 것 같이 느껴질 지경이었다.\\n이 현상을 바라보다 일종의 초파리 학대같이 느껴져 재미로 초파리 유언장을 만들었다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"42f26c84-3d0b-4bf6-88b8-3953d80f69d9\",\"ko\":\"*They Ruined Me*, 2026\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"columns\":1,\"gap\":8,\"href\":\"\",\"id\":\"ed2f2a1e-bfd0-430e-87ca-0baf4ec69390\",\"items\":[{\"alt\":\"An Abused Fruit Fly's Dying Message.\",\"id\":\"6eef9976-7ab1-4fb8-896c-30c62d9ac98f\",\"poster\":\"\",\"sourceName\":\"Source : Me\",\"sourceUrl\":\"\",\"src\":\"assets/writing/uploads/037610a334a24f81b557c00d06f57dbc.png\"}],\"koCaption\":\"An Abused Fruit Fly's Dying Message.\",\"spaceAfter\":1.2,\"type\":\"media\",\"width\":75},{\"align\":\"left\",\"id\":\"90d855fb-2517-4581-89c4-bcd3fccbc7dd\",\"ko\":\"그 이후로 내가 처음 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까?였다.\\n초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,\\n디지털화된 그들의 뇌(공부하며 알아가보니 이건 비약이었지만)에 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까?같은 질문이었다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"ab3fb703-84f4-435b-8f78-3eb66d54fb78\",\"ko\":\"♫ **Sh-Boom (Life Could Be a Dream)**\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"columns\":1,\"gap\":8,\"href\":\"\",\"id\":\"7f8b699a-f0fe-484e-8fd5-0465687989e7\",\"items\":[{\"alt\":\"영상\",\"id\":\"9d3810f9-4d31-42d4-81c5-eba4d079154c\",\"poster\":\"\",\"sourceName\":\"\",\"sourceUrl\":\"\",\"src\":\"https://www.youtube.com/embed/9jt_q1jM89Y?si=08C9XXpFHudrxMlj\"}],\"koCaption\":\"\",\"spaceAfter\":1.2,\"type\":\"media\",\"width\":100},{\"align\":\"left\",\"columns\":1,\"gap\":8,\"href\":\"\",\"id\":\"d05a0ea5-afc7-4284-85df-30d5ef11b1e2\",\"items\":[{\"alt\":\"영상\",\"id\":\"a2d8bc4b-aeb3-405f-8d36-9b803fc00ce2\",\"poster\":\"\",\"sourceName\":\"\",\"sourceUrl\":\"\",\"src\":\"https://www.youtube.com/embed/iIfeceS0i4c?si=hy8FHOqX4_odSsEi\"}],\"koCaption\":\"\",\"spaceAfter\":1.2,\"type\":\"media\",\"width\":100},{\"align\":\"left\",\"id\":\"3f29056d-a1a5-44e5-88f7-818a09736ba1\",\"ko\":\"처음에는 단순히 초파리의 시점에서 본 세계가 궁금했다. 초파리가 끌리는 것, 피하는 것, 먹이를 찾는 움직임을 따라 카메라가 움직인다면 인간이 찍는 영상과는 전혀 다른 기록이 나오지 않을까 생각했다. 초파리도 기억을 가지고 있을까?\\n한동안은 초파리의 기억이 짧다면 디지털 환경에서 추가적인 저장장치를 붙여 더 긴 기록을 만들 수 있지 않을까 하는 생각도 했다. 하지만 이 아이디어는 실제 실험으로 발전하지 않았다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"8a5da5a9-24a7-45ea-8020-522fad49823d\",\"ko\":\"그 이후로 내가 초반에 가졌던 궁금증은, 그럼 초파리도 기억을 가지고 있을까? 기억이 있다면, 과거라는 것도 존재하는가? 였다.\\n초파리가 vlog 를 찍는다면 어떤 시각적 결과물이 나올까? 초파리의 뇌가 인간과 비교할 수 없을 만큼 작아서 기억의 길이가 짧을 수 밖에 없다면,\\n디지털화된 그들의 뇌에 추가적인 가상의 저장장치를 달아주면 될까? 그러면 그들 또한 기억에 기반한 기록을 할 수 있을까? 그러나 이것은 일종의 사이보그 초파리이지 초파리 그 자체는 아니라고 생각했다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"7fa0d6d9-77f7-47fd-84b2-a8532eac5c07\",\"ko\":\"**0. 출발 - “커넥톰이 있으면 디지털 초파리 뇌를 가진 건가?”**\",\"spaceAfter\":1.2,\"style\":\"paragraph\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"532883d1-7313-45a8-88df-7e51d2556718\",\"ko\":\"처음에는 MaleCNS connectome 공개 소식을 접하고, 상당히 직관적으로 **초파리의 뇌가 컴퓨터 안에 복원된 것**에 가까운 상상을 했다. 그래서 초기에 나온 생각들은 위에 써 둔 것과 같이 비교적 자유로웠다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"7003d6be-23e8-4e81-8cca-fe8dfd24b9f1\",\"ko\":\"초파리의 POV 영상\\n\\n기억을 늘려주면 vlog를 만들 수 있을까?\\n\\n초파리의 두뇌를 다른 형태의 '몸'에 넣으면 어떻게 될까?\\n\\n초파리에게 인간 언어를 학습시키면?\\n\\n사랑편지를 쓰게 하면?\",\"spaceAfter\":1.2,\"style\":\"list\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"058f7a21-c0a2-4e07-826b-070106b74aa9\",\"ko\":\"하지만 공부를 하다 보니 첫번째 균열이 생겼다. 커넥툼은 '디지털 뇌'가 아니라 연결 구조다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"afe4b335-1048-40b7-873b-084bc1cc900a\",\"ko\":\"**[초기 가정]**\\nconnectome → brain → behavior\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"961f1394-26b1-42c4-898d-f59b504d9060\",\"ko\":\"**[발견한 모순]**\\nconnectome → connectivity\\n그런데 behavior가 나오려면 여전히 dynamics, sensory input, motor output이 필요하다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"a0948f97-dcb2-4816-8001-53c49aa34933\",\"ko\":\"**1. connectome_fly_world_**[v055.py](http://v055.py/)** - “그러면 실제로 움직이는 초파리를 만들어보자.”**\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"center\",\"id\":\"dd6ab415-1609-4241-8b12-93dc64eeabf1\",\"ko\":\"WORLD\\n↓\\nartificial sensory input\\n↓\\nMaleCNS-derived connectivity\\n↓\\ndescending neuron activity\\n↓\\nmotor readout\\n↓\\nmovement\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"936bf9fa-d82f-4106-8668-bed7b320ee70\",\"ko\":\"이 초파리의 life model은 매우 간단하게 만들었다. 내가 생각하는 초파리는 돌아다니고, 먹이가 필요하고, 짝짓기를 하고, 알을 낳고, 죽는 단순한 사이클을 가지고 있었다. 그래서 hunger, food location, lifespan, movement 등을 직접 설정했다. MaleCNS-derived sensory/intermediate/DN matrices도 실제로 로드했고, 가상세계의 먹이 위치를 좌우 sensory signal로 변환했다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"4fe17dae-2e5c-463b-873f-8ed09034c3e9\",\"ko\":\"하지만 두번째 모순을 발견했다.\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"},{\"align\":\"left\",\"id\":\"99b75b5c-fef5-4cee-8556-a27fe7063ddc\",\"ko\":\"Male CNS를 넣으면 초파리가 행동할 것 같지만, **MaleCNS를 사용하기는 하는데, “세계가 신경계에 어떻게 들어가는지”와 “신경 활동이 어떻게 몸의 움직임이 되는지”는 내가 만들고 설정해야 한다는 사실이다. 이 모순이 무언가를 만들고 구현하는 과정에서 계속해서 브레이크를 걸었다. 외부 시스템으로 내가 무언가를 설정하는 순간 이 초파리는 내가 조작한 것을 수행해내는 연기자에 가깝다.**\",\"spaceAfter\":1.2,\"style\":\"heading\",\"type\":\"text\"}],\"date\":\"2026-09-06\",\"title\":\"초파리도 사랑 편지를 쓸 수 있을까? “Can a fruit fly write a love letter?”\"}"
+  }
+}
