@@ -34,7 +34,7 @@ function TypeControls({value,onChange,block=false}){
 }
 function MediaThumb({item,resolveMedia,localPhoto,localPoster,sandboxMode}){
  const kind=mediaKind(item.src);
- return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={resolveMedia(item.src)} poster={item.poster?(localPoster||(!sandboxMode&&photoFallback(item.poster))||resolveMedia(item.poster)):undefined} controls preload="metadata" playsInline/>:<a href={item.src} target="_blank" rel="noreferrer">영상 링크 ↗</a>;
+ return kind==='image'?<ArticleImage item={item} resolveMedia={resolveMedia} localPhoto={localPhoto} sandboxMode={sandboxMode}/>:kind==='video'?<video src={resolveMedia(item.src)} poster={item.poster?(localPoster||(!sandboxMode&&photoFallback(item.poster))||resolveMedia(item.poster)):undefined} controls preload="metadata" playsInline/>:kind==='embed'&&!sandboxMode?<><iframe src={item.src} title={item.alt||"영상"} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><a href={item.src} target="_blank" rel="noreferrer">영상 링크 ↗</a></>:<a href={item.src} target="_blank" rel="noreferrer">영상 링크 ↗</a>;
 }
 function FlowText({value,onChange,label,placeholder,kind='paragraph',onFocus,onKeyDown,focus=false,blockType=null}){
  const ref=useRef(null),typography=useContext(TypographyContext);
@@ -272,13 +272,16 @@ export default function ArticleWriter({sandboxMode=false,capturePoster=captureVi
       {view!=='en'&&<FlowText label={'한국어 원본 문단 '+(index+1)} placeholder="문단을 작성하세요…" value={b.ko} kind={b.style} blockType={b} onChange={v=>block(b.id,x=>({...x,ko:v}))} onKeyDown={e=>shortcut(e,b)} focus={focusId===b.id}/>}
       {view!=='ko'&&<div className="article-en-cell"><FlowText label={'English paragraph '+(index+1)} placeholder="English translation…" value={t.text||''} kind={b.style} blockType={b} onChange={v=>updateTranslation(b,{text:v})}/>{renderSuggestion('text:'+b.id)}<button type="button" className={'article-inline-approval '+status} aria-label={'문단 '+(index+1)+' '+statuses[status]} title={statuses[status]} onClick={()=>approve(b)} disabled={status==='approved'}>{status==='approved'?'✓':'○'}</button></div>}
      </div>:<>
-      <div className="article-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap,width:b.width+'%',margin:b.align==='center'?'0 auto':b.align==='right'?'0 0 0 auto':'0 auto 0 0'}}>
-       {b.items.map(i=><div key={i.id}><MediaThumb item={i} resolveMedia={resolveMedia} localPhoto={localPhotos[i.src]} localPoster={localPhotos[i.poster]} sandboxMode={sandboxMode}/><SourceNote item={i}/></div>)}
+      <div className={'article-pair article-media-pair '+(view==='both'?'':'single')}>
+       {(view==='both'?['ko','en']:[view]).map(lang=><div key={lang} data-media-language={lang}>
+        <div className="article-media-grid" style={{gridTemplateColumns:'repeat('+b.columns+',minmax(0,1fr))',gap:b.gap,width:b.width+'%',margin:b.align==='center'?'0 auto':b.align==='right'?'0 0 0 auto':'0 auto 0 0'}}>
+         {b.items.map(i=><div key={i.id}><MediaThumb item={lang==='en'?{...i,alt:t.alts?.[i.id]||i.alt}:i} resolveMedia={resolveMedia} localPhoto={localPhotos[i.src]} localPoster={localPhotos[i.poster]} sandboxMode={sandboxMode}/><SourceNote item={i}/></div>)}
+        </div>
+        {b.items.length>0&&<div className="article-flow-caption">
+         {lang==='ko'?<FlowText label={'한국어 캡션 '+(index+1)} placeholder="캡션 (선택)" value={b.koCaption} onChange={v=>block(b.id,x=>({...x,koCaption:v}))}/>:<div className="article-en-cell"><FlowText label={'English caption '+(index+1)} placeholder="Caption (optional)" value={t.caption||''} onChange={v=>updateTranslation(b,{caption:v})}/>{renderSuggestion('caption:'+b.id)}<button type="button" className={'article-inline-approval '+status} title={statuses[status]} aria-label={'미디어 '+(index+1)+' '+statuses[status]} disabled={status==='approved'} onClick={()=>approve(b)}>{status==='approved'?'✓':'○'}</button></div>}
+        </div>}
+       </div>)}
       </div>
-      {b.items.length>0&&<div className={'article-pair article-flow-caption '+(view==='both'?'':'single')}>
-       {view!=='en'&&<FlowText label={'한국어 캡션 '+(index+1)} placeholder="캡션 (선택)" value={b.koCaption} onChange={v=>block(b.id,x=>({...x,koCaption:v}))}/>}
-       {view!=='ko'&&<div className="article-en-cell"><FlowText label={'English caption '+(index+1)} placeholder="Caption (optional)" value={t.caption||''} onChange={v=>updateTranslation(b,{caption:v})}/>{renderSuggestion('caption:'+b.id)}<button type="button" className={'article-inline-approval '+status} title={statuses[status]} aria-label={'미디어 '+(index+1)+' '+statuses[status]} disabled={status==='approved'} onClick={()=>approve(b)}>{status==='approved'?'✓':'○'}</button></div>}
-      </div>}
      </>}
      {settings&&<div className="article-inspector" aria-label={b.type==='media'?'미디어 상세 설정':'문단 상세 설정'}>
       <div className="article-controls"><strong>{b.type==='text'?'문단 서식':'미디어 · 출처 설정'}</strong><button type="button" onClick={()=>setSettingsFor(null)}>닫기</button></div>
