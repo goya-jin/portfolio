@@ -134,3 +134,5 @@
 .article-cms .article-inline-insert button:hover{background:#f2f2f2;color:#222}
 .article-cms .article-publish{margin-top:8px;padding-top:8px}
 @media(max-width:760px){.article-cms .article-editor-scroll{height:clamp(280px,55dvh,650px);padding:10px}.article-cms .article-editor-scroll .document-toolbar{top:-10px}.article-cms .article-sticky{padding:4px 7px}.article-cms .article-inline-insert{opacity:1}}
+
+.article-media-pair>[data-media-language]{min-width:0}.article-media-grid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.article-media-pair .article-flow-caption{min-width:0}

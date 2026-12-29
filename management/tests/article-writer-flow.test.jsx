@@ -35,7 +35,7 @@ test('continuous document hides block details, keeps all paragraphs visible, and
  assert.equal(screen.getByLabelText('한국어 원본 문단 3').value,'세 번째 문단');
  assert.equal(screen.queryByLabelText('출처 링크 (선택)'),null);
  assert.equal(screen.queryByLabelText('서식'),null);
- fireEvent.click(screen.getByAltText(''));
+ fireEvent.click(within(screen.container.querySelector('[data-media-language="ko"]')).getByAltText(''));
  fireEvent.click(screen.getByRole('button',{name:'미디어 · 출처 설정'}));
  fireEvent.change(screen.getByLabelText('주석 또는 출처'),{target:{value:'Research archive'}});
  fireEvent.change(screen.getByLabelText('출처 링크 (선택)'),{target:{value:'https://example.com/source?q=1'}});
@@ -258,4 +258,24 @@ test('body is a dedicated scrolling region with stable independent language view
  assert.equal(pane.scrollTop,90);
  fireEvent.click(screen.getByRole('button',{name:'블록 2 뒤에 미디어 추가'}));
  await waitFor(()=>{const blocks=JSON.parse(localStorage.getItem(key)).article.blocks;assert.equal(blocks[2].type,'media');assert.equal(blocks[3].id,a.blocks[2].id)});
+});
+
+test('parallel review mirrors every shared photo, local video and embed in both language columns without duplicating stored references',async()=>{
+ const a=newArticle(randomUUID(),'2026-12-24',randomUUID);a.title='Shared media';a.blocks[0].ko='한국어';
+ const media=newBlock(randomUUID(),'media');media.width=50;media.items=[{id:randomUUID(),src:'assets/photo.jpg',alt:'Photo',poster:''},{id:randomUUID(),src:'assets/video.mp4',alt:'Video',poster:''},{id:randomUUID(),src:'https://www.youtube.com/embed/BaW_jenozKc',alt:'Embed',poster:''}];a.blocks.push(media);
+ const key='goya-writing-article-v1:'+a.id;localStorage.setItem(key,JSON.stringify({article:a,sha:null,postSha:null}));localStorage.setItem('goya-writing-article-active-v1',a.id);
+ globalThis.fetch=async url=>({ok:true,json:async()=>url==='/api/posts'?{posts:[]}:{articles:[],writable:true}});
+ const screen=render(<ArticleWriter/>);await waitFor(()=>assert.ok(screen.getByLabelText('한국어 문서 본문')));
+ fireEvent.click(screen.getByRole('button',{name:'한영 검토'}));
+ for(const lang of ['ko','en']){
+  const column=screen.container.querySelector('[data-media-language="'+lang+'"]');
+  assert.equal(column.querySelector('img').getAttribute('src'), 'https://raw.githubusercontent.com/goya-jin/portfolio/main/assets/photo.jpg');
+  assert.match(column.querySelector('video').getAttribute('src'),/assets\/video\.mp4$/);
+  assert.equal(column.querySelector('iframe').getAttribute('src'),'https://www.youtube.com/embed/BaW_jenozKc');
+  assert.equal(column.querySelector('.article-media-grid').style.width,'50%');
+ }
+ assert.equal(JSON.parse(localStorage.getItem(key)).article.blocks[1].items.length,3);
+ fireEvent.click(screen.getByRole('button',{name:'English'}));
+ assert.equal(screen.container.querySelectorAll('[data-media-language]').length,1);
+ assert.ok(screen.container.querySelector('[data-media-language="en"] iframe'));
 });
