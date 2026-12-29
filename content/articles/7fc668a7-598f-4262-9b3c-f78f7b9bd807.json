@@ -564,6 +564,25 @@
       "spaceAfter": 1.2
     },
     {
+      "id": "c2d49222-1f98-4637-982f-dc8ba0e8b654",
+      "type": "media",
+      "items": [
+        {
+          "id": "bf209674-23c0-4a44-9e69-8cafe860f4b0",
+          "src": "assets/writing/shared/e8c4cae6927eed1042436f5fa4a3c1407264b118e739e766ec8a8caf36579467.jpg",
+          "alt": "",
+          "poster": ""
+        }
+      ],
+      "koCaption": "",
+      "align": "left",
+      "width": 100,
+      "columns": 1,
+      "gap": 8,
+      "spaceAfter": 1.2,
+      "href": ""
+    },
+    {
       "id": "96879757-5677-47b2-beca-74f3a06973dd",
       "type": "text",
       "style": "paragraph",
@@ -802,6 +821,11 @@
     "a83b62f6-4223-4600-a1b5-1075d948d400": {
       "text": "Usually, a person writes the words, but this time the order was reversed. The sentence existed first, then the handwriting suited to that sentence was made, and then a person who might have written it came into being.",
       "approvedSource": "[\"text\",\"보통은 사람이 글씨를 쓰지만, 이번에는 그 순서가 반대였다. 문장이 먼저 존재했고, 그 문장에 어울리는 손글씨가 만들어졌으며, 그 글씨를 썼을 법한 사람이 생겨났다.\"]"
+    },
+    "c2d49222-1f98-4637-982f-dc8ba0e8b654": {
+      "caption": "",
+      "alts": {},
+      "approvedSource": null
     },
     "96879757-5677-47b2-beca-74f3a06973dd": {
       "text": "In that process, not only the social and cultural associations learned by AI, but also my own biases and imagination, were involved. Looking at the handwriting of a person who did not exist, we were deciding that it was too young, too neat, or not right for them. Thinking about it, I had imagined the environment of the restaurant where this person works, the pen likely rolling around on the counter, and even the time they would have spent writing the note. None of these actually existed, but they became the grounds for deciding the form of the handwriting.",
@@ -1380,6 +1404,25 @@
         "spaceAfter": 1.2
       },
       {
+        "id": "c2d49222-1f98-4637-982f-dc8ba0e8b654",
+        "type": "media",
+        "items": [
+          {
+            "id": "bf209674-23c0-4a44-9e69-8cafe860f4b0",
+            "src": "assets/writing/shared/e8c4cae6927eed1042436f5fa4a3c1407264b118e739e766ec8a8caf36579467.jpg",
+            "alt": "",
+            "poster": ""
+          }
+        ],
+        "koCaption": "",
+        "align": "left",
+        "width": 100,
+        "columns": 1,
+        "gap": 8,
+        "spaceAfter": 1.2,
+        "href": ""
+      },
+      {
         "id": "96879757-5677-47b2-beca-74f3a06973dd",
         "type": "text",
         "style": "paragraph",
@@ -1611,6 +1654,11 @@
       "a83b62f6-4223-4600-a1b5-1075d948d400": {
         "text": "Usually, a person writes the words, but this time the order was reversed. The sentence existed first, then the handwriting suited to that sentence was made, and then a person who might have written it came into being.",
         "approvedSource": "[\"text\",\"보통은 사람이 글씨를 쓰지만, 이번에는 그 순서가 반대였다. 문장이 먼저 존재했고, 그 문장에 어울리는 손글씨가 만들어졌으며, 그 글씨를 썼을 법한 사람이 생겨났다.\"]"
+      },
+      "c2d49222-1f98-4637-982f-dc8ba0e8b654": {
+        "caption": "",
+        "alts": {},
+        "approvedSource": null
       },
       "96879757-5677-47b2-beca-74f3a06973dd": {
         "text": "In that process, not only the social and cultural associations learned by AI, but also my own biases and imagination, were involved. Looking at the handwriting of a person who did not exist, we were deciding that it was too young, too neat, or not right for them. Thinking about it, I had imagined the environment of the restaurant where this person works, the pen likely rolling around on the counter, and even the time they would have spent writing the note. None of these actually existed, but they became the grounds for deciding the form of the handwriting.",
