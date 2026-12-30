@@ -119,6 +119,65 @@
         "hidden": []
       },
       "shortId": "3d51d9a752d94349190a60ef8494bfb43ebfd02cf413af3e18c2ee1517e4204e"
+    },
+    {
+      "id": "89212fc13e8889b563cab27b6ee22af9c3696e737930c498751d485662ef8056",
+      "label": "Emergent Digital Media",
+      "createdAt": "2026-12-30T15:37:44.974Z",
+      "revokedAt": null,
+      "profile": {
+        "order": [
+          "jelly.html",
+          "maison-margiela-x-gentle-monster-3rd.html",
+          "bratz.html",
+          "bold-2-0-1.html",
+          "bold-1-0.html",
+          "maison-margiela-x-gentle-monster-1st.html",
+          "maison-margiela-x-gentle-monster-2nd.html",
+          "tekken-8.html",
+          "lookbook_photography.html#2025",
+          "lookbook_photography.html#2023",
+          "x-moncler-genius.html",
+          "personal-service.html",
+          "gd.html",
+          "x-hba.html",
+          "dheygere.html",
+          "samsung-x-thom-browne.html",
+          "jayu.html",
+          "short-film-fig.html",
+          "16-freeze-frames.html",
+          "1960-altibzz-altiverb.html",
+          "diana.html",
+          "arcadia-mv.html",
+          "kyejeol.html"
+        ],
+        "featured": [
+          "jelly.html",
+          "maison-margiela-x-gentle-monster-3rd.html",
+          "bratz.html",
+          "bold-2-0-1.html",
+          "bold-1-0.html",
+          "maison-margiela-x-gentle-monster-1st.html",
+          "maison-margiela-x-gentle-monster-2nd.html",
+          "tekken-8.html",
+          "lookbook_photography.html#2025",
+          "lookbook_photography.html#2023",
+          "x-moncler-genius.html",
+          "personal-service.html",
+          "gd.html",
+          "x-hba.html",
+          "dheygere.html",
+          "samsung-x-thom-browne.html",
+          "jayu.html",
+          "short-film-fig.html",
+          "16-freeze-frames.html",
+          "1960-altibzz-altiverb.html",
+          "diana.html",
+          "arcadia-mv.html",
+          "kyejeol.html"
+        ],
+        "hidden": []
+      }
     }
   ]
 }
