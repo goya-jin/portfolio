@@ -423,7 +423,7 @@
       "items": [
         {
           "id": "6fc94be4-54d7-46fe-b38e-3ab1fc9bf768",
-          "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/97982d54-a921-48ca-aa5a-512e501589a3-vHSZB4cnhec1gCsBEf9nM15TfQQiyB.mov",
+          "src": "assets/writing/shared/97982d54-a921-48ca-aa5a-512e501589a3-vHSZB4cnhec1gCsBEf9nM15TfQQiyB.mp4",
           "alt": "",
           "poster": "assets/writing/shared/da7236eb2b985bbc85cfe84ecc93b5aad774d41a7350ebac7483ca1ec62887e9.jpg"
         }
@@ -496,7 +496,7 @@
       "items": [
         {
           "id": "db19829b-a9ea-4f62-861c-59eac9af3251",
-          "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/d4c90a59-afee-47bb-9fcc-cfe21388d635-yQiDvHmEh7Jmh4pcSaHowq17T3ddpO.mov",
+          "src": "assets/writing/shared/d4c90a59-afee-47bb-9fcc-cfe21388d635-yQiDvHmEh7Jmh4pcSaHowq17T3ddpO.mp4",
           "alt": "",
           "poster": "assets/writing/shared/73b72fee7feba3473eb08ed7f6b93d0948a2909ea6b682758f89062e24326893.jpg"
         }
@@ -1263,7 +1263,7 @@
         "items": [
           {
             "id": "6fc94be4-54d7-46fe-b38e-3ab1fc9bf768",
-            "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/97982d54-a921-48ca-aa5a-512e501589a3-vHSZB4cnhec1gCsBEf9nM15TfQQiyB.mov",
+            "src": "assets/writing/shared/97982d54-a921-48ca-aa5a-512e501589a3-vHSZB4cnhec1gCsBEf9nM15TfQQiyB.mp4",
             "alt": "",
             "poster": "assets/writing/shared/da7236eb2b985bbc85cfe84ecc93b5aad774d41a7350ebac7483ca1ec62887e9.jpg"
           }
@@ -1336,7 +1336,7 @@
         "items": [
           {
             "id": "db19829b-a9ea-4f62-861c-59eac9af3251",
-            "src": "https://pkxsjnguqg7smtig.public.blob.vercel-storage.com/writing-videos/d4c90a59-afee-47bb-9fcc-cfe21388d635-yQiDvHmEh7Jmh4pcSaHowq17T3ddpO.mov",
+            "src": "assets/writing/shared/d4c90a59-afee-47bb-9fcc-cfe21388d635-yQiDvHmEh7Jmh4pcSaHowq17T3ddpO.mp4",
             "alt": "",
             "poster": "assets/writing/shared/73b72fee7feba3473eb08ed7f6b93d0948a2909ea6b682758f89062e24326893.jpg"
           }
