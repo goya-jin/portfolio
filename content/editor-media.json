@@ -2360,8 +2360,13 @@
     "name": "original_8213c26fdd3113bb7e12fca6df496db1.jpg"
   },
   {
-    "name": "original_be7dbe79644dd48e1019e3fcd3ad18ed.jpg",
+    "ref": "image473",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/c02a7a6001b74fa1b7041a3d7c33f911.jpg",
-    "ref": "image473"
+    "name": "original_be7dbe79644dd48e1019e3fcd3ad18ed.jpg"
+  },
+  {
+    "name": "news-p.v1.20240308.edcd743454394ad0b4ccfcf850f94350_P1.webp",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/899b2df83191447fa2b6752043730287.webp",
+    "ref": "image474"
   }
 ]
