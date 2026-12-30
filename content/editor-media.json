@@ -2155,18 +2155,193 @@
     "name": "H2937499877203572187870255922109.png"
   },
   {
-    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_1.jpg",
+    "ref": "image432",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/b0f74fe50bcf436896b5989e1e23a5da.jpg",
-    "ref": "image432"
+    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_1.jpg"
   },
   {
-    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_2.jpg",
+    "ref": "image433",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/dddecd1f5e664d8a8a446698b6d38e68.jpg",
-    "ref": "image433"
+    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_2.jpg"
   },
   {
-    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_3.jpg",
+    "ref": "image434",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/405dc929982442c2b0a548062dce56ba.jpg",
-    "ref": "image434"
+    "name": "PRESS_GMxOW2_PRODUCTIMAGE_1080x1350_3.jpg"
+  },
+  {
+    "ref": "image435",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/448bcc03-896b-4176-ac09-dd1e9a2d4ff3-YrOThNjdsGtEqbZjZQiG1P3SclJJ4U.jpg",
+    "name": "448bcc03-896b-4176-ac09-dd1e9a2d4ff3-YrOThNjdsGtEqbZjZQiG1P3SclJJ4U.jpg"
+  },
+  {
+    "ref": "image436",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/893aa9a5-e189-49bf-9ab3-1c1f5faa66a7-hAPphVRQtNJEMuZCgLtgJPe2SGUL03.jpg",
+    "name": "893aa9a5-e189-49bf-9ab3-1c1f5faa66a7-hAPphVRQtNJEMuZCgLtgJPe2SGUL03.jpg"
+  },
+  {
+    "ref": "image437",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/899d7206-c569-454b-990f-d6ff5dbe2228-YDSLwug3F76YyOUdHKIZDenRTTiaFr.jpg",
+    "name": "899d7206-c569-454b-990f-d6ff5dbe2228-YDSLwug3F76YyOUdHKIZDenRTTiaFr.jpg"
+  },
+  {
+    "ref": "image438",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/b3af50aa-3a37-4a80-9edf-7e6953b2b198-o7ynN5WACo0BFTo1rIRXFyvkabsZch.jpg",
+    "name": "b3af50aa-3a37-4a80-9edf-7e6953b2b198-o7ynN5WACo0BFTo1rIRXFyvkabsZch.jpg"
+  },
+  {
+    "ref": "image439",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/c2da7829-af99-4af2-b86d-7e7050987f59-goFsEjXvDMQaWVWgE2a3a0tRWDWjXM.jpg",
+    "name": "c2da7829-af99-4af2-b86d-7e7050987f59-goFsEjXvDMQaWVWgE2a3a0tRWDWjXM.jpg"
+  },
+  {
+    "ref": "image440",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/cc41b356-23df-4675-8482-b6543ffce660-1sqLVHQH5fevL5cOCgUo1MiFL9tgOh.jpg",
+    "name": "cc41b356-23df-4675-8482-b6543ffce660-1sqLVHQH5fevL5cOCgUo1MiFL9tgOh.jpg"
+  },
+  {
+    "ref": "image441",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/e388c798-1d41-41a0-9d1a-ed8c4566aeed-iDgIaE25VgX55SloLoiQ4f6MXiLpXP.jpg",
+    "name": "e388c798-1d41-41a0-9d1a-ed8c4566aeed-iDgIaE25VgX55SloLoiQ4f6MXiLpXP.jpg"
+  },
+  {
+    "ref": "image442",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/e44a337c-d3d4-4377-ac8c-8415fbdc58bf-y7H1z2rzEk6OhtocftLc88P9bCBbdp.jpg",
+    "name": "e44a337c-d3d4-4377-ac8c-8415fbdc58bf-y7H1z2rzEk6OhtocftLc88P9bCBbdp.jpg"
+  },
+  {
+    "ref": "image443",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/recovered-freeze-frames-waves.jpg",
+    "name": "recovered-freeze-frames-waves.jpg"
+  },
+  {
+    "ref": "image444",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/recovered-overwatch-filter.jpg",
+    "name": "recovered-overwatch-filter.jpg"
+  },
+  {
+    "ref": "image445",
+    "src": "https://goya-jin.github.io/portfolio/assets/video-posters/recovered-overwatch-unboxing.jpg",
+    "name": "recovered-overwatch-unboxing.jpg"
+  },
+  {
+    "ref": "image446",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/15ae17c3be90019753cde3d995e62418041422bcfe3cb384ef26400f7f3b53f4.png",
+    "name": "15ae17c3be90019753cde3d995e62418041422bcfe3cb384ef26400f7f3b53f4.png"
+  },
+  {
+    "ref": "image447",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/16fe85081af355533c1746ad228c7bd5d10f7bdfaea0fe85f18daf0cc3e3cd73.png",
+    "name": "16fe85081af355533c1746ad228c7bd5d10f7bdfaea0fe85f18daf0cc3e3cd73.png"
+  },
+  {
+    "ref": "image448",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/1e06605c9f82931fbcd1370eaa24197ce3e38c4db93a6d1fecc85610fbcbe39e.jpg",
+    "name": "1e06605c9f82931fbcd1370eaa24197ce3e38c4db93a6d1fecc85610fbcbe39e.jpg"
+  },
+  {
+    "ref": "image449",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/2222893a7d046e66aa625633ce9b22609e18a2b226aa4f08adf59f07c049d85f.png",
+    "name": "2222893a7d046e66aa625633ce9b22609e18a2b226aa4f08adf59f07c049d85f.png"
+  },
+  {
+    "ref": "image450",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/22c42b85f7b5897b8b4ffd201777283fd5780dde0aea0de03975bba2842b40d9.png",
+    "name": "22c42b85f7b5897b8b4ffd201777283fd5780dde0aea0de03975bba2842b40d9.png"
+  },
+  {
+    "ref": "image451",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/44a3684defb6f298e84a4e6938bffb8c9c0fcc0078ad8e74cb422b00fcf62e7a.jpg",
+    "name": "44a3684defb6f298e84a4e6938bffb8c9c0fcc0078ad8e74cb422b00fcf62e7a.jpg"
+  },
+  {
+    "ref": "image452",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/4e2445fa9d6f741402d9eb2dad94ba60ab361af5d42bdae86c8c7d9caf57b3c6.png",
+    "name": "4e2445fa9d6f741402d9eb2dad94ba60ab361af5d42bdae86c8c7d9caf57b3c6.png"
+  },
+  {
+    "ref": "image453",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/5165a82f592297060340b9c9f71693b03cfa00fcb59f67fa51b8bebdb026830f.jpg",
+    "name": "5165a82f592297060340b9c9f71693b03cfa00fcb59f67fa51b8bebdb026830f.jpg"
+  },
+  {
+    "ref": "image454",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/73b72fee7feba3473eb08ed7f6b93d0948a2909ea6b682758f89062e24326893.jpg",
+    "name": "73b72fee7feba3473eb08ed7f6b93d0948a2909ea6b682758f89062e24326893.jpg"
+  },
+  {
+    "ref": "image455",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/747f487aaeb7848c44800a4ec1c1398f70ff5963bd1f1a7eac1d411044d3cc83.png",
+    "name": "747f487aaeb7848c44800a4ec1c1398f70ff5963bd1f1a7eac1d411044d3cc83.png"
+  },
+  {
+    "ref": "image456",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/7706228dcc348d660341354e4ad1a2a883713b943d7a96201bc5467d31db4983.jpg",
+    "name": "7706228dcc348d660341354e4ad1a2a883713b943d7a96201bc5467d31db4983.jpg"
+  },
+  {
+    "ref": "image457",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/82e9730884ced5983dc302ea00c72f42f2d216b31059acfb59e7e79cb96fcaee.png",
+    "name": "82e9730884ced5983dc302ea00c72f42f2d216b31059acfb59e7e79cb96fcaee.png"
+  },
+  {
+    "ref": "image458",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/915ad58290a46715907601893141a47f947c2eb3d7d62550e675e85ffc151b71.jpg",
+    "name": "915ad58290a46715907601893141a47f947c2eb3d7d62550e675e85ffc151b71.jpg"
+  },
+  {
+    "ref": "image459",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/a172a64aec6fce0c54518f2cbf0dda9034e7654750df20165fbabc93c94c8eec.jpg",
+    "name": "a172a64aec6fce0c54518f2cbf0dda9034e7654750df20165fbabc93c94c8eec.jpg"
+  },
+  {
+    "ref": "image460",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/ab314cd802feac3c682606083c06c7d4e95bac2a600a111088774a4cf62a2954.jpg",
+    "name": "ab314cd802feac3c682606083c06c7d4e95bac2a600a111088774a4cf62a2954.jpg"
+  },
+  {
+    "ref": "image461",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/afd2ca3b147d432ed73a47603972dff417ed6d88fca0ae0b65bdeb106d030243.jpg",
+    "name": "afd2ca3b147d432ed73a47603972dff417ed6d88fca0ae0b65bdeb106d030243.jpg"
+  },
+  {
+    "ref": "image462",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/c34fa0e942b361242f5d37669a580e0aa64daed4b0c274246832beefb069384a.png",
+    "name": "c34fa0e942b361242f5d37669a580e0aa64daed4b0c274246832beefb069384a.png"
+  },
+  {
+    "ref": "image463",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/c6e1fe9128e5a37bb7c26ad3e6d624f3167f6aaedad8c4aa776c8c159022bbba.png",
+    "name": "c6e1fe9128e5a37bb7c26ad3e6d624f3167f6aaedad8c4aa776c8c159022bbba.png"
+  },
+  {
+    "ref": "image464",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/cd4e8e99d2afdb1bfc340480016f1a03c2895ed939690c66ae3a032cb74ba891.jpg",
+    "name": "cd4e8e99d2afdb1bfc340480016f1a03c2895ed939690c66ae3a032cb74ba891.jpg"
+  },
+  {
+    "ref": "image465",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/d4cf235f9ce2c23ce75ddd21189990a60c4f8f4748abad4617bda14e7947bf9d.jpg",
+    "name": "d4cf235f9ce2c23ce75ddd21189990a60c4f8f4748abad4617bda14e7947bf9d.jpg"
+  },
+  {
+    "ref": "image466",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/da7236eb2b985bbc85cfe84ecc93b5aad774d41a7350ebac7483ca1ec62887e9.jpg",
+    "name": "da7236eb2b985bbc85cfe84ecc93b5aad774d41a7350ebac7483ca1ec62887e9.jpg"
+  },
+  {
+    "ref": "image467",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/e8c4cae6927eed1042436f5fa4a3c1407264b118e739e766ec8a8caf36579467.jpg",
+    "name": "e8c4cae6927eed1042436f5fa4a3c1407264b118e739e766ec8a8caf36579467.jpg"
+  },
+  {
+    "ref": "image468",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/shared/edf84ccbedb2855976787a5d5c7fa738b13f973b388145794d0d6d16411c1045.png",
+    "name": "edf84ccbedb2855976787a5d5c7fa738b13f973b388145794d0d6d16411c1045.png"
+  },
+  {
+    "name": "face enhancing 3steps.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/670709e6cc9a4f97ac178c791f276484.jpg",
+    "ref": "image469"
   }
 ]
