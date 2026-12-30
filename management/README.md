@@ -84,3 +84,8 @@ OAuth 앱 생성과 승인, 비밀값 등록은 계정 소유자가 직접 완�
 
 - 한영 문단마다 반복되던 폼 및 설정 버튼 대신 자동 높이 조절 본문과 선택 블록용 상단 고정 도구를 사용합니다. 한국어 집중/한영 병렬/English 모드를 지원하며 Cmd/Ctrl+Enter로 다음 문단을 추가할 수 있습니다. 데이터 블록 ID, 승인 상태, 기존 초안 저장 키는 유지됩니다.
 - 사진·영상별 `sourceName`, `sourceUrl`을 선택 입력합니다. 공통 출처이며, 이미지 자체 클릭 링크와 별개입니다. 출처 URL은 HTTP(S)로 제한하고 공개 캡션 아래에 표시합니다. 이전 문서에 값이 없으면 렌더링 내용은 변경되지 않습니다.
+
+
+## 방문 통계: D1 무료 저장소 전환
+
+Cloudflare Workers Free의 D1 데이터베이스를 생성하고 SQL 콘솔에서 `management/analytics-d1.sql`을 실행합니다. D1 편집 권한만 있는 API 토큰을 해당 계정에 발급하고 Vercel의 Production 환경변수에 `ANALYTICS_D1_ACCOUNT_ID`, `ANALYTICS_D1_DATABASE_ID`, `ANALYTICS_D1_API_TOKEN`을 등록한 뒤 main을 재배포합니다. 토큰은 비밀값으로 취급합니다. 기존 AUTH_SECRET을 절대 변경하지 마세요. 새 조회는 암호화된 상태로 D1에 저장됩니다. 이전 Blob 데이터는 삭제하거나 덮어쓰지 않습니다. Blob 접근이 풀리면 `ANALYTICS_READ_LEGACY_BLOB=1`을 설정해 과거 기록을 함께 표시할 수 있습니다. 전환 이전 차단 기간의 누락된 방문은 복원되지 않을 수 있습니다.

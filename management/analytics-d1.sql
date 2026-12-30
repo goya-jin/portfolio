@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS analytics_events (
+ id TEXT PRIMARY KEY NOT NULL,
+ payload TEXT NOT NULL
+);

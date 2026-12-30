@@ -1,4 +1,5 @@
 import {put} from '@vercel/blob';
+import {d1Config,createD1Store} from '../../../../lib/analytics-d1.mjs';
 import {writingSandbox} from '../../../../lib/preview-policy.mjs';
 import {PREFIX,seal,validPage,validTicket,validProjectKey,normalizeCountry,storageErrorCode} from '../../../../lib/analytics.mjs';
 import {randomUUID} from 'node:crypto';
@@ -28,7 +29,9 @@ export async function POST(request){
     return {...event,kind:'landing_exposure',project:p.project,at:Number.isFinite(t)&&Math.abs(now-t)<300000?new Date(Math.min(now,t)).toISOString():at};
    });
   }
-  await put(PREFIX+randomUUID()+'.txt',seal(payload),{access:'public',contentType:'application/octet-stream',addRandomSuffix:true,cacheControlMaxAge:60});
+  const config=d1Config(),id=randomUUID(),encrypted=seal(payload);
+  if(config)await createD1Store(config).write(id,encrypted);
+  else await put(PREFIX+id+'.txt',encrypted,{access:'public',contentType:'application/octet-stream',addRandomSuffix:true,cacheControlMaxAge:60});
   return response(request,204)
  }catch(error){console.error('analytics collection failed',storageErrorCode(error));return response(request,503)}
 }
