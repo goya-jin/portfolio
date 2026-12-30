@@ -2345,8 +2345,13 @@
     "name": "face enhancing 3steps.jpg"
   },
   {
-    "name": "ns-diables-handwritten-apology-letter-to-the-fans-v0-06b5gkpoyfyg1.jpg.webp",
+    "ref": "image470",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/ee4008c6854e4f6a8565cd82ba34b115.webp",
-    "ref": "image470"
+    "name": "ns-diables-handwritten-apology-letter-to-the-fans-v0-06b5gkpoyfyg1.jpg.webp"
+  },
+  {
+    "name": "250721-kim-geon-woo-handwritten-apology-v0-fb1tly7at6ef1.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/609e0911cb8a477d8e15fd5b0dfcadad.jpg",
+    "ref": "image471"
   }
 ]
