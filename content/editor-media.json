@@ -2350,8 +2350,13 @@
     "name": "ns-diables-handwritten-apology-letter-to-the-fans-v0-06b5gkpoyfyg1.jpg.webp"
   },
   {
-    "name": "250721-kim-geon-woo-handwritten-apology-v0-fb1tly7at6ef1.jpg",
+    "ref": "image471",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/609e0911cb8a477d8e15fd5b0dfcadad.jpg",
-    "ref": "image471"
+    "name": "250721-kim-geon-woo-handwritten-apology-v0-fb1tly7at6ef1.jpg"
+  },
+  {
+    "name": "original_8213c26fdd3113bb7e12fca6df496db1.jpg",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/fe971f4ff91049ad8a33f32c3b197062.jpg",
+    "ref": "image472"
   }
 ]
