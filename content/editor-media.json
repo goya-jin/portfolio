@@ -2340,8 +2340,13 @@
     "name": "edf84ccbedb2855976787a5d5c7fa738b13f973b388145794d0d6d16411c1045.png"
   },
   {
-    "name": "face enhancing 3steps.jpg",
+    "ref": "image469",
     "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/670709e6cc9a4f97ac178c791f276484.jpg",
-    "ref": "image469"
+    "name": "face enhancing 3steps.jpg"
+  },
+  {
+    "name": "ns-diables-handwritten-apology-letter-to-the-fans-v0-06b5gkpoyfyg1.jpg.webp",
+    "src": "https://goya-jin.github.io/portfolio/assets/writing/uploads/ee4008c6854e4f6a8565cd82ba34b115.webp",
+    "ref": "image470"
   }
 ]
